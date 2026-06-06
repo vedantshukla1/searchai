@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Upload your old resume — AI rewrites it professionally for any target role.">
+<title>AI Resume Builder | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link active" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link active" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on" id="page-resume">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>Resume Builder</h2>
+      <p>Upload your resume — AI rewrites it professionally for your target role.</p>
+    </div>
+    <div class="chips" id="res-chips">
+      <span class="chip on" data-v="rewrite">Full Rewrite</span>
+      <span class="chip" data-v="improve">Improve</span>
+      <span class="chip" data-v="tailor">Tailor for Job</span>
+      <span class="chip" data-v="fresher">Fresher Resume</span>
+    </div>
+    <div class="fgroup"><label>Upload Resume</label>
+      <div class="upload" id="res-zone">
+        <input type="file" id="res-file" accept=".pdf,.docx,.txt" onchange="handleUpload('res-file','res-uname','res-text')">
+        <div class="upload-icon">📄</div>
+        <div class="upload-title">Drop file here or click to browse</div>
+        <div class="upload-hint">PDF · DOCX · TXT · Max 5MB</div>
+        <div class="upload-name" id="res-uname"></div>
+      </div>
+      <textarea id="res-text" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+    </div>
+    <div class="fgroup"><label>Or describe yourself</label>
+      <textarea class="finput" id="res-manual" placeholder="Name, skills, experience, education, projects..."></textarea></div>
+    <div class="g2">
+      <div class="fgroup"><label>Target Role *</label>
+        <div class="finput-icon"><span class="ic">🎯</span><input class="finput" id="res-role" placeholder="e.g. Senior React Developer"></div></div>
+      <div class="fgroup"><label>Target Company</label>
+        <div class="finput-icon"><span class="ic">🏢</span><input class="finput" id="res-company" placeholder="e.g. Google, Zomato"></div></div>
+    </div>
+    <div class="fgroup"><label>Job Description (for tailoring)</label>
+      <textarea class="finput" id="res-jd" placeholder="Paste job description to tailor your resume..."></textarea></div>
+    <button class="btn" id="res-btn" onclick="doResume()"><span id="res-btntxt">Generate Resume →</span></button>
+    <div class="loader" id="res-load"><div class="spin"></div><p>Writing your resume...</p></div>
+    <div class="errmsg" id="res-err"></div>
+    <div id="res-results"></div>
+  </div>
+
+  <!-- TIPS -->
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Get personalized interview prep, salary negotiation advice, and career guidance.">
+<title>Career Tips & Advice | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link active" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link active" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on" id="page-tips">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>Career Tips</h2>
+      <p>Get personalised career advice powered by AI.</p>
+    </div>
+    <div class="chips" id="tips-chips">
+      <span class="chip on" data-v="interview">Interview Prep</span>
+      <span class="chip" data-v="salary">Salary Negotiation</span>
+      <span class="chip" data-v="linkedin">LinkedIn Profile</span>
+      <span class="chip" data-v="switch">Career Switch</span>
+      <span class="chip" data-v="fresher">Fresher Guide</span>
+      <span class="chip" data-v="promotion">Get Promoted</span>
+    </div>
+    <div class="g2">
+      <div class="fgroup"><label>Current Role</label>
+        <div class="finput-icon"><span class="ic">💼</span><input class="finput" id="t-role" placeholder="e.g. Junior Developer"></div></div>
+      <div class="fgroup"><label>Target / Goal</label>
+        <div class="finput-icon"><span class="ic">🎯</span><input class="finput" id="t-target" placeholder="e.g. Senior Dev at product company"></div></div>
+    </div>
+    <div class="fgroup"><label>Your Question *</label>
+      <textarea class="finput" id="t-q" placeholder="Describe your situation or ask a specific question..."></textarea></div>
+    <button class="btn" id="t-btn" onclick="doTips()"><span id="t-btntxt">Get Advice →</span></button>
+    <div class="loader" id="t-load"><div class="spin"></div><p>Generating advice...</p></div>
+    <div class="errmsg" id="t-err"></div>
+    <div id="t-results"></div>
+  </div>
+
+  <!-- BLOG LIST -->
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

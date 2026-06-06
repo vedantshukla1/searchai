@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="View job details and apply directly on JobSyncAI.">
+<title>Job Details | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .job-detail-wrap{max-width:900px;margin:0 auto;padding:2.5rem 2rem 4rem;}
+  .job-detail-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2rem;}
+  .jd-logo{width:72px;height:72px;border-radius:14px;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:var(--g1);overflow:hidden;flex-shrink:0;}
+  .jd-logo img{width:100%;height:100%;object-fit:cover;}
+  .jd-info{flex:1;min-width:0;}
+  .jd-title{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;color:var(--w);margin-bottom:.35rem;line-height:1.25;}
+  .jd-company{font-size:1rem;color:var(--acc);font-weight:600;margin-bottom:.6rem;display:inline-flex;align-items:center;gap:.4rem;}
+  .jd-company .verified-badge{background:rgba(5,150,105,.1);color:var(--grn);font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;}
+  .jd-meta{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .jd-meta-tag{font-size:.78rem;padding:.3rem .75rem;border-radius:6px;background:var(--s2);color:var(--g1);border:1px solid var(--bd);display:inline-flex;align-items:center;gap:.3rem;}
+
+  .jd-actions{display:flex;gap:.75rem;margin:1.75rem 0 2rem;flex-wrap:wrap;}
+  .jd-apply-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    background:var(--acc);color:#fff;border:none;border-radius:12px;padding:.95rem 2.5rem;
+    font-size:1rem;font-weight:700;font-family:var(--font-body);cursor:pointer;
+    transition:all .2s;box-shadow:0 4px 15px rgba(var(--acc-rgb),.25);
+  }
+  .jd-apply-btn:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(var(--acc-rgb),.3);}
+  .jd-apply-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+  .jd-apply-btn.applied{background:rgba(5,150,105,.1);color:var(--grn);border:2px solid var(--grn);box-shadow:none;}
+  .jd-save-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:#fff;color:var(--g1);border:1px solid var(--bd2);border-radius:12px;padding:.95rem 1.8rem;
+    font-size:.9rem;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:all .2s;
+  }
+  .jd-save-btn:hover{border-color:var(--acc);color:var(--acc);background:rgba(var(--acc-rgb),.04);}
+
+  .jd-score-card{
+    display:flex;align-items:center;gap:1rem;
+    background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.5rem;margin-bottom:1.75rem;
+  }
+  .jd-score-circle{
+    width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;font-weight:800;background:#fff;border:1px solid var(--bd);flex-shrink:0;
+  }
+  .jd-score-circle.hi{color:var(--grn);border-color:rgba(5,118,66,.2);}
+  .jd-score-circle.md{color:var(--ylw);border-color:rgba(185,80,0,.2);}
+  .jd-score-circle.lo{color:var(--red);border-color:rgba(204,16,22,.2);}
+  .jd-score-label{font-size:.85rem;font-weight:600;color:var(--w);}
+  .jd-score-hint{font-size:.78rem;color:var(--g2);margin-top:.15rem;}
+
+  .jd-section{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:1.75rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .jd-section-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--g2);margin-bottom:1rem;}
+  .jd-desc{font-size:.92rem;color:var(--g1);line-height:1.8;white-space:pre-wrap;}
+  .jd-skills-grid{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .jd-skill{font-size:.8rem;font-weight:500;padding:.4rem .9rem;border-radius:8px;background:rgba(var(--acc-rgb),.06);color:var(--acc);border:1px solid rgba(var(--acc-rgb),.12);}
+  .jd-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .jd-detail-item{display:flex;flex-direction:column;gap:.2rem;}
+  .jd-detail-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--g3);}
+  .jd-detail-value{font-size:.9rem;font-weight:600;color:var(--w);}
+
+  .jd-company-card{display:flex;align-items:center;gap:1.25rem;}
+  .jd-co-logo{width:48px;height:48px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
+  .jd-co-logo img{width:100%;height:100%;object-fit:cover;}
+  .jd-co-name{font-size:1rem;font-weight:700;color:var(--w);margin-bottom:.15rem;}
+  .jd-co-meta{font-size:.8rem;color:var(--g2);}
+
+  .jd-loader{display:flex;flex-direction:column;align-items:center;padding:6rem 0;gap:1rem;}
+  .jd-error{text-align:center;padding:4rem 2rem;color:var(--g2);}
+  .jd-error h2{font-size:1.3rem;color:var(--w);margin-bottom:.5rem;}
+
+  @media(max-width:768px){
+    .job-detail-wrap{padding:1.5rem 1.2rem 3rem;}
+    .job-detail-header{flex-direction:column;gap:1rem;}
+    .jd-title{font-size:1.3rem;}
+    .jd-detail-grid{grid-template-columns:1fr;}
+    .jd-actions{flex-direction:column;}
+    .jd-apply-btn,.jd-save-btn{width:100%;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- DESKTOP NAV -->
+<nav class="dnav">
+  <div class="dnav-logo">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.12)">Login</a>
+    <a class="dnl auth-guest" href="signup.html" >Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo">JobSync<em>AI</em></div>
+</div>
+
+<!-- OVERLAY + SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd)">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none;margin-top:1rem;border-top:1px solid var(--bd)">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+
+<div id="app">
+  <div class="page on" id="page-job" style="max-width:100%;padding:0;">
+    <div class="job-detail-wrap" id="job-detail-content">
+      <!-- Loader -->
+      <div class="jd-loader" id="jd-loader">
+        <div class="spin"></div>
+        <p>Loading job details...</p>
+      </div>
+      <!-- Error -->
+      <div class="jd-error" id="jd-error" style="display:none;">
+        <h2>Job not found</h2>
+        <p>This job may have been removed or the link is invalid.</p>
+        <a href="search.html" class="btn" style="width:auto;margin:1.5rem auto 0;display:inline-flex;">← Browse Jobs</a>
+      </div>
+      <!-- Job content rendered by JS -->
+      <div id="jd-body" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="footer.js"></script>
+<script src="script.js"></script>
+<script>
+(async function loadJobDetail() {
+  const params = new URLSearchParams(window.location.search);
+  const jobId = params.get('id');
+  const loader = document.getElementById('jd-loader');
+  const errorDiv = document.getElementById('jd-error');
+  const bodyDiv = document.getElementById('jd-body');
+
+  if (!jobId) {
+    loader.style.display = 'none';
+    errorDiv.style.display = 'block';
+    return;
+  }
+
+  try {
+    const res = await fetchAPI('/api/jobs/' + encodeURIComponent(jobId));
+    if (!res.ok) throw new Error('Not found');
+    const data = await res.json();
+    const job = data.job;
+    window.currentJob = job;
+    const score = data.matchScore || 70;
+    const applied = data.alreadyApplied;
+
+    const jobSource = job.jobSource || (job.postedBy === 'admin' ? 'admin' : 'recruiter');
+    const applyUrl = job.applyLink || job.job_apply_link || job.applyUrl;
+    const hasApplyUrl = applyUrl && applyUrl !== '#' && applyUrl.trim() !== '';
+    const isAdminDirect = jobSource === 'admin' && hasApplyUrl;
+    let formattedApplyUrl = applyUrl || '';
+    if (formattedApplyUrl && formattedApplyUrl !== '#' && !/^https?:\/\//i.test(formattedApplyUrl.trim())) {
+      formattedApplyUrl = 'https://' + formattedApplyUrl.trim();
+    }
+    const applyBtnHtml = isAdminDirect
+      ? `<a href="${formattedApplyUrl}" target="_blank" rel="noopener noreferrer" class="jd-apply-btn">Apply Now →</a>`
+      : `<button class="jd-apply-btn ${applied ? 'applied' : ''}" id="jd-apply-btn" onclick="handleJobApply('${job.id}')" ${applied ? 'disabled' : ''}>${applied ? '✓ Already Applied' : 'Apply Now →'}</button>`;
+    const applyBtnBottomHtml = isAdminDirect
+      ? `<a href="${formattedApplyUrl}" target="_blank" rel="noopener noreferrer" class="jd-apply-btn">Apply Now →</a>`
+      : `<button class="jd-apply-btn ${applied ? 'applied' : ''}" id="jd-apply-btn-bottom" onclick="handleJobApply('${job.id}')" ${applied ? 'disabled' : ''}>${applied ? '✓ Already Applied' : 'Apply Now →'}</button>`;
+    const saveBtnHtml = isAdminDirect ? '' : `<button class="jd-save-btn" onclick="handleJobSave('${job.id}')">💾 Save Job</button>`;
+
+    // Score color class
+    const sc = score >= 75 ? 'hi' : score >= 60 ? 'md' : 'lo';
+
+    // Time ago
+    let timeAgo = '';
+    if (job.createdAt) {
+      const diff = Date.now() - new Date(job.createdAt).getTime();
+      const days = Math.floor(diff / 86400000);
+      if (days < 1) timeAgo = 'Today';
+      else if (days === 1) timeAgo = 'Yesterday';
+      else timeAgo = `${days} days ago`;
+    }
+
+    // Company logo
+    const logoHtml = job.company?.logo
+      ? `<img src="${job.company.logo}" alt="${job.company.name}">`
+      : (job.company?.name || 'CO').slice(0, 2).toUpperCase();
+
+    // Benefits
+    const benefitsList = (job.benefits || '').split(',').map(b => b.trim()).filter(Boolean);
+
+    // Update page title
+    document.title = `${job.title} at ${job.company?.name || 'Company'} | JobSyncAI`;
+
+    bodyDiv.innerHTML = `
+      <!-- Header -->
+      <div class="job-detail-header">
+        <div class="jd-logo">${logoHtml}</div>
+        <div class="jd-info">
+          <div class="jd-title">${job.title}</div>
+          <div class="jd-company">
+            ${job.company?.name || 'Company'}
+            ${job.company?.badge ? '<span class="verified-badge">✓ Verified</span>' : ''}
+          </div>
+          <div class="jd-meta">
+            <span class="jd-meta-tag">📍 ${job.location || 'Remote'}</span>
+            ${job.workMode ? `<span class="jd-meta-tag">🏠 ${job.workMode}</span>` : ''}
+            ${job.type ? `<span class="jd-meta-tag">💼 ${job.type}</span>` : ''}
+            ${job.department ? `<span class="jd-meta-tag">🏢 ${job.department}</span>` : ''}
+            ${job.experience ? `<span class="jd-meta-tag">📊 ${job.experience}</span>` : ''}
+            ${timeAgo ? `<span class="jd-meta-tag">🕐 ${timeAgo}</span>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Score -->
+      <div class="jd-score-card">
+        <div class="jd-score-circle ${sc}">${score}%</div>
+        <div>
+          <div class="jd-score-label">Match Score</div>
+          <div class="jd-score-hint">${score >= 75 ? 'Great match for your profile!' : score >= 60 ? 'Good match — some skills align.' : 'Partial match — review the requirements.'}</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="jd-actions">
+        ${applyBtnHtml}
+        ${saveBtnHtml}
+      </div>
+
+      <!-- Job Details -->
+      <div class="jd-section">
+        <div class="jd-section-title">Job Details</div>
+        <div class="jd-detail-grid">
+          ${job.salary ? `<div class="jd-detail-item"><div class="jd-detail-label">Salary</div><div class="jd-detail-value">₹${job.salary}</div></div>` : ''}
+          ${job.openings ? `<div class="jd-detail-item"><div class="jd-detail-label">Openings</div><div class="jd-detail-value">${job.openings} position${job.openings > 1 ? 's' : ''}</div></div>` : ''}
+          ${job.type ? `<div class="jd-detail-item"><div class="jd-detail-label">Employment Type</div><div class="jd-detail-value">${job.type}</div></div>` : ''}
+          ${job.workMode ? `<div class="jd-detail-item"><div class="jd-detail-label">Work Mode</div><div class="jd-detail-value" style="text-transform:capitalize;">${job.workMode}</div></div>` : ''}
+          ${job.experience ? `<div class="jd-detail-item"><div class="jd-detail-label">Experience</div><div class="jd-detail-value">${job.experience}</div></div>` : ''}
+          ${job.department ? `<div class="jd-detail-item"><div class="jd-detail-label">Department</div><div class="jd-detail-value">${job.department}</div></div>` : ''}
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="jd-section">
+        <div class="jd-section-title">Job Description</div>
+        <div class="jd-desc">${job.description || 'No description available.'}</div>
+      </div>
+
+      <!-- Skills -->
+      ${(job.skills || []).length ? `
+      <div class="jd-section">
+        <div class="jd-section-title">Required Skills</div>
+        <div class="jd-skills-grid">
+          ${job.skills.map(s => `<span class="jd-skill">${s}</span>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <!-- Benefits -->
+      ${benefitsList.length ? `
+      <div class="jd-section">
+        <div class="jd-section-title">Benefits & Perks</div>
+        <div class="jd-skills-grid">
+          ${benefitsList.map(b => `<span class="jd-meta-tag" style="font-size:.82rem;padding:.4rem .9rem;">🎁 ${b}</span>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <!-- Company Info -->
+      ${job.company ? `
+      <div class="jd-section">
+        <div class="jd-section-title">About the Company</div>
+        <div class="jd-company-card">
+          <div class="jd-co-logo">${job.company.logo ? `<img src="${job.company.logo}" alt="">` : (job.company.name || 'CO').slice(0, 2).toUpperCase()}</div>
+          <div>
+            <div class="jd-co-name">${job.company.name} ${job.company.badge ? '<span class="verified-badge" style="font-size:.6rem;padding:.1rem .4rem;">✓ Verified</span>' : ''}</div>
+            <div class="jd-co-meta">${[job.company.industry, job.company.size, job.company.location].filter(Boolean).join(' · ')}</div>
+          </div>
+        </div>
+        ${job.company.description ? `<p style="margin-top:1rem;font-size:.88rem;color:var(--g1);line-height:1.7;">${job.company.description}</p>` : ''}
+        ${job.company.website ? `<a href="${job.company.website}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.3rem;margin-top:.75rem;font-size:.82rem;color:var(--acc);font-weight:600;text-decoration:none;">🔗 Visit Website</a>` : ''}
+      </div>` : ''}
+
+      <!-- Bottom Apply -->
+      <div class="jd-actions" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--bd);">
+        ${applyBtnBottomHtml}
+        ${saveBtnHtml}
+      </div>
+    `;
+
+    loader.style.display = 'none';
+    bodyDiv.style.display = 'block';
+
+  } catch (e) {
+    loader.style.display = 'none';
+    errorDiv.style.display = 'block';
+  }
+})();
+
+// Apply handler
+async function handleJobApply(jobId) {
+  const job = window.currentJob;
+  if (!job) return;
+
+  const jobSource = job.jobSource || (job.postedBy === 'admin' ? 'admin' : 'recruiter');
+  const applyUrl = job.applyLink || job.job_apply_link || job.applyUrl;
+  const hasApplyUrl = applyUrl && applyUrl !== '#' && applyUrl.trim() !== '';
+
+  if (jobSource === 'admin' && hasApplyUrl) {
+    let dest = applyUrl.trim();
+    if (!/^https?:\/\//i.test(dest)) dest = 'https://' + dest;
+    window.open(dest, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  if (!requireLogin('Apply to Job')) return;
+
+  const btns = document.querySelectorAll('.jd-apply-btn');
+  btns.forEach(b => { b.disabled = true; b.textContent = 'Applying...'; });
+
+  try {
+    const res = await fetchAPI('/api/jobs/apply', {
+      method: 'POST',
+      body: JSON.stringify({ jobId })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || 'Could not apply.');
+      btns.forEach(b => { b.disabled = false; b.textContent = 'Apply Now →'; });
+      return;
+    }
+    btns.forEach(b => {
+      b.textContent = '✓ Applied';
+      b.classList.add('applied');
+      b.disabled = true;
+    });
+
+    const isRedirect = (job.applyLink && job.applyLink !== '#' && job.applyLink.startsWith('http')) || (jobSource === 'admin' && hasApplyUrl);
+    if (isRedirect) {
+      let dest = applyUrl || job.applyLink;
+      if (dest && dest !== '#') {
+        if (!/^https?:\/\//i.test(dest.trim())) {
+          dest = 'https://' + dest.trim();
+        }
+        window.location.href = dest;
+      }
+    } else {
+      alert('🎉 Application submitted! Track it in your Application Tracker.');
+    }
+  } catch (e) {
+    btns.forEach(b => { b.disabled = false; b.textContent = 'Apply Now →'; });
+    alert(handleApiAuthError(e) || 'Could not apply. Please log in and try again.');
+  }
+}
+// Save handler
+async function handleJobSave(jobId) {
+  // If guest, simulate saving locally in localStorage
+  if (!getToken() || getToken() === 'sim_token_xyz') {
+    try {
+      const res = await fetchAPI('/api/jobs/' + encodeURIComponent(jobId));
+      const data = await res.json();
+      const j = data.job;
+      let localSaved = JSON.parse(localStorage.getItem('sim_saved_jobs') || '[]');
+      const exists = localSaved.find(s => s.jobId === jobId);
+      if (exists) {
+        alert(`Already saved "${j.title}"!`);
+        return;
+      }
+      localSaved.push({
+        id: 'sv_sim_' + Date.now(),
+        jobId: jobId,
+        savedAt: new Date().toISOString(),
+        job: {
+          id: jobId,
+          title: j.title,
+          companyName: j.company?.name || 'Company',
+          location: j.location || '',
+          salary: j.salary || ''
+        }
+      });
+      localStorage.setItem('sim_saved_jobs', JSON.stringify(localSaved));
+      alert(`Saved "${j.title}" to your Saved Jobs!`);
+    } catch (e) {
+      alert('Save failed.');
+    }
+    return;
+  }
+
+  if (!requireLogin('Save Job')) return;
+  try {
+    const res = await fetchAPI('/api/jobs/' + encodeURIComponent(jobId));
+    const data = await res.json();
+    const j = data.job;
+    const saveRes = await fetchAPI('/api/seeker/saved-jobs', {
+      method: 'POST',
+      body: JSON.stringify({ 
+        jobId,
+        jobDetails: {
+          id: jobId,
+          title: j.title,
+          companyName: j.company?.name || 'Company',
+          location: j.location || '',
+          salary: j.salary || ''
+        }
+      })
+    });
+    if (!saveRes.ok) {
+      const err = await saveRes.json();
+      alert(err.error || 'Could not save.');
+      return;
+    }
+    alert(`Saved "${j.title}" to your Saved Jobs!`);
+  } catch (e) {
+    alert(handleApiAuthError(e) || 'Save failed.');
+  }
+}
+</script>
+</body>
+</html>

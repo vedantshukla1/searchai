@@ -1,0 +1,1009 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "email": "admin@jobsync.ai",
+      "passwordHash": "scrypt$3271ba960d9798a51b177df8616e5d71$ed1bc3d2c94ef7eea8505b592b4b8bff40f14dcd805e8951f3686cf7a48b6144b6f48d5920abd290a5653b075f64d65a0209f1658ce14f47c175b7c0312700a1",
+      "role": "admin",
+      "plan": "premium_quarterly",
+      "subscription": {
+        "planId": "premium_quarterly",
+        "status": "active",
+        "startDate": "2026-06-03T10:30:57.552Z",
+        "endDate": "2026-09-01T10:30:57.552Z",
+        "razorpaySubscriptionId": "sub_pay_Sx7sYJdHjdbDGd",
+        "razorpayCustomerId": "cust_mock_1",
+        "lastPaymentId": "pay_Sx7sYJdHjdbDGd",
+        "autoRenew": true
+      },
+      "usage": {
+        "resumeGenerationsToday": 1,
+        "resumeDownloadsThisMonth": 0,
+        "recommendationsToday": 0,
+        "atsChecksToday": 1
+      },
+      "stats": {
+        "savedJobs": 1,
+        "atsChecks": 1,
+        "resumesBuilt": 1
+      }
+    },
+    {
+      "id": "1778002833613",
+      "name": "vedant",
+      "email": "vedantshuklagola@gmail.com",
+      "passwordHash": "scrypt$f2b6448a48aafaea479129a6103699f9$b916e4077c1831a18fb46e12787f9501a496daffde6109ca5fd0fe429cab148ad46c25216662d8faf538e58be654b01b77b8c93d4311ae4f5d02bc101fef54f7",
+      "role": "user",
+      "plan": "premium_quarterly",
+      "subscription": {
+        "planId": "premium_quarterly",
+        "status": "active",
+        "startDate": "2026-06-02T19:28:04.191Z",
+        "endDate": "2026-08-31T19:28:04.191Z",
+        "razorpaySubscriptionId": "pay_SwsUtcdHedQcqK",
+        "razorpayCustomerId": "cust_1778002833613",
+        "lastPaymentId": "pay_SwsUtcdHedQcqK",
+        "autoRenew": false
+      },
+      "usage": {
+        "resumeGenerationsToday": 1,
+        "resumeDownloadsThisMonth": 1,
+        "recommendationsToday": 0
+      },
+      "stats": {
+        "savedJobs": 6,
+        "atsChecks": 2,
+        "resumesBuilt": 1
+      },
+      "googleId": "100785340678732392959"
+    },
+    {
+      "id": "1780418241082",
+      "name": "ved",
+      "email": "vedamdigitechoffical@gmail.com",
+      "passwordHash": "scrypt$eee3c690321343fb5679a84ea4d72956$d6d3f7ea1a7cf6e80a294405149cfde26b0eb52ae60186e6f7a42361d44b1accef572fe323efdda80d952f83b6f5cf2bfce5cc900270f46dcc935a1fcae9cbb8",
+      "role": "user",
+      "createdAt": "2026-06-02T16:37:21.186Z",
+      "plan": "free",
+      "subscription": {
+        "planId": null,
+        "status": "inactive",
+        "startDate": null,
+        "endDate": null,
+        "razorpaySubscriptionId": null,
+        "razorpayCustomerId": null,
+        "lastPaymentId": null,
+        "autoRenew": false
+      },
+      "usage": {
+        "resumeGenerationsToday": 1,
+        "resumeDownloadsThisMonth": 2,
+        "recommendationsToday": 0,
+        "lastResumeGenDate": "2026-06-02",
+        "lastDownloadResetDate": "2026-06",
+        "lastRecommendationDate": "2026-06-02",
+        "atsChecksToday": 1
+      },
+      "stats": {
+        "savedJobs": 2,
+        "atsChecks": 10,
+        "resumesBuilt": 1
+      }
+    },
+    {
+      "id": "1780423923269jiyn",
+      "name": "Shukla vedant",
+      "email": "vedantshukla0136@gmail.com",
+      "passwordHash": "",
+      "googleId": "117517061842838895914",
+      "authProvider": "google",
+      "role": "user",
+      "createdAt": "2026-06-02T18:12:03.269Z",
+      "plan": "free",
+      "subscription": {
+        "planId": null,
+        "status": "inactive",
+        "startDate": null,
+        "endDate": null,
+        "razorpaySubscriptionId": null,
+        "razorpayCustomerId": null,
+        "lastPaymentId": null,
+        "autoRenew": false
+      },
+      "usage": {
+        "resumeGenerationsToday": 0,
+        "resumeDownloadsThisMonth": 0,
+        "recommendationsToday": 0,
+        "atsChecksToday": 0,
+        "lastResumeGenDate": "2026-06-02",
+        "lastDownloadResetDate": "2026-06",
+        "lastRecommendationDate": "2026-06-02",
+        "lastAtsCheckDate": "2026-06-02"
+      },
+      "stats": {
+        "savedJobs": 0,
+        "atsChecks": 0,
+        "resumesBuilt": 0
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job_title": "backend developer",
+      "employer_name": "capgimini",
+      "job_city": "noida",
+      "job_employment_type": "internhip",
+      "job_apply_link": "http://localhost:3001/admin.html",
+      "job_description": "",
+      "job_min_salary": "20000",
+      "job_required_skills": [
+        "node",
+        "net",
+        "react"
+      ],
+      "id": "j1780420931912"
+    },
+    {
+      "job_title": "full stack developer",
+      "employer_name": "capgimini",
+      "job_city": "noida",
+      "job_employment_type": "internhip",
+      "job_apply_link": "http://localhost:3001/admin.html",
+      "job_description": "thibkjnfkjnfkzdfnl gg",
+      "job_min_salary": "20000",
+      "job_required_skills": [
+        "node",
+        "net",
+        "react"
+      ],
+      "id": "j1780421179898"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "b1",
+      "title": "How ATS Actually Works in 2025",
+      "desc": "We break down how Applicant Tracking Systems parse, rank, and filter resumes — and exactly how to beat them in 2025.",
+      "date": "2026-05-05T16:44:51.558Z",
+      "author": "JobSyncAI",
+      "image": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80",
+      "tags": "ATS, Resume",
+      "excerpt": "We break down how Applicant Tracking Systems parse, rank, and filter resumes — and exactly how to beat them in 2025."
+    },
+    {
+      "id": "b2",
+      "title": "Top 10 AI Tools for Job Seekers",
+      "desc": "Boost productivity and land interviews faster with the best AI tools for resumes, ATS checks, and interview prep.",
+      "date": "2026-05-05T16:44:51.559Z",
+      "author": "JobSyncAI",
+      "image": "https://images.unsplash.com/photo-1485827404727-83b0f562737b?w=800&q=80",
+      "tags": "AI, Tips",
+      "excerpt": "Boost productivity and land interviews faster with the best AI tools for resumes, ATS checks, and interview prep."
+    }
+  ],
+  "tokens": {
+    "47ca9a25c2692bf69761ecffd412eaebe271e977320593c1d7b4d98e382017c1": "1",
+    "6483b24a1c6210e7902992665101b900bc419ad573853d93ea3d4284dbfcce58": "1",
+    "1a68dbbde5b65a685ab41e6739fe1d65e28a51341ea2e1b5ed972fee6c78b07d": "1",
+    "c15c47e03dec8e7b970fab78751f6aee27ded473bda46a6d052d93214596670d": "1",
+    "314089a0ae6db2583be36308c49a23d4b7e76d6765b60bd7831122459aaa8493": "1",
+    "9ce1dc530667c6b487cb61f33b0ca1654003d20bd5a84ed9d72e2a5cbf733cc3": "1778002833613",
+    "e19857086e67c937cfd4ab0d120bdac4c10ac68cc29104b93d1c7d1f4f156dfc": "1778002833613",
+    "4c7a3e361a0bcb1752967d5ba080730b38608e95dfc012b1f16c02570243e6df": "1778002833613",
+    "6344661d9c1a0aa4f5e61fffc2036bb08f8dddd9de7a290d0858e4b883e5303b": "1778002833613",
+    "b719e588eda3d3f228696c1cce9d614d56e78053f024f099c76ff605924fadf2": "1778002833613",
+    "811479ded0bceceb527c58bc248e863804d5033d8613b2bccc3afffbac365846": "1778002833613",
+    "471325c69fcf5b2bb59ebd08f81f0eaca44207f1cc00c3761ef8ed8004244bc1": "1778002833613",
+    "e4306c7e4e3f8b3d90365c04339a581f2d2a54846a5b02c7ebd258812b4a99d1": "1778002833613",
+    "eb852e6fd4b6e430ad03bbc8c43d90a6ea09ee7fa4ba926f1a53c5926b1a5e0b": "1778002833613",
+    "e85a28cc0c562e0fc17d307edbc0931d24b37ad430f9c5b43e4060e176c72b11": "1778002833613",
+    "ef5a1f06208c6568d0bd7133f8f1e91cacae176b1357db602f3b2d052534899a": "1778002833613",
+    "1ae304a25694883a62b084aa80d5867e6c41a261ce13504ca6a54a5cb4202b20": "1778002833613",
+    "82414e6d5e93238e400e2e73bd5dca9b57047b0f737e041e596fb3a7254d7914": "1778002833613",
+    "df717e52a70276f953bb4706bef3e22495b6d7b5ceb6a74a350b112901501fb6": "1778002833613",
+    "e462df158797a739aef2cf4060b9e7eac08bb63e59e763a62a601681af17bbbd": "1778002833613",
+    "311982c3d61c19939fe6dd88e379fadc4824915f1e3345892a44b68cf8b301a2": "1778002833613",
+    "b6b50f0f4a3ddcade32aef8c9ccb4544802f6035aa5e395a096e33abb0a69b07": "1778002833613",
+    "1aee4148135d4adfa591c158b9288af11cc90494b0d986c47ee33b3cbae86e9a": "1778002833613",
+    "161c0668447801b1e9fcac0e2701c11899645dc3265fc776afcaf63ed77eec5b": "1778002833613",
+    "6a010e9c8ae9840df4d28472baa8979dd8218012dcc730e4393e5e6a30918b49": "1778002833613",
+    "c8612a7513b78348673b3324b7dfda47b856038fbdd2c256b157536fc9d1064b": "1778002833613",
+    "497cb80e4bb91e132942df70e23fdcd84808f7fc27cc7390567fd0801f2a611f": "1778002833613",
+    "d5ab3823b7019b748e651aa8de42f96c3299aedc4f271bdc33b34adff673d55b": "1778002833613",
+    "42b85b0d3a370fef014142504140c1b53e39ec2ba19b0d762e337f58623be78e": "1778002833613",
+    "0ed227bcc930491b114f371a86d6fa5db9f573ed3eb399ec47ca3da91a21ffe9": "1778002833613",
+    "c65261fb86210ae73ddd94cebc09ada7c256ca8bdd987e635e036692669c1bb7": "1778002833613",
+    "5e1fe3b613e9c843a83b85557d15ef7bddc1955505a2e00751367129be3e8b95": "1778002833613",
+    "1a47cb44bfb9afd9a02701429ccfc77a930dd8a88b24c29fcf3e26c8f4c9ec57": "1778002833613",
+    "694d57cd0f009148e8facd7daf3de7aab619ab713a5fb989ee2137b0ff0ee6c6": "1778002833613",
+    "dc22d76cbd28dc5dd3e1bf08019d922cc2bf34c7f0a0067ae11a27d642cae8a1": "1778002833613",
+    "0b4bfc3f808b57f0620598acd02c360034faf71ad2bb130f2e659886460c7c6d": "1778002833613",
+    "e299293bf2d74d239ea5c6ba952e63f54dc1cc676a6b52bc93a61a2a659ea29a": "1778002833613",
+    "61d490872be45d30a58ae10171a782fc53c227e4181bc08e9dfad780382b13d6": "1778002833613",
+    "9d25f8e76a0002409e3ef68835bacdb48b982beaa0ee49a8326272d9f7d8280e": "1778002833613",
+    "9924e13246f074cd973a64ceb42e9f5aa97c008df735d55e3a7cf330e1f403f0": "1778002833613",
+    "c76367c49425e9cee9c27a5d7f9da5fe8d610349271fcc7a3a73d64184e172aa": "1778002833613",
+    "29cbc005d6ea0ec30f6ab1f5033c30b3cae2300fad43dfc914699dee76429b37": "1778002833613",
+    "c6f68ff04943e2d8b1973b96b192e6d11a47b2122ba0c03274417fc448d5380b": "1778002833613",
+    "bbb1e1f7db19ab86d1cffbf104ac7ee4935723ca85073790cd2a07d5c9a13fc6": "1778002833613",
+    "1ae5c2fa784df659449f2f516a63c583a8e1b7615cc50925274b68b2ca80c7f3": "1",
+    "b585e76aee183374a6e0e4568f785b8315fe1046a619a6132b10a5bb3fd66d8c": "1",
+    "d8b8b8a84286ba65fb28552bfe9ecc5d025c04c4ae6db5792756a2378ca4fb65": "1778002833613",
+    "87bba366388705ae1a6b10e57ece95279e2f47eefe493c71262f07107307e641": "1778002833613",
+    "6694b2a0432f073b3819ff1d8f92599785484b2e2906195aac20d765b69e9bbc": "1778002833613",
+    "d90f7e5c851cf3b09813d1f9c2484f10d255182117373b7476485baff182822d": "1778002833613",
+    "0174626a8fd86f36173ccf341af47f0ae3e2e65bbbf512741994f998abe1be18": "1778002833613",
+    "3408c26b2dd1baec1107fd0a7890a8aa895f81cd418d520ef534ae8d095f2ebb": "1778002833613",
+    "30825b314cf12ba40721608a950a8d0d6bff2c62c2d5aa46a591f247420647d5": "1",
+    "cd4584b174c0ae4d90cc3a606f774830ebefcedfa135e5a1f147d16b805295ac": "1",
+    "6b98a2f4867c21fcf7fb571113bb405fa368e01f31d6ce9065d5b9496d2317f3": "1",
+    "e1d5aa5935ffb36ef9ec49a9f154646f7323d4d3f3b444f94be4ff31fcd590be": "1",
+    "a973536606f4daaf534ffde1dd87a13d4a7d699ca74bb45943ed63b49fd7e01a": "1",
+    "f96a89888dab2ad3ebfa5791d99ffd5bb8fec81177ffbaf3536eb2806794f9e6": "1",
+    "77deb5857c24067015ef924e265e3e84d96195ad00b663045ce8fe8377570ce1": "1",
+    "f2af82df72fe50589ea4cd2372fbd9db617b0310f32818d3856d3a3de91ca217": "1",
+    "9804bcd24c7bc547cee3a57e9109dcda58f1c2b5ad5a31c429b9e5badb86e9a8": "1",
+    "89b3db84269b3684ae84ee309856c27266b71b9a12ba13b8fa11e89ee6aa7955": "1",
+    "ab75aee0050843533b12f562edbf5b54de190939c02e6680dd095617e4afa0e1": "1",
+    "778a383a78ee1da4741a8df64ca85a4c2e33a39e7208f5a0003e123ce30ed375": "1",
+    "48bbbf57ee8055dc0a4e6690cba3943aeb76fde7fd946f3c5192261a5998720a": "1778002833613",
+    "4935ebf7cfa0b33c304b3d93d3e03eb0c253f9711e09e7450830465da6fe436b": "1778002833613",
+    "d80ce7dd2aada060d7eac6abf60032906fd530415331537049c7bd62b3e6c6aa": "1778002833613",
+    "0a1f91b9f1d055ac620c52af952aea10ec19f883e1f61273781634f12054cd75": "1778002833613",
+    "640850f7bfc762ef297aad2abc1d7ddcb94fde088b4b5f59ef2fbb155c72ce2c": "1778002833613",
+    "bba005b07d7a60c1ee746e6780a5543075048724710646ad4ec52afd4ce47458": "1778002833613",
+    "3715018b9254d0ec88f9e62cebd74cb1064c3e87a88b890e5aaf1fbe0a9fb32d": "1778002833613",
+    "abe779c2cc47bf7e3adb3415e02a919683419d93f205ac7a111c7d4e44feb67b": "1778002833613",
+    "be6817c46dc78a91cafc2088b520b04a179b6feb73746d5c1973a62d566c0b24": "1778002833613",
+    "8ebdd7e5d2c15b38e0931713108e1729d1f213ee2ddd5e80596acbe3590c9384": "1778002833613",
+    "8de6bdffdda8c1d7ac8b05e623c573015bedd02a19f29c8e2c4e62347e81d13d": "1778002833613",
+    "bd967e1d2860fb1f297aa86ec6b08dcffef612998a9be06cea764b84999fbb24": "1778002833613",
+    "03e2f09f1ca4489c222fcaf8628f828cd9f4e5f85acb009034ee98c5db62d920": "1778002833613",
+    "55f7015a75dbf5dd76078e9dbc85abafaf6cdb35af9683a55988e030b0b9ee43": "1778002833613",
+    "fa3ba660c54b0dcb0c353914bf2df13e45919177e7a21ca3d27fa6c262d41acd": "1778002833613",
+    "510db71d6e47222535e4f4e9b89c67944b5ab7fac09c07041f74fad9fdca0ceb": "1778002833613",
+    "5ce608274b21d450c65479c98ca229cc38aab0495cf4e73c8b892a32b189aaaa": "1778002833613",
+    "8dc1ed4df9af43f65c5ae6b3c571f426de7c919288b3b82eadac5fa118d02d19": "1778002833613",
+    "53cd448f70668bc6ab7d0c10f65dacd3b4602ca7d90be26aea516b80d65e6faa": "1778002833613",
+    "dd397957d23f67b547634a0910c7f3a42673e519892c81e9247a9decf2a5b1c2": "1778002833613",
+    "67b4f0fb084e8aa090da922410927490655f8f4b6ecf30a2f3b976c9db2f3fe2": "1778002833613",
+    "e1241f5d03532f9e3d89999096ad516c878f2891a4428512c88caffe74d474eb": "1778002833613",
+    "56e9862b1d48fb72156569216221c86505e601b709d7a25ece3d364a0aa1a211": "1778002833613",
+    "8867d60357ce77d32f8113719f3858e1d96667dfeeab74aff0c9df0b788b96c7": "1778002833613",
+    "fecd487088bf03542bcfd8ef6abe521ddfe49d46e5e0c6d6315b6e2a2c31433d": "1778002833613",
+    "ca8bc8190b2bd347e4fa178c19bdc8cd7edee7af06cac080294188e96cd41a90": "1778002833613",
+    "5a50caf21892529dc2284e7f31e7bc6a334e108ec04a52fa01866e2902816623": "1",
+    "e2d8624c843d51f446f25e54003c5850cf00b2c01081be5b8a0af4b073c0525b": "1",
+    "7b1c75fa82db88f90ec327c24df841999858f9f0f85d391102a4f046d605ccf0": "1",
+    "d79dd2e360ce330a9fc20782f6d60b5b60d39672e7e1b1f8b7a11d07452756b3": "1778002833613",
+    "8f4e15f2f3bbcaedd20c22f4c8d16e9cd310e37ab0a6db873423133ea5e82176": "1778002833613",
+    "7b541a26fed47800fdca7dea16e7b08ab9f5d978fd21f7620776a8cf735efc6b": "1",
+    "eedcf0aa074546be8ad70afb71c0f189f83258c361effc3f02688870eb791574": "1778002833613",
+    "e00e1ae716bb5d541ca5f7edb1ec355f0027cdc496a8c1487cf68c02eb267ea5": "1778002833613",
+    "f074ebb13a71bca70ddac564fe7344d4b3cb95f718ff508b00ed064e78447ef0": "1780423923269jiyn",
+    "cd37b6de726235a26675268ab352c298361206d28111c2a8b0a56c74ed74920e": "1",
+    "610476ed1e4fa63ea7b286d2eca50d9260effc29e75f228f105bf442cf212bb5": "1778002833613",
+    "c73e04ea77e9f846a876eeccac08daae47ccae28f0eab9ca285eee54d647267a": "1",
+    "b5a8b184d9adf9327fb086e65bf59df1fcc19e9432b372138ddbb17cfdec8518": "1778002833613",
+    "5fc0207e1a9f44871d5a56495a0b79b13a1b3ec1cfb2d0f3195babe3996adde0": "1778002833613",
+    "ba2b92a203ef5a2bee82faca55ff5e6359462ff2d4241f4c05207a1c0782a814": "1778002833613",
+    "cd2a9f1039f3f68c0f178e0370bd37622dd24fa28b7db01afab790f56cfda89d": "1",
+    "bf685c4fe3ca282df6569e5f3b58f0fb0cc528cf1f0daec30aa20e72c4590334": "1",
+    "8aa227b77b80dea3a42b09e28a79c2fc7a9147b73c35e89716175669de41634f": "1",
+    "a7fbd8ec2aeececb1855e8ae4d0efed708e347bdd6c06192c4774b155c0b35e7": "1",
+    "eaed83057a9f480ebd232c366da2380029226ea1d98d48cf0e2180983a76207c": "1",
+    "ccedb909ebb4607c13f7ab78849d191971f42afbb9caa07373fe86bf5dadf300": "1",
+    "be855829f57eb30feeddd420e933318def235cb391b3ebfb5e2afbd033b4864b": "1",
+    "82c2c1f606c368b72ce328df20e694edf04209e60b4c6bbb825ff0c8295a8a6c": "1",
+    "11ff78d3438f4e4145c92bda80bb7db18d8c9a564fc1b94f96f8af1daa2fe75c": "1",
+    "2b0d0c94da6a887ffdac6df91e4b1ff05c6adaf94e6886de4a45e5a26407c605": "1778002833613",
+    "28bd92208671e43623e85c46aba00d4ad4f349957ab3666a17cc39075ed15206": "1",
+    "b0bc2969d8d5e459127c97b181422440552e93ecfe25000ec83831ac399f7f34": "1778002833613",
+    "e8e4e8be917063a5d07b0dc623267317e4c11156450a2edae842605fb54268d7": "1780418241082",
+    "8572522378af533e082b7606a09a4b090cdaf2e4cc5b65e194428550849ac533": "1780418241082",
+    "d86d7e7681f4735e0593e117ff826f7b8fee8c56334c3742149842bf908cda6c": "1780418241082",
+    "3d726b8c18a69c187c07ed0f77decc26c59ff078e74f17956b6d75124f1cd0fc": "1780418241082"
+  },
+  "adminTokens": {
+    "3819d3b6e9ca74fb3d290cc8876ce23cbfcdc9415f0dfecae878abf3ace8f097": {
+      "userId": "1",
+      "createdAt": 1780417119587,
+      "expiresAt": 1780445919587,
+      "ip": "::1"
+    },
+    "a10b1c681fce9337cc85b99050e9b0341edf8830fa3ad3a49d352c11b3ea177e": {
+      "userId": "1",
+      "createdAt": 1780420845807,
+      "expiresAt": 1780449645807,
+      "ip": "::1"
+    },
+    "78f4dd3b12db3ba53adcd4ec1fb14c3eff1baabfd961f983dda9e82149ede7f4": {
+      "userId": "1",
+      "createdAt": 1780485192115,
+      "expiresAt": 1780513992115,
+      "ip": "::1"
+    }
+  },
+  "auditLog": [
+    {
+      "id": "audit_1780485192115_flj5j",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-03T11:13:12.115Z"
+    },
+    {
+      "id": "audit_1780485118213_e5oud",
+      "adminId": "1",
+      "action": "ADMIN_LOGOUT",
+      "details": {
+        "ip": "::1"
+      },
+      "at": "2026-06-03T11:11:58.213Z"
+    },
+    {
+      "id": "audit_1780484876762_53txu",
+      "adminId": "1",
+      "action": "USER_SESSIONS_REVOKED",
+      "details": {
+        "targetId": "1780418241082",
+        "ip": "::1"
+      },
+      "at": "2026-06-03T11:07:56.762Z"
+    },
+    {
+      "id": "audit_1780484212569_85z4t",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-03T10:56:52.569Z"
+    },
+    {
+      "id": "audit_1780484132284_qaui0",
+      "adminId": "1",
+      "action": "ADMIN_LOGOUT",
+      "details": {
+        "ip": "::1"
+      },
+      "at": "2026-06-03T10:55:32.284Z"
+    },
+    {
+      "id": "audit_1780484116838_z6tuz",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-03T10:55:16.839Z"
+    },
+    {
+      "id": "audit_1780428239973_2lt0a",
+      "adminId": "1",
+      "action": "USER_UPDATE",
+      "details": {
+        "targetId": "1778002833613",
+        "ip": "::1",
+        "changes": {
+          "name": true,
+          "email": true,
+          "role": "user",
+          "plan": "free",
+          "resetUsage": false
+        }
+      },
+      "at": "2026-06-02T19:23:59.973Z"
+    },
+    {
+      "id": "audit_1780428226494_9b5ub",
+      "adminId": "1",
+      "action": "USER_UPDATE",
+      "details": {
+        "targetId": "1",
+        "ip": "::1",
+        "changes": {
+          "name": true,
+          "email": true,
+          "role": "admin",
+          "plan": "premium_yearly",
+          "resetUsage": false
+        }
+      },
+      "at": "2026-06-02T19:23:46.494Z"
+    },
+    {
+      "id": "audit_1780424036510_pdypx",
+      "adminId": "1",
+      "action": "BLOG_CREATE",
+      "details": {
+        "blogId": "b1780424036510",
+        "ip": "::1"
+      },
+      "at": "2026-06-02T18:13:56.510Z"
+    },
+    {
+      "id": "audit_1780421179901_nc2cr",
+      "adminId": "1",
+      "action": "JOB_CREATE",
+      "details": {
+        "jobId": "j1780421179898",
+        "ip": "::1"
+      },
+      "at": "2026-06-02T17:26:19.901Z"
+    },
+    {
+      "id": "audit_1780420931918_gi19u",
+      "adminId": "1",
+      "action": "JOB_CREATE",
+      "details": {
+        "jobId": "j1780420931912",
+        "ip": "::1"
+      },
+      "at": "2026-06-02T17:22:11.918Z"
+    },
+    {
+      "id": "audit_1780420872352_u3b52",
+      "adminId": "1",
+      "action": "JOB_DELETE",
+      "details": {
+        "jobId": "j1780417196007",
+        "ip": "::1"
+      },
+      "at": "2026-06-02T17:21:12.352Z"
+    },
+    {
+      "id": "audit_1780420845807_36kt0",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-02T17:20:45.807Z"
+    },
+    {
+      "id": "audit_1780417196009_h763t",
+      "adminId": "1",
+      "action": "JOB_CREATE",
+      "details": {
+        "jobId": "j1780417196007",
+        "ip": "::1"
+      },
+      "at": "2026-06-02T16:19:56.009Z"
+    },
+    {
+      "id": "audit_1780417119587_pp3po",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-02T16:18:39.587Z"
+    },
+    {
+      "id": "audit_1780416604391_4elm7",
+      "adminId": "1",
+      "action": "ADMIN_LOGOUT",
+      "details": {
+        "ip": "::1"
+      },
+      "at": "2026-06-02T16:10:04.391Z"
+    },
+    {
+      "id": "audit_1780416560437_ox03f",
+      "adminId": "1",
+      "action": "USER_UPDATE",
+      "details": {
+        "targetId": "1778002833613",
+        "ip": "::1",
+        "changes": {
+          "name": true,
+          "email": true,
+          "role": "user",
+          "plan": "premium_monthly",
+          "resetUsage": false
+        }
+      },
+      "at": "2026-06-02T16:09:20.437Z"
+    },
+    {
+      "id": "audit_1780416529996_b4ca9",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-02T16:08:49.996Z"
+    },
+    {
+      "id": "audit_1780413668004_owrci",
+      "adminId": "1",
+      "action": "ADMIN_LOGIN",
+      "details": {
+        "ip": "::ffff:127.0.0.1",
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-02T15:21:08.004Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app_1780417437634",
+      "userId": "1778002833613",
+      "jobTitle": "Lead Data Scientist",
+      "company": "GoStravvy",
+      "location": "Gurugram, Haryana",
+      "applyLink": "https://www.hirist.tech/j/lead-data-scientist-1639959",
+      "status": "offered",
+      "appliedDate": "2026-06-02",
+      "interviewDate": null,
+      "notes": "Match: AI scoring unavailable — showing real job listing",
+      "salary": "",
+      "createdAt": "2026-06-02T16:23:57.634Z"
+    },
+    {
+      "id": "app_1780417637679",
+      "userId": "1778002833613",
+      "jobTitle": "Backend Developer – MERN Stack",
+      "company": "Techostinger India Private Limited",
+      "location": "Greater Noida, Uttar Pradesh",
+      "applyLink": "https://bebee.com/in/jobs/backend-developer-mern-stack-techostinger-india-private-limited-greater-noida-uttar-pradesh--theirstack-697034516",
+      "status": "saved",
+      "appliedDate": "2026-06-02",
+      "interviewDate": null,
+      "notes": "Match: Job title and location match",
+      "salary": "",
+      "createdAt": "2026-06-02T16:27:17.679Z"
+    },
+    {
+      "id": "app_1780495282643",
+      "userId": "1",
+      "jobTitle": "Fresher Backend Developer Jobs in Gurgaon",
+      "company": "Cosmoquick",
+      "location": "Gurugram, Haryana",
+      "applyLink": "https://cosmoquick.com/jobs-in/gurgaon/backend-developer-jobs/fresher",
+      "linkedInUrl": "",
+      "naukriUrl": "",
+      "portal": "Cosmoquick",
+      "jobType": "Full-time",
+      "posted": "2 days ago",
+      "matchScore": 60,
+      "topSkills": [],
+      "status": "rejected",
+      "appliedDate": "2026-06-03",
+      "interviewDate": null,
+      "notes": "Why match: job title matches and location is nearby\nMatch score: 60%",
+      "salary": "",
+      "createdAt": "2026-06-03T14:01:22.644Z"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub_1780413718711",
+      "userId": "1",
+      "planId": "premium_monthly",
+      "status": "active",
+      "amount": 199,
+      "currency": "INR",
+      "startDate": "2026-06-02T15:21:58.711Z",
+      "endDate": "2026-07-02T15:21:58.711Z",
+      "razorpayOrderId": "order_mock_79ltjxck",
+      "razorpayPaymentId": "pay_mock_57rtgsmt",
+      "razorpaySignature": "sig_mock_8u5wj5j8",
+      "createdAt": "2026-06-02T15:21:58.711Z"
+    },
+    {
+      "id": "sub_1780413759977",
+      "userId": "1",
+      "planId": "premium_yearly",
+      "status": "active",
+      "amount": 1499,
+      "currency": "INR",
+      "startDate": "2026-06-02T15:22:39.977Z",
+      "endDate": "2027-06-02T15:22:39.977Z",
+      "razorpayOrderId": "order_mock_tvy5r6ai",
+      "razorpayPaymentId": "pay_mock_8clvn7no",
+      "razorpaySignature": "sig_mock_icm06vqa",
+      "createdAt": "2026-06-02T15:22:39.977Z"
+    },
+    {
+      "id": "sub_1780416737892",
+      "userId": "1778002833613",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-02T16:12:17.892Z",
+      "endDate": "2026-08-31T16:12:17.892Z",
+      "razorpayOrderId": "order_mock_y0au2yyh",
+      "razorpayPaymentId": "pay_mock_1x58sboo",
+      "razorpaySignature": "sig_mock_62p2ku0w",
+      "createdAt": "2026-06-02T16:12:17.892Z"
+    },
+    {
+      "id": "sub_1780416986968",
+      "userId": "1778002833613",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-02T16:16:26.968Z",
+      "endDate": "2026-08-31T16:16:26.968Z",
+      "razorpayOrderId": "order_mock_p89vdsca",
+      "razorpayPaymentId": "pay_mock_dagulpuu",
+      "razorpaySignature": "sig_mock_1iovsu0g",
+      "createdAt": "2026-06-02T16:16:26.968Z"
+    },
+    {
+      "id": "sub_1780428484199",
+      "userId": "1778002833613",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-02T19:28:04.191Z",
+      "endDate": "2026-08-31T19:28:04.191Z",
+      "razorpayOrderId": "order_SwsSDiKEUL0pWC",
+      "razorpayPaymentId": "pay_SwsUtcdHedQcqK",
+      "razorpaySignature": "2695bbc800b6ed47acf19b5b6bfbccd33e78e7ea325526f0a4db6fd1cf3b68b0",
+      "createdAt": "2026-06-02T19:28:04.199Z"
+    },
+    {
+      "id": "sub_1780481800951",
+      "userId": "1",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-03T10:16:40.950Z",
+      "endDate": "2026-09-01T10:16:40.950Z",
+      "razorpayOrderId": "order_mock_nv7ezbut",
+      "razorpayPaymentId": "pay_mock_s0urhmm1",
+      "razorpaySignature": "sig_mock_75yfwd28",
+      "createdAt": "2026-06-03T10:16:40.951Z"
+    },
+    {
+      "id": "sub_1780482497726",
+      "userId": "1",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-03T10:28:17.726Z",
+      "endDate": "2026-09-01T10:28:17.726Z",
+      "razorpayOrderId": "order_h8upcv8r6b",
+      "razorpayPaymentId": "pay_mock_th791c8h",
+      "razorpaySignature": "sig_mock_te8l8q35",
+      "createdAt": "2026-06-03T10:28:17.726Z"
+    },
+    {
+      "id": "sub_1780482540154",
+      "userId": "1",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-03T10:29:00.154Z",
+      "endDate": "2026-09-01T10:29:00.154Z",
+      "razorpayOrderId": "order_p6k1ve8mezk",
+      "razorpayPaymentId": "pay_mock_70h2zx5n",
+      "razorpaySignature": "sig_mock_ihbzo3ya",
+      "createdAt": "2026-06-03T10:29:00.154Z"
+    },
+    {
+      "id": "sub_1780482657552",
+      "userId": "1",
+      "planId": "premium_quarterly",
+      "status": "active",
+      "amount": 499,
+      "currency": "INR",
+      "startDate": "2026-06-03T10:30:57.552Z",
+      "endDate": "2026-09-01T10:30:57.552Z",
+      "razorpayOrderId": "order_Sx7sBj5o6vcZRV",
+      "razorpayPaymentId": "pay_Sx7sYJdHjdbDGd",
+      "razorpaySignature": "e6e30b20469b652a6b0fda46ccc18cc712014cdb9f0f800a547d5985a34ff2a3",
+      "createdAt": "2026-06-03T10:30:57.552Z"
+    }
+  ],
+  "pendingOrders": {},
+  "adminSessions": {},
+  "adminAudit": [
+    {
+      "id": "aud_1780483298090",
+      "at": "2026-06-03T10:41:38.090Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483297766",
+      "at": "2026-06-03T10:41:37.766Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483297546",
+      "at": "2026-06-03T10:41:37.546Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483297233",
+      "at": "2026-06-03T10:41:37.233Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483296856",
+      "at": "2026-06-03T10:41:36.856Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483296603",
+      "at": "2026-06-03T10:41:36.603Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483296293",
+      "at": "2026-06-03T10:41:36.293Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483295589",
+      "at": "2026-06-03T10:41:35.589Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483294786",
+      "at": "2026-06-03T10:41:34.786Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483294031",
+      "at": "2026-06-03T10:41:34.031Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483293708",
+      "at": "2026-06-03T10:41:33.708Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483293451",
+      "at": "2026-06-03T10:41:33.451Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483293282",
+      "at": "2026-06-03T10:41:33.282Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483293063",
+      "at": "2026-06-03T10:41:33.063Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483292882",
+      "at": "2026-06-03T10:41:32.882Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483291502",
+      "at": "2026-06-03T10:41:31.502Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483228753",
+      "at": "2026-06-03T10:40:28.753Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483225984",
+      "at": "2026-06-03T10:40:25.984Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483225015",
+      "at": "2026-06-03T10:40:25.015Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483224571",
+      "at": "2026-06-03T10:40:24.571Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483224109",
+      "at": "2026-06-03T10:40:24.109Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483223591",
+      "at": "2026-06-03T10:40:23.592Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483222917",
+      "at": "2026-06-03T10:40:22.917Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483221931",
+      "at": "2026-06-03T10:40:21.931Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483033369",
+      "at": "2026-06-03T10:37:13.369Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483033187",
+      "at": "2026-06-03T10:37:13.187Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483033004",
+      "at": "2026-06-03T10:37:13.004Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780483032077",
+      "at": "2026-06-03T10:37:12.077Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482694661",
+      "at": "2026-06-03T10:31:34.661Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482694534",
+      "at": "2026-06-03T10:31:34.534Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482694346",
+      "at": "2026-06-03T10:31:34.346Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482694031",
+      "at": "2026-06-03T10:31:34.031Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482693336",
+      "at": "2026-06-03T10:31:33.336Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482692760",
+      "at": "2026-06-03T10:31:32.760Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482692066",
+      "at": "2026-06-03T10:31:32.066Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    },
+    {
+      "id": "aud_1780482691018",
+      "at": "2026-06-03T10:31:31.018Z",
+      "action": "admin_login",
+      "adminId": "1",
+      "ip": "::1",
+      "email": "admin@jobsync.ai"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<title>About JobSyncAI — AI Job Search & Career Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.12)">Login</a>
+    <a class="dnl auth-guest" href="signup.html" >Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+</div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd)">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none;margin-top:1rem;border-top:1px solid var(--bd)">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+<div id="app">
+  <div class="page seo-page on">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>About JobSyncAI</h2>
+      <p>Learn how JobSyncAI helps job seekers in India with AI-powered search, ATS scoring, and resume tools.</p>
+    </div>
+    <div class="seo-content"><p>JobSyncAI is an AI-powered career platform built for job seekers in India. We combine intelligent job matching, ATS resume analysis, resume rewriting, cover letter generation, and personalized career guidance in one place.</p>
+<h2>Our mission</h2>
+<p>We help candidates find relevant roles faster, present their skills clearly to recruiters, and improve their chances of passing applicant tracking systems (ATS).</p>
+<h2>What we offer</h2>
+<ul>
+<li><a href="search.html">AI Job Search</a> — match scores and apply links for real listings</li>
+<li><a href="latest.html">Latest Curated Jobs</a> — hand-picked roles aligned with your interests</li>
+<li><a href="ats.html">ATS Score Checker</a> — grade your resume for keyword and formatting fit</li>
+<li><a href="resume.html">Resume Builder</a> — AI rewrite and tailor your CV for any role</li>
+<li><a href="cover-letter.html">Cover Letter Generator</a> — tailored letters for each application</li>
+<li><a href="tips.html">Career Tips</a> — interview prep, salary, and career advice</li>
+<li><a href="blog.html">Blog</a> — guides on job search, ATS, and hiring trends</li>
+</ul>
+<p class="seo-note">JobSyncAI is designed and developed by Vedant Shukla. For questions, visit our <a href="contact.html">Contact</a> page or read the <a href="faq.html">FAQ</a>.</p></div>
+  </div>
+</div>
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

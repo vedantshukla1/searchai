@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Your AI-powered career dashboard — track applications, build resumes, prepare for interviews, and grow your career with JobSyncAI.">
+<title>Career Dashboard | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- STYLES CONSOLIDATED INTO style.css -->
+</head>
+<body>
+
+<!-- Mobile Overlay -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeDashSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="dash-sidebar" id="dashSidebar">
+  <nav class="sidebar-nav">
+    <a class="sidebar-item" href="index.html">
+      <span class="s-icon">🏠</span> Home
+    </a>
+    <a class="sidebar-item" href="search.html">
+      <span class="s-icon">🔍</span> Search Jobs
+    </a>
+    <a class="sidebar-item" href="latest.html">
+      <span class="s-icon">⭐</span> Latest Jobs
+    </a>
+    <a class="sidebar-item" href="ats.html">
+      <span class="s-icon">📊</span> ATS Score
+    </a>
+    <div class="sidebar-item" data-panel="resume" onclick="switchDashPanel('resume', this)">
+      <span class="s-icon">📄</span> Resume Builder
+    </div>
+    <a class="sidebar-item" href="cover-letter.html">
+      <span class="s-icon">💌</span> Cover Letter
+    </a>
+
+    <div class="sidebar-item active" data-panel="dashboard" onclick="switchDashPanel('dashboard', this)">
+      <span class="s-icon">📊</span> Dashboard Overview
+    </div>
+    <div class="sidebar-item" data-panel="profile" onclick="switchDashPanel('profile', this)">
+      <span class="s-icon">👤</span> My Profile
+    </div>
+    <div class="sidebar-item" data-panel="applications" onclick="switchDashPanel('applications', this)">
+      <span class="s-icon">💼</span> Applications <span class="s-badge" id="sb-apps-count" style="display:none">0</span>
+    </div>
+    <div class="sidebar-item" data-panel="saved" onclick="switchDashPanel('saved', this)">
+      <span class="s-icon">❤️</span> Saved Jobs
+    </div>
+    <div class="sidebar-item" data-panel="coach" onclick="switchDashPanel('coach', this)">
+      <span class="s-icon">🤖</span> AI Career Coach
+    </div>
+
+    <div class="sidebar-item" data-panel="interviews" onclick="switchDashPanel('interviews', this)">
+      <span class="s-icon">📅</span> Interviews <span class="s-badge" id="sb-iv-count" style="display:none">0</span>
+    </div>
+    <div class="sidebar-item" data-panel="messages" onclick="switchDashPanel('messages', this)">
+      <span class="s-icon">💬</span> Messages <span class="s-badge" id="sb-msg-count" style="display:none">0</span>
+    </div>
+
+    <div class="sidebar-item" data-panel="learning" onclick="switchDashPanel('learning', this)">
+      <span class="s-icon">📚</span> Learning Hub
+    </div>
+    <div class="sidebar-item" data-panel="assessments" onclick="switchDashPanel('assessments', this)">
+      <span class="s-icon">🏆</span> Skill Assessments
+    </div>
+
+    <a class="sidebar-item" href="blog.html">
+      <span class="s-icon">📰</span> Blog
+    </a>
+
+    <div class="sidebar-item" data-panel="settings" onclick="switchDashPanel('settings', this)">
+      <span class="s-icon">⚙️</span> Settings
+    </div>
+    <div class="sidebar-item" style="color: var(--dash-red);" onclick="doLogout()">
+      <span class="s-icon">🚪</span> Logout
+    </div>
+    <div class="sidebar-item mobile-only-close" style="color: var(--dash-text-2); margin-top: 0.5rem; display: none !important;" onclick="toggleDarkMode()">
+      <span class="s-icon">🌓</span> Toggle Theme
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user-card">
+      <div class="sidebar-user-avatar" id="sidebarAvatar">V</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+        <div class="sidebar-user-plan" id="sidebarUserPlan">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- HEADER MOUNTED VIA header.js -->
+<header id="headerNav" class="header-nav"></header>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="dash-main">
+  <!-- Dynamic Seeker Dashboard Header -->
+  <div class="dash-main-header"  style="margin-bottom: 2rem;">
+    <button class="btn btn-outline" onclick="switchDashPanel('dashboard', document.querySelector('[data-panel=dashboard]'))" id="backToDashBtn" style="display:none; margin-bottom: 1rem; width: auto;">← Back to Dashboard Menu</button>
+    <h1 id="headerTitle" style="font-size: 1.8rem; font-weight: 800; color: var(--dash-text); margin: 0 0 0.4rem;">Dashboard</h1>
+    <div class="breadcrumb" id="headerBreadcrumb" style="font-size: 0.82rem; color: var(--dash-text-3);">Welcome back! Here's your career overview.</div>
+  </div>
+
+  <!-- ─── DASHBOARD PANEL ─── -->
+  <section class="dash-panel active" id="panel-dashboard">
+    <div class="dashboard-layout">
+      <!-- Mobile local sidebar dropdown toggle button -->
+      <button class="mobile-sidebar-toggle btn btn-outline" id="localSidebarToggle" style="width: 100%; justify-content: space-between; align-items: center; margin-bottom: 1rem;" onclick="toggleLocalSidebar()">
+        <span id="activeDropdownMenuText">📊 Dashboard Overview</span>
+        <span>▼</span>
+      </button>
+
+      <!-- LOCAL SIDEBAR ELEMENT -->
+      <aside class="local-sidebar">
+        <div style="font-weight: 700; font-size: 0.72rem; color: var(--dash-text-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; padding-left: 0.75rem;">Dashboard Menu</div>
+        <div class="sidebar-item active" data-panel="dashboard" onclick="switchDashPanel('dashboard', this)">
+          <span class="s-icon">📊</span> Dashboard Overview
+        </div>
+        <div class="sidebar-item" data-panel="profile" onclick="switchDashPanel('profile', this)">
+          <span class="s-icon">👤</span> My Profile
+        </div>
+        <div class="sidebar-item" data-panel="applications" onclick="switchDashPanel('applications', this)">
+          <span class="s-icon">💼</span> Applications <span class="s-badge" id="sb-apps-count" style="display:none">0</span>
+        </div>
+        <div class="sidebar-item" data-panel="saved" onclick="switchDashPanel('saved', this)">
+          <span class="s-icon">❤️</span> Saved Jobs
+        </div>
+        <div class="sidebar-item" data-panel="coach" onclick="switchDashPanel('coach', this)">
+          <span class="s-icon">🤖</span> AI Career Coach
+        </div>
+        <div class="sidebar-item" data-panel="interviews" onclick="switchDashPanel('interviews', this)">
+          <span class="s-icon">📅</span> Interviews <span class="s-badge" id="sb-iv-count" style="display:none">0</span>
+        </div>
+        <div class="sidebar-item" data-panel="messages" onclick="switchDashPanel('messages', this)">
+          <span class="s-icon">💬</span> Messages <span class="s-badge" id="sb-msg-count" style="display:none">0</span>
+        </div>
+        <div class="sidebar-item" data-panel="learning" onclick="switchDashPanel('learning', this)">
+          <span class="s-icon">📚</span> Learning Hub
+        </div>
+        <div class="sidebar-item" data-panel="assessments" onclick="switchDashPanel('assessments', this)">
+          <span class="s-icon">🏆</span> Skill Assessments
+        </div>
+        <div class="sidebar-item" data-panel="settings" onclick="switchDashPanel('settings', this)">
+          <span class="s-icon">⚙️</span> Settings
+        </div>
+        <div class="sidebar-divider" style="height: 1px; background: var(--dash-border); margin: 0.5rem 0;"></div>
+        <div class="sidebar-item" style="color: var(--dash-red);" onclick="doLogout()">
+          <span class="s-icon">🚪</span> Logout
+        </div>
+        <div style="margin-top: 1rem; border-top: 1px solid var(--dash-border); padding-top: 1rem;">
+          <div class="sidebar-user-card" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem; border-radius: var(--dash-radius-sm); background: var(--dash-surface-2); border: 1px solid var(--dash-border);">
+            <div class="sidebar-user-avatar" id="localSidebarAvatar" style="width: 36px; height: 36px; border-radius: 8px; background: var(--dash-primary); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">V</div>
+            <div class="sidebar-user-info" style="overflow: hidden;">
+              <div class="sidebar-user-name" id="localSidebarUserName" style="font-size: 0.82rem; font-weight: 600; color: var(--dash-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Loading...</div>
+              <div class="sidebar-user-plan" id="localSidebarUserPlan" style="font-size: 0.68rem; color: var(--dash-text-3);">Free Plan</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <div class="dashboard-main-content" style="flex: 1; display: flex; flex-direction: column; gap: 2rem; min-width: 0;">
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card" style="--kpi-accent: var(--dash-primary)">
+            <div class="kpi-icon" style="background: var(--dash-primary-light)">📊</div>
+            <div class="kpi-value" id="kpi-completion">0%</div>
+            <div class="kpi-label">Profile Completion</div>
+            <div class="kpi-trend neutral">● Complete your profile</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--dash-green)">
+            <div class="kpi-icon" style="background: var(--dash-green-light)">📝</div>
+            <div class="kpi-value" id="kpi-ats">0</div>
+            <div class="kpi-label">ATS Resume Score</div>
+            <div class="kpi-trend up" id="kpi-ats-trend">↑ Check your score</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--dash-blue)">
+            <div class="kpi-icon" style="background: var(--dash-blue-light)">💼</div>
+            <div class="kpi-value" id="kpi-applications">0</div>
+            <div class="kpi-label">Total Applications</div>
+            <div class="kpi-trend neutral" id="kpi-apps-trend">● Start applying</div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--dash-orange)">
+            <div class="kpi-icon" style="background: var(--dash-orange-light)">⭐</div>
+            <div class="kpi-value" id="kpi-shortlisted">0</div>
+            <div class="kpi-label">Shortlisted</div>
+            <div class="kpi-trend neutral">● Awaiting</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a href="search.html" class="quick-action-btn">
+            <div class="qa-icon" style="background: var(--dash-blue-light)">🔍</div>
+            <span class="qa-label">Search Jobs</span>
+          </a>
+          <a href="resume.html" class="quick-action-btn">
+            <div class="qa-icon" style="background: var(--dash-green-light)">📄</div>
+            <span class="qa-label">Build Resume</span>
+          </a>
+          <a href="ats.html" class="quick-action-btn">
+            <div class="qa-icon" style="background: var(--dash-orange-light)">📊</div>
+            <span class="qa-label">ATS Check</span>
+          </a>
+          <div class="quick-action-btn" onclick="switchDashPanel('applications', document.querySelector('[data-panel=applications]'))">
+            <div class="qa-icon" style="background: var(--dash-primary-light)">📋</div>
+            <span class="qa-label">Track Applications</span>
+          </div>
+        </div>
+
+        <!-- Activity + Recommended Jobs -->
+        <div class="dash-grid-3">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <span class="dash-card-title">Recommended Jobs</span>
+              <a href="search.html" class="dash-card-action">View All →</a>
+            </div>
+            <div class="job-cards-grid" id="dashRecJobs" style="grid-template-columns: 1fr;">
+              <div class="empty-state"><div class="empty-state-icon">🔍</div><p>Loading jobs...</p></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <span class="dash-card-title">Recent Activity</span>
+            </div>
+            <div class="activity-list" id="dashActivity">
+              <div class="empty-state"><div class="empty-state-icon">📋</div><p>No recent activity</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROFILE PANEL ─── -->
+  <!-- ─── PROFILE PANEL ─── -->
+  <section class="dash-panel" id="panel-profile">
+    <!-- Top banner -->
+    <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); color: var(--dash-primary); padding: 0.9rem 1.2rem; border-radius: var(--dash-radius-md); font-size: 0.9rem; font-weight: 600; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.05);">
+      <span style="font-size: 1.2rem;">💡</span> Update profile to get best job
+    </div>
+
+    <!-- VIEW MODE (PROFILE CARD) -->
+    <div id="profile-view-mode">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- EDIT MODE (FORM) -->
+    <div id="profile-edit-mode" style="display: none;">
+      <!-- Personal details & Photo -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">Personal Details & Professional Headline</span></div>
+        
+        <!-- Profile Photo Upload -->
+        <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--dash-primary); overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--dash-surface-2); flex-shrink: 0;">
+            <img id="profile-photo-preview" src="https://via.placeholder.com/150" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label class="form-label" style="margin-bottom: 0.25rem;">Upload Profile Photo</label>
+            <input type="file" id="edit-photo-file" accept="image/*" class="form-input" style="padding: 0.35rem;" onchange="handleProfilePhotoUpload(event)">
+            <input type="hidden" id="edit-photo-url">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="edit-name" placeholder="e.g. Vedant Shukla"></div>
+          <div class="form-group"><label class="form-label">Designation / Degree</label><input type="text" class="form-input" id="edit-designation" placeholder="e.g. B.Tech in CSE"></div>
+          <div class="form-group"><label class="form-label">Location</label><input type="text" class="form-input" id="edit-location" placeholder="e.g. Noida, India"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input type="text" class="form-input" id="edit-phone" placeholder="+91 9988776655"></div>
+          <div class="form-group full"><label class="form-label">Professional Headline</label><input type="text" class="form-input" id="edit-headline" placeholder="e.g. Full Stack Developer | React, Node.js & MongoDB Specialist"></div>
+          
+          <!-- Social Profiles -->
+          <div class="form-group"><label class="form-label">LinkedIn URL</label><input type="text" class="form-input" id="edit-linkedin" placeholder="https://linkedin.com/in/username"></div>
+          <div class="form-group"><label class="form-label">GitHub URL</label><input type="text" class="form-input" id="edit-github" placeholder="https://github.com/username"></div>
+          
+          <div class="form-group"><label class="form-label">Portfolio Website</label><input type="text" class="form-input" id="edit-portfolio" placeholder="https://myportfolio.com"></div>
+          <div class="form-group"><label class="form-label">Email</label><input type="text" class="form-input" id="edit-email" placeholder="email@domain.com" disabled style="opacity:0.6"></div>
+          <div class="form-group full"><label class="form-label">Profile Summary</label><textarea class="form-input" id="edit-summary" placeholder="Brief summary of your professional background..."></textarea></div>
+        </div>
+      </div>
+
+      <!-- Resume & AI Assistant Integration -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">📄 Resume & AI Resume Builder</span></div>
+        <div style="background: var(--dash-surface-2); padding: 1.25rem; border-radius: var(--dash-radius-sm); border: 1px solid var(--dash-border); margin-bottom: 1rem;">
+          <h4 style="margin: 0 0 0.5rem; font-size: 0.9rem; font-weight: 700; color: var(--dash-text);">AI Resume Generator</h4>
+          <p style="font-size: 0.8rem; color: var(--dash-text-3); margin-bottom: 1rem;">Upload your existing resume or fill out the details below to generate a tailored, professional resume instantly.</p>
+          
+          <div class="fgroup" style="margin-bottom: 1.25rem;">
+            <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Upload Resume File</label>
+            <div class="upload" id="profile-res-zone" style="border: 2px dashed var(--dash-border); border-radius:10px; padding:1.5rem; text-align:center; background:var(--dash-surface); position:relative; cursor:pointer;">
+              <input type="file" id="profile-res-file" accept=".pdf,.docx,.txt" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;" onchange="handleUpload('profile-res-file','profile-res-uname','profile-res-text')">
+              <div class="upload-icon" style="font-size:1.5rem; margin-bottom:0.25rem;">📄</div>
+              <div class="upload-title" style="font-size:0.85rem; font-weight:600; color:var(--dash-text);">Drop file here or click to browse</div>
+              <div class="upload-name" id="profile-res-uname" style="font-size:0.75rem; color:var(--dash-green); font-weight:600; margin-top:0.5rem; display:none;"></div>
+            </div>
+            <textarea id="profile-res-text" style="display:none;"></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label class="form-label" style="font-size: 0.72rem;">Target Job Role *</label>
+              <input class="form-input" id="profile-res-role" placeholder="e.g. Senior Frontend Engineer" style="padding: 0.5rem 0.75rem; font-size: 0.82rem;">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.72rem;">Target Company</label>
+              <input class="form-input" id="profile-res-company" placeholder="e.g. Google" style="padding: 0.5rem 0.75rem; font-size: 0.82rem;">
+            </div>
+          </div>
+
+          <button class="btn-primary" id="profile-res-btn" style="width:100%; padding:0.65rem; font-size: 0.85rem;" onclick="generateProfileResume()">Generate Resume via AI →</button>
+          <div class="loader" id="profile-res-load" style="display:none; flex-direction:column; align-items:center; padding:1rem 0; gap:0.5rem;">
+            <div class="spin" style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-border); border-top-color:var(--dash-primary); animation:spin .7s linear infinite;"></div>
+            <p style="font-size:0.75rem; color:var(--dash-text-2);">Generating resume...</p>
+          </div>
+        </div>
+        <div id="profile-resume-status" style="display: none; font-size: 0.8rem; font-weight: 600; color: var(--dash-green); padding: 0.5rem 0.75rem; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 4px;"></div>
+      </div>
+
+      <!-- Education (Multiple Entries) -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">🎓 Education Details</span></div>
+        
+        <!-- Current List -->
+        <div id="education-list" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- Add Form -->
+        <div style="background: var(--dash-surface-2); padding: 1.25rem; border-radius: var(--dash-radius-sm); border: 1px solid var(--dash-border);">
+          <h4 style="margin: 0 0 1rem; font-size: 0.9rem; font-weight: 700; color: var(--dash-text);">Add Education Entry</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div><label class="form-label" style="font-size: 0.72rem;">Degree / Course *</label><input type="text" class="form-input" id="new-edu-degree" placeholder="e.g. B.Tech in Computer Science" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">University / School *</label><input type="text" class="form-input" id="new-edu-university" placeholder="e.g. Lovely Professional University" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Specialization</label><input type="text" class="form-input" id="new-edu-spec" placeholder="e.g. Software Engineering" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">CGPA / Percentage</label><input type="text" class="form-input" id="new-edu-grade" placeholder="e.g. 8.5 CGPA or 85%" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Start Date</label><input type="date" class="form-input" id="new-edu-start" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">End Date</label><input type="date" class="form-input" id="new-edu-end" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="addEducationItem()" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;">➕ Add Education</button>
+        </div>
+      </div>
+
+      <!-- Work Experience (Multiple Entries) -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">💼 Work Experience</span></div>
+        
+        <!-- Current List -->
+        <div id="experience-list" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- Add Form -->
+        <div style="background: var(--dash-surface-2); padding: 1.25rem; border-radius: var(--dash-radius-sm); border: 1px solid var(--dash-border);">
+          <h4 style="margin: 0 0 1rem; font-size: 0.9rem; font-weight: 700; color: var(--dash-text);">Add Work Experience Entry</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div><label class="form-label" style="font-size: 0.72rem;">Company Name *</label><input type="text" class="form-input" id="new-exp-company" placeholder="e.g. Google" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Designation *</label><input type="text" class="form-input" id="new-exp-role" placeholder="e.g. Software Engineer" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Location</label><input type="text" class="form-input" id="new-exp-loc" placeholder="e.g. Remote or Bangalore, IN" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div>
+              <label class="form-label" style="font-size: 0.72rem;">Employment Type</label>
+              <select class="form-input" id="new-exp-type" style="padding:0.5rem 0.75rem; font-size:0.82rem; height: 38px;">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+                <option value="Freelance">Freelance</option>
+              </select>
+            </div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Start Date</label><input type="date" class="form-input" id="new-exp-start" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">End Date</label><input type="date" class="form-input" id="new-exp-end" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; padding-top: 1.5rem;">
+              <input type="checkbox" id="new-exp-current" onchange="document.getElementById('new-exp-end').disabled = this.checked;" style="width:16px; height:16px;">
+              <label for="new-exp-current" style="font-size: 0.8rem; font-weight: 600; color: var(--dash-text-2); cursor: pointer;">Currently working here</label>
+            </div>
+            <div style="grid-column: 1 / -1;"><label class="form-label" style="font-size: 0.72rem;">Skills Used (comma-separated)</label><input type="text" class="form-input" id="new-exp-skills" placeholder="e.g. React, TypeScript, Jest" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div style="grid-column: 1 / -1;"><label class="form-label" style="font-size: 0.72rem;">Description</label><textarea class="form-input" id="new-exp-desc" placeholder="Responsibilities, achievements and key contributions..." style="height: 80px; min-height: 80px;"></textarea></div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="addExperienceItem()" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;">➕ Add Work Experience</button>
+        </div>
+      </div>
+
+      <!-- Projects (Multiple Entries) -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">🚀 Projects</span></div>
+        
+        <!-- Current List -->
+        <div id="projects-list" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- Add Form -->
+        <div style="background: var(--dash-surface-2); padding: 1.25rem; border-radius: var(--dash-radius-sm); border: 1px solid var(--dash-border);">
+          <h4 style="margin: 0 0 1rem; font-size: 0.9rem; font-weight: 700; color: var(--dash-text);">Add Project Entry</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div><label class="form-label" style="font-size: 0.72rem;">Project Name *</label><input type="text" class="form-input" id="new-proj-name" placeholder="e.g. E-Commerce API" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Tech Stack *</label><input type="text" class="form-input" id="new-proj-tech" placeholder="e.g. React, Node.js, Express" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">GitHub Link</label><input type="text" class="form-input" id="new-proj-git" placeholder="https://github.com/username/project" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Live URL</label><input type="text" class="form-input" id="new-proj-live" placeholder="https://myproject.com" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div><label class="form-label" style="font-size: 0.72rem;">Duration</label><input type="text" class="form-input" id="new-proj-duration" placeholder="e.g. 3 Months or Jan 2025 - Mar 2025" style="padding:0.5rem 0.75rem; font-size:0.82rem;"></div>
+            <div style="grid-column: 1 / -1;"><label class="form-label" style="font-size: 0.72rem;">Description</label><textarea class="form-input" id="new-proj-desc" placeholder="Overview of the project, features, challenges and learnings..." style="height: 80px; min-height: 80px;"></textarea></div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="addProjectItem()" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;">➕ Add Project</button>
+        </div>
+      </div>
+
+      <!-- Skills (Interactive Tag Selector) -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">🛠 Skills & Certifications</span></div>
+        <div style="margin-bottom: 1.5rem;">
+          <label class="form-label">Skills</label>
+          <div id="skills-selector-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; margin-bottom: 0.75rem;">
+            <!-- Added tags loaded dynamically -->
+          </div>
+          <div style="display: flex; gap: 0.5rem; max-width: 500px;">
+            <input type="text" class="form-input" id="new-skill-input" placeholder="Type a skill and click Add..." style="padding: 0.5rem 0.75rem; font-size: 0.82rem;">
+            <button class="btn btn-outline" type="button" onclick="addCustomSkill()" style="width: auto; font-size: 0.82rem; padding: 0.5rem 1rem;">Add Skill</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Certifications (comma separated)</label><input type="text" class="form-input" id="edit-certs" placeholder="e.g. AWS Certified Cloud Practitioner, Google UX" oninput="renderPills('certs-pills', this.value)"><div class="pill-tags" id="certs-pills"></div></div>
+      </div>
+
+      <!-- Languages & Achievements -->
+      <div class="dash-card" style="margin-bottom: 1.5rem">
+        <div class="dash-card-header"><span class="dash-card-title">🌐 Languages & 🏆 Achievements</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Languages (comma separated)</label><input type="text" class="form-input" id="edit-languages" placeholder="e.g. English, Hindi, Spanish"></div>
+          <div class="form-group full"><label class="form-label">Achievements</label><textarea class="form-input" id="edit-achievements" placeholder="Highlight key awards, hackathon wins, leadership roles..." style="height: 100px;"></textarea></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+        <button class="btn btn-outline" onclick="showProfileEditMode(false)" style="padding: 0.75rem 2rem;">✕ Cancel</button>
+        <button class="btn-primary" onclick="saveProfile()" style="padding: 0.75rem 2rem;">💾 Save Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESUME PANEL ─── -->
+  <section class="dash-panel" id="panel-resume">
+    <!-- View Mode Container -->
+    <div class="dash-card" id="resumeViewContainer">
+      <div class="dash-card-header">
+        <span class="dash-card-title">Your Resume</span>
+        <span class="dash-card-action" id="resumeRoleBadge" style="display:none"></span>
+      </div>
+      <div id="resumeEmpty" style="text-align:center; padding: 3rem;">
+        <div class="empty-state-icon">📝</div>
+        <h4 style="color:var(--dash-text); margin:0 0 0.5rem">No resume generated yet</h4>
+        <p style="color:var(--dash-text-3); font-size: 0.85rem; margin-bottom: 1.5rem;">Use our AI Resume Builder to create a professional resume.</p>
+        <button class="btn-primary" onclick="showResumeForm(true)">✏️ Build My Resume</button>
+      </div>
+      <div id="resumeFilled" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <span style="font-size:0.75rem; color:var(--dash-text-3)" id="resumeDate">—</span>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-ghost" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="copyResume()">📋 Copy</button>
+            <button class="btn-ghost" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="downloadResume('pdf')">⬇️ PDF</button>
+            <button class="btn-ghost" style="font-size:0.75rem; padding:0.4rem 0.8rem;" onclick="downloadResume('docx')">⬇️ Word</button>
+          </div>
+        </div>
+        <div class="resume-preview-box" id="resumePreview"></div>
+        <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+          <button class="btn-outline" style="flex:1" onclick="toggleResumeExpand()"><span id="resumeToggle">View Full Resume ↓</span></button>
+          <button class="btn-primary" style="flex:1" onclick="showResumeForm(true)">✏️ Regenerate Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit/Generate Mode Container -->
+    <div class="dash-card" id="resumeEditContainer" style="display:none; margin-top: 1rem;">
+      <div class="dash-card-header" style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="dash-card-title">AI Resume Builder</span>
+        <button class="btn-ghost" style="font-size:0.75rem; padding:0.4rem 0.8rem; width:auto; margin:0;" onclick="showResumeForm(false)">✕ Cancel</button>
+      </div>
+      <div style="padding:1.5rem 0;">
+        <div class="chips" id="dash-res-chips" style="margin-bottom:1.5rem; display:flex; gap:0.5rem;">
+          <span class="chip on" data-v="rewrite" onclick="selectResumeChip(this)" style="font-size:0.75rem; padding:0.35rem 0.9rem; border-radius:20px; border:1px solid var(--dash-border); cursor:pointer;">Full Rewrite</span>
+          <span class="chip" data-v="improve" onclick="selectResumeChip(this)" style="font-size:0.75rem; padding:0.35rem 0.9rem; border-radius:20px; border:1px solid var(--dash-border); cursor:pointer;">Improve</span>
+          <span class="chip" data-v="tailor" onclick="selectResumeChip(this)" style="font-size:0.75rem; padding:0.35rem 0.9rem; border-radius:20px; border:1px solid var(--dash-border); cursor:pointer;">Tailor for Job</span>
+          <span class="chip" data-v="fresher" onclick="selectResumeChip(this)" style="font-size:0.75rem; padding:0.35rem 0.9rem; border-radius:20px; border:1px solid var(--dash-border); cursor:pointer;">Fresher Resume</span>
+        </div>
+        
+        <div class="fgroup" style="margin-bottom:1.5rem;">
+          <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Upload Resume</label>
+          <div class="upload" id="dash-res-zone" style="border: 2px dashed var(--dash-border); border-radius:12px; padding:2rem; text-align:center; background:var(--dash-surface-2); position:relative; cursor:pointer;">
+            <input type="file" id="dash-res-file" accept=".pdf,.docx,.txt" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;" onchange="handleUpload('dash-res-file','dash-res-uname','dash-res-text')">
+            <div class="upload-icon" style="font-size:2rem; margin-bottom:0.5rem;">📄</div>
+            <div class="upload-title" style="font-size:0.9rem; font-weight:600; color:var(--dash-text);">Drop file here or click to browse</div>
+            <div class="upload-hint" style="font-size:0.75rem; color:var(--dash-text-3);">PDF · DOCX · TXT · Max 5MB</div>
+            <div class="upload-name" id="dash-res-uname" style="font-size:0.8rem; color:var(--dash-green); font-weight:600; margin-top:0.5rem; display:none;"></div>
+          </div>
+          <textarea id="dash-res-text" class="sr-only" aria-hidden="true" tabindex="-1" style="display:none;"></textarea>
+        </div>
+
+        <div class="fgroup" style="margin-bottom:1.5rem;">
+          <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Or describe yourself</label>
+          <textarea class="finput" id="dash-res-manual" style="width:100%; background:var(--dash-surface-2); border:1px solid var(--dash-border); border-radius:10px; padding:0.75rem 1rem; color:var(--dash-text); min-height:100px; resize:vertical; outline:none;" placeholder="Name, skills, experience, education, projects..."></textarea>
+        </div>
+
+        <div class="g2" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+          <div class="fgroup" style="margin:0;">
+            <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Target Role *</label>
+            <input class="finput" id="dash-res-role" style="width:100%; background:var(--dash-surface-2); border:1px solid var(--dash-border); border-radius:10px; padding:0.75rem 1rem; color:var(--dash-text); outline:none;" placeholder="e.g. Senior React Developer">
+          </div>
+          <div class="fgroup" style="margin:0;">
+            <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Target Company</label>
+            <input class="finput" id="dash-res-company" style="width:100%; background:var(--dash-surface-2); border:1px solid var(--dash-border); border-radius:10px; padding:0.75rem 1rem; color:var(--dash-text); outline:none;" placeholder="e.g. Google, Zomato">
+          </div>
+        </div>
+
+        <div class="fgroup" style="margin-bottom:1.5rem;">
+          <label style="display:block; font-size:0.72rem; font-weight:600; color:var(--dash-text-2); text-transform:uppercase; margin-bottom:0.5rem;">Job Description (for tailoring)</label>
+          <textarea class="finput" id="dash-res-jd" style="width:100%; background:var(--dash-surface-2); border:1px solid var(--dash-border); border-radius:10px; padding:0.75rem 1rem; color:var(--dash-text); min-height:100px; resize:vertical; outline:none;" placeholder="Paste job description to tailor your resume..."></textarea>
+        </div>
+
+        <button class="btn-primary" id="dash-res-btn" style="width:100%; padding:0.85rem;" onclick="generateDashboardResume()">Generate Resume →</button>
+        
+        <div class="loader" id="dash-res-load" style="display:none; flex-direction:column; align-items:center; padding:2rem 0; gap:1rem;">
+          <div class="spin" style="width:36px; height:36px; border-radius:50%; border:2px solid var(--dash-border); border-top-color:var(--dash-primary); animation:spin .7s linear infinite;"></div>
+          <p style="font-size:0.85rem; color:var(--dash-text-2);">Writing your resume...</p>
+        </div>
+        
+        <div class="errmsg" id="dash-res-err" style="display:none; background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.15); border-radius:8px; padding:0.9rem 1rem; color:var(--dash-red); font-size:0.82rem; margin-top:1rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── APPLICATIONS PANEL ─── -->
+  <section class="dash-panel" id="panel-applications">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="dash-card-title">My Applications</span>
+        <a href="search.html" class="dash-card-action">+ Find New Jobs</a>
+      </div>
+      <div class="job-cards-grid" id="appsList">
+        <div class="empty-state"><div class="empty-state-icon">💼</div><h4>No applications yet</h4><p>Start applying to jobs to track them here.</p><a href="search.html" class="btn-primary" style="text-decoration:none; display:inline-block;">Search Jobs</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SAVED JOBS PANEL ─── -->
+  <section class="dash-panel" id="panel-saved">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="dash-card-title">Saved Jobs</span>
+        <a href="search.html" class="dash-card-action">Browse Jobs →</a>
+      </div>
+      <div class="job-cards-grid" id="savedJobsList">
+        <div class="empty-state"><div class="empty-state-icon">❤️</div><h4>No saved jobs</h4><p>Save jobs you're interested in to review later.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── AI CAREER COACH ─── -->
+  <section class="dash-panel" id="panel-coach">
+    <div class="dash-card" style="padding: 0; overflow: hidden;">
+      <div class="coach-chat">
+        <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--dash-border); background: var(--dash-surface);">
+          <h4 style="margin:0; font-size:1rem; font-weight:700; color:var(--dash-text);">🤖 AI Career Coach</h4>
+          <p style="margin:0.25rem 0 0; font-size:0.78rem; color:var(--dash-text-3);">Get personalized career advice powered by AI</p>
+        </div>
+        <div class="coach-messages" id="coachMessages">
+          <div class="coach-msg ai">👋 Hi! I'm your AI Career Coach. Ask me anything about your career — resume tips, interview prep, skill recommendations, salary negotiations, or career transitions. How can I help you today?</div>
+        </div>
+        <div class="coach-suggestions" id="coachSuggestions">
+          <div class="coach-suggestion" onclick="sendCoachMsg(this.textContent)">How to improve my resume?</div>
+          <div class="coach-suggestion" onclick="sendCoachMsg(this.textContent)">Top skills for 2026</div>
+          <div class="coach-suggestion" onclick="sendCoachMsg(this.textContent)">Prepare for technical interview</div>
+          <div class="coach-suggestion" onclick="sendCoachMsg(this.textContent)">Negotiate a higher salary</div>
+        </div>
+        <div class="coach-input-bar">
+          <input type="text" id="coachInput" placeholder="Ask your career question..." onkeydown="if(event.key==='Enter')sendCoachMsg()">
+          <button class="btn-primary" onclick="sendCoachMsg()" style="padding:0.7rem 1.5rem">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INTERVIEWS PANEL ─── -->
+  <section class="dash-panel" id="panel-interviews">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="dash-card-title">My Interviews</span>
+      </div>
+      <div class="interview-list" id="interviewsList">
+        <div class="empty-state"><div class="empty-state-icon">📅</div><h4>No interviews scheduled</h4><p>When employers schedule interviews, they'll appear here.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MESSAGES PANEL ─── -->
+  <section class="dash-panel" id="panel-messages">
+    <div class="msg-layout" id="msgLayout">
+      <div class="msg-list" id="msgList">
+        <div style="padding:1.25rem; border-bottom: 1px solid var(--dash-border);">
+          <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:var(--dash-text);">Messages</h4>
+        </div>
+        <div id="msgConversations">
+          <div class="empty-state" style="padding:2rem"><div class="empty-state-icon">💬</div><p>No conversations yet</p></div>
+        </div>
+      </div>
+      <div class="msg-chat" id="msgChat">
+        <div class="msg-chat-header">
+          <h4 id="msgChatTitle">Select a conversation</h4>
+          <p id="msgChatSub">Choose a conversation from the left to start messaging</p>
+        </div>
+        <div class="msg-chat-body" id="msgChatBody"></div>
+        <div class="msg-chat-input" id="msgChatInputBar" style="display:none">
+          <input type="text" id="msgChatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="btn-primary" onclick="sendMessage()" style="padding:0.7rem 1.5rem">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LEARNING HUB ─── -->
+  <section class="dash-panel" id="panel-learning">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="dash-card-title">Learning Hub</span>
+        <span class="dash-card-action">Curated resources to level up your career</span>
+      </div>
+      <div class="learning-grid" id="learningGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILL ASSESSMENTS ─── -->
+  <section class="dash-panel" id="panel-assessments">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="dash-card-title">Skill Assessments</span>
+        <span style="font-size:0.78rem; color:var(--dash-text-3)">Test your knowledge and earn badges</span>
+      </div>
+      <div class="assess-grid" id="assessGrid">
+        <div class="empty-state"><div class="empty-state-icon">🏆</div><p>Loading assessments...</p></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ─── SETTINGS PANEL ─── -->
+  <section class="dash-panel" id="panel-settings">
+    <div class="dash-card">
+      <div class="settings-section">
+        <h4>⚙️ Appearance</h4>
+        <div class="setting-row" style="display: none !important;">
+          <div><div class="setting-label">Dark Mode</div><div class="setting-desc">Switch between light and dark theme</div></div>
+          <div class="toggle-switch" id="settingDarkMode" onclick="toggleDarkMode()"></div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4>🔒 Privacy</h4>
+        <div class="setting-row">
+          <div><div class="setting-label">Profile Visibility</div><div class="setting-desc">Control who can see your profile</div></div>
+          <select class="form-input" id="settingVisibility" style="width:auto;padding:0.5rem 1rem;font-size:0.82rem;" onchange="saveSetting('profileVisibility', this.value)">
+            <option value="public">Public</option>
+            <option value="recruiters">Recruiters Only</option>
+            <option value="private">Private</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4>👤 Account</h4>
+        <div class="setting-row">
+          <div><div class="setting-label">Upgrade Plan</div><div class="setting-desc">Access premium features</div></div>
+          <button class="btn-primary" onclick="window.location.href='pricing.html'" style="font-size:0.78rem; padding: 0.5rem 1rem;">View Plans</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+<script src="footer.js"></script>
+
+
+
+<!-- Quiz Overlay -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-modal" id="quizModal">
+    <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    <h3 id="quizTitle">Assessment</h3>
+    <div class="quiz-progress-text" id="quizProgress">Question 1 of 5</div>
+    <div class="assess-progress" style="margin-bottom:1.5rem"><div class="assess-progress-fill" id="quizProgressBar" style="width:20%; background: var(--dash-primary)"></div></div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-nav">
+      <button class="btn-ghost" id="quizPrevBtn" onclick="quizPrev()" style="display:none">← Previous</button>
+      <div></div>
+      <button class="btn-primary" id="quizNextBtn" onclick="quizNext()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script src="header.js"></script>
+<script src="script.js?v=4"></script>
+<script src="profile-panels-v4.js"></script>
+</body>
+</html>

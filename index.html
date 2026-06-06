@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Search jobs, check ATS score, rebuild your resume and get career advice powered by AI.">
+<title>JobSyncAI - AI-Powered Career Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- STYLES CONSOLIDATED INTO style.css -->
+</head>
+<body>
+
+<!-- 1. ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🚀 New AI Resume Analyzer Available. <a href="ats.html">Test your resume score now →</a>
+</div>
+
+<!-- HEADER MOUNTED VIA header.js -->
+<header id="headerNav" class="header-nav"></header>
+
+<!-- 3. HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-tagline"><span></span>AI-Powered Career Platform</div>
+      <h1>Find Your Next<br><span class="dim">Career Opportunity</span></h1>
+      <p>Search millions of jobs, improve ATS score, build resumes and accelerate your career with AI.</p>
+      
+      <div class="hero-search-bar">
+        <div class="hsb-field">
+          <span>🔍</span>
+          <input type="text" id="home-title" placeholder="Job title, keywords, or company">
+        </div>
+        <div class="hsb-divider"></div>
+        <div class="hsb-field">
+          <span>📍</span>
+          <input type="text" id="home-loc" placeholder="City, state, or remote">
+        </div>
+        <button class="btn btn-primary" onclick="goToSearch()">Find Jobs</button>
+      </div>
+    </div>
+    
+    <div class="hero-visuals">
+      <!-- Floating Card 1: ATS Preview -->
+      <div class="floating-card fc-ats">
+        <div class="fc-header">
+          <span class="fc-title">ATS Analyzer</span>
+          <span class="fc-badge badge-blue">Optimised</span>
+        </div>
+        <div class="ats-score-box">
+          <div class="ats-score-num">87%</div>
+          <div class="ats-score-label">Resume Match Rate</div>
+        </div>
+      </div>
+      <!-- Floating Card 2: Resume Draft -->
+      <div class="floating-card fc-resume">
+        <div class="fc-header">
+          <span class="fc-title">Resume Draft</span>
+          <span class="fc-badge badge-gray">Draft #3</span>
+        </div>
+        <div style="margin-top: 0.5rem;">
+          <div style="height: 10px; width: 80%; background: #e5e7eb; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="height: 10px; width: 60%; background: #e5e7eb; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="height: 10px; width: 70%; background: #e5e7eb; border-radius: 4px;"></div>
+        </div>
+      </div>
+      <!-- Floating Card 3: Matches -->
+      <div class="floating-card fc-jobs">
+        <div class="fc-header">
+          <span class="fc-title">Smart Matches</span>
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem; align-items: center;">
+          <div style="width: 32px; height: 32px; border-radius: 6px; background: var(--primary-light); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--primary);">A</div>
+          <div>
+            <div style="font-weight: 700; font-size: 0.8rem;">UI/UX Designer</div>
+            <div style="color: var(--secondary); font-size: 0.7rem;">Ashby Inc. · Noida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRUST SECTION -->
+<section class="trust-section">
+  <div class="trust-container">
+    <div class="trust-stat">
+      <h3 id="stat-users">10,000+</h3>
+      <p>Active Users</p>
+    </div>
+    <div class="trust-stat">
+      <h3 id="stat-resumes">50,000+</h3>
+      <p>Resumes Created</p>
+    </div>
+    <div class="trust-stat">
+      <h3 id="stat-jobs">2M+</h3>
+      <p>Total Job Postings</p>
+    </div>
+    <div class="trust-stat">
+      <h3 id="stat-success">95%</h3>
+      <p>Success Rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EXISTING FEATURES SECTION -->
+<section class="features-section">
+  <div class="section-header">
+    <h2>Accelerate Your Career with AI Tools</h2>
+    <p>We combine advanced analytics and artificial intelligence to give you an unfair advantage in the job market.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" onclick="window.location.href='search.html'">
+      <div class="f-num">01</div>
+      <div>
+        <div class="f-icon-box">🔍</div>
+        <h3>Smart Job Search</h3>
+        <p>Find matching jobs across hundreds of portals with smart AI match scoring and recommendations tailored for your profile.</p>
+      </div>
+      <a href="search.html" class="arrow-btn">Find jobs now →</a>
+    </div>
+    <div class="feature-card" onclick="window.location.href='ats.html'">
+      <div class="f-num">02</div>
+      <div>
+        <div class="f-icon-box">📊</div>
+        <h3>ATS Resume Checker</h3>
+        <p>Ensure your resume passes automatic screening filters with a detailed score breakdown and actionable optimization advice.</p>
+      </div>
+      <a href="ats.html" class="arrow-btn">Check score →</a>
+    </div>
+    <div class="feature-card" onclick="window.location.href='resume.html'">
+      <div class="f-num">03</div>
+      <div>
+        <div class="f-icon-box">✏️</div>
+        <h3>AI Resume Builder</h3>
+        <p>Generate high-quality resumes formatted to recruiters' exact preferences. Instantly tailor templates to fit any job specification.</p>
+      </div>
+      <a href="resume.html" class="arrow-btn">Build resume →</a>
+    </div>
+    <div class="feature-card" onclick="window.location.href='cover-letter.html'">
+      <div class="f-num">04</div>
+      <div>
+        <div class="f-icon-box">💌</div>
+        <h3>AI Cover Letter</h3>
+        <p>Generate tailored, ATS-friendly cover letters with AI for any job and company instantly.</p>
+      </div>
+      <a href="cover-letter.html" class="arrow-btn">Generate letter →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRODUCT PREVIEW SECTION -->
+<section class="preview-section">
+  <div class="section-header">
+    <h2>Designed for Job Seekers</h2>
+    <p>A peek inside our unified dashboard built to structure and track your entire professional career path.</p>
+  </div>
+  <div class="preview-tabs">
+    <button class="tab-btn active" onclick="switchPreview('search-preview', this)">Job Search</button>
+    <button class="tab-btn" onclick="switchPreview('ats-preview', this)">ATS Analyzer</button>
+    <button class="tab-btn" onclick="switchPreview('resume-preview', this)">Resume Builder</button>
+  </div>
+  <div class="preview-display">
+    <div class="device-frame">
+      <div class="device-header">
+        <div class="dot-btn"></div>
+        <div class="dot-btn"></div>
+        <div class="dot-btn"></div>
+        <div class="device-address">https://jobsyncai.com/dashboard</div>
+      </div>
+      <div class="device-content">
+        <!-- Mock Screen 1 -->
+        <div class="mock-screen active" id="search-preview">
+          <div class="mock-search-layout">
+            <div class="mock-sidebar">
+              <div style="font-weight:700; font-size:0.85rem; margin-bottom: 1rem; color:var(--secondary);">SEARCH METRICS</div>
+              <div class="mock-item" style="font-size:0.8rem; font-weight:600;">Full-time Remote</div>
+              <div class="mock-item" style="font-size:0.8rem; font-weight:600;">Product Design</div>
+              <div class="mock-item" style="font-size:0.8rem; font-weight:600;">React Engineering</div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                <div style="font-weight: 700;">Recommended Matches</div>
+                <div style="font-size: 0.8rem; color: var(--primary);">9 matches</div>
+              </div>
+              <div style="border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem;">
+                <div style="display:flex; justify-content:space-between; font-weight: 700; font-size: 0.9rem;">
+                  <span>Senior Product Designer</span>
+                  <span style="color:var(--primary); font-size: 0.8rem;">98% Match</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--secondary); margin-top: 0.25rem;">Stripe Inc · Remote</div>
+              </div>
+              <div style="border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+                <div style="display:flex; justify-content:space-between; font-weight: 700; font-size: 0.9rem;">
+                  <span>Frontend Developer</span>
+                  <span style="color:var(--primary); font-size: 0.8rem;">94% Match</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--secondary); margin-top: 0.25rem;">Linear app · Bengaluru</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Mock Screen 2 -->
+        <div class="mock-screen" id="ats-preview">
+          <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <div style="font-size: 3.2rem; font-family:'DM Serif Display', Georgia, serif; line-height: 1;">89%</div>
+            <div style="font-weight: 700; font-size: 1rem; margin: 0.5rem 0;">ATS Scoring Pass</div>
+            <p style="font-size: 0.85rem; color: var(--secondary); margin-bottom: 1.5rem;">Your resume meets the structural requirements for top enterprise systems. Improve keywords to boost score.</p>
+            <div style="text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.5rem;">SUGGESTED KEYWORDS</div>
+              <span style="background:#e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 0.5rem; display:inline-block;">Docker</span>
+              <span style="background:#e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 0.5rem; display:inline-block;">Kubernetes</span>
+              <span style="background:#e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; display:inline-block;">REST APIs</span>
+            </div>
+          </div>
+        </div>
+        <!-- Mock Screen 3 -->
+        <div class="mock-screen" id="resume-preview">
+          <div class="mock-grid">
+            <div>
+              <div style="font-weight: 700; margin-bottom: 0.75rem;">AI Resume Tailoring</div>
+              <p style="font-size: 0.85rem; color: var(--secondary); line-height: 1.5;">Instantly rewrite bullet points based on the target job description to match exact recruiter intent.</p>
+            </div>
+            <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+              <div style="font-size: 0.75rem; color: var(--secondary); text-decoration: line-through;">Worked on building backend microservices with Python.</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-top: 0.5rem;">✓ Designed and deployed resilient Python microservices supporting 10k+ concurrent requests.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHY CHOOSE JOBSYNCAI -->
+<section class="why-section">
+  <div class="section-header">
+    <h2>Engineered for Enterprise Success</h2>
+    <p>How JobSyncAI delivers faster applications, better match rates, and more interview call-backs.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <h4>AI Powered</h4>
+      <p>Advanced natural language processing tailored to extract and map deep recruiter requirements.</p>
+    </div>
+    <div class="why-card">
+      <h4>ATS Optimization</h4>
+      <p>Pre-checked against known enterprise parsers including Workday, Greenhouse, and Taleo.</p>
+    </div>
+    <div class="why-card">
+      <h4>Resume Builder</h4>
+      <p>Clean structures, standard typography, and no complex graphic blocks to fail filters.</p>
+    </div>
+    <div class="why-card">
+      <h4>Career Growth</h4>
+      <p>Continuous progress tracking, active updates, and learning pathways for consistent progression.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-header">
+    <h2>Trusted by Top Candidates</h2>
+    <p>Read experiences from job seekers who successfully navigated technical and corporate recruitment.</p>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <p class="t-content">"JobSyncAI completely transformed my search. The ATS optimizer pinpointed exactly what keywords I was missing, and I got 3 callbacks within a week."</p>
+      <div class="t-author">
+        <div class="t-avatar">VS</div>
+        <div class="t-info">
+          <h5>Vedant Shukla</h5>
+          <p>Software Engineer · Noida</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-content">"Building target-specific resumes used to take me hours. Now I tailormake templates instantly for each specific role description."</p>
+      <div class="t-author">
+        <div class="t-avatar">AR</div>
+        <div class="t-info">
+          <h5>Aanya Roy</h5>
+          <p>Product Designer · Bengaluru</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-content">"The salary negotiation tips and AI coach mock reviews gave me the exact confidence I needed during corporate salary reviews."</p>
+      <div class="t-author">
+        <div class="t-avatar">MD</div>
+        <div class="t-info">
+          <h5>Manish Dev</h5>
+          <p>React Developer · Hyderabad</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. COMPANY LOGOS -->
+<section class="logos-section">
+  <div class="logos-title">Our alumni work at top companies worldwide</div>
+  <div class="logos-grid">
+    <div class="logo-item">Google</div>
+    <div class="logo-item">Stripe</div>
+    <div class="logo-item">Ashby</div>
+    <div class="logo-item">Linear</div>
+    <div class="logo-item">Meta</div>
+  </div>
+</section>
+
+<!-- 10. PRICING PREVIEW -->
+<section class="pricing-section">
+  <div class="section-header">
+    <h2>Plans Tailored for Your Search</h2>
+    <p>Upgrade to unlock advanced features, unlimited tailoring, and comprehensive recruiter metrics.</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Pro Monthly -->
+    <div class="pricing-card">
+      <div class="p-header">
+        <h3>Pro Monthly</h3>
+        <p>Perfect for an active short-term job search.</p>
+        <div class="p-price">₹199 <span>/ month</span></div>
+        <ul class="p-features">
+          <li>100+ Job search results</li>
+          <li>Gated ATS score breakdown</li>
+          <li>Unlimited resume rewrites</li>
+          <li>Unlimited resume downloads</li>
+          <li>Application tracker & Cover letters</li>
+          <li>Advanced tips & premium blog</li>
+        </ul>
+      </div>
+      <a href="pricing.html" class="btn btn-outline">Choose Monthly</a>
+    </div>
+    <!-- Pro Quarterly -->
+    <div class="pricing-card premium">
+      <span class="pricing-badge">Recommended</span>
+      <div class="p-header">
+        <h3>Pro Quarterly</h3>
+        <p>Our most popular package for job switchers.</p>
+        <div class="p-price">₹499 <span>/ 3 months</span></div>
+        <ul class="p-features">
+          <li>Everything in Monthly</li>
+          <li>Save 17% overall</li>
+          <li>Unlimited AI analysis</li>
+          <li>Match score compatibility</li>
+          <li>Priority Groq AI processing</li>
+        </ul>
+      </div>
+      <a href="pricing.html" class="btn btn-primary">Get Started Now →</a>
+    </div>
+    <!-- Pro Yearly -->
+    <div class="pricing-card">
+      <div class="p-header">
+        <h3>Pro Yearly</h3>
+        <p>Ultimate long-term career management.</p>
+        <div class="p-price">₹1,499 <span>/ year</span></div>
+        <ul class="p-features">
+          <li>Everything in Quarterly</li>
+          <li>Save 37% overall</li>
+          <li>Lifetime career dashboard</li>
+          <li>First-priority developer support</li>
+        </ul>
+      </div>
+      <a href="pricing.html" class="btn btn-outline">Choose Yearly</a>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ SECTION -->
+<section class="faq-section">
+  <div class="faq-container">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>How does the ATS analyzer score resumes?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        We parse your resume text format using matching models that replicate the parsing pipeline of systems like Greenhouse, scoring keywords, structural formatting, and metadata readability.
+      </div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>Can I cancel my premium subscription at any time?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes! Subscriptions can be canceled instantly from your account settings page without penalty or locking fees.
+      </div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>Does the system save my uploaded resume?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        We store drafts securely linked to your account profile to allow quick tailoring, but your documents are private and not shared without approval.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+<script>
+  // Search Action
+  function goToSearch(){
+    const t = document.getElementById('home-title')?.value || '';
+    const l = document.getElementById('home-loc')?.value || '';
+    const qs = new URLSearchParams();
+    if(t) qs.set('title', t);
+    if(l) qs.set('loc', l);
+    const q = qs.toString();
+    window.location.href = 'search.html' + (q ? '?' + q : '');
+  }
+
+  // Key Listeners
+  document.getElementById('home-title')?.addEventListener('keydown', e => { if(e.key === 'Enter') goToSearch(); });
+  document.getElementById('home-loc')?.addEventListener('keydown', e => { if(e.key === 'Enter') goToSearch(); });
+
+  // Tab switcher for Preview section
+  function switchPreview(previewId, element) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.mock-screen').forEach(screen => screen.classList.remove('active'));
+    element.classList.add('active');
+    document.getElementById(previewId).classList.add('active');
+  }
+
+  // FAQ Toggle Accordion
+  function toggleFaq(element) {
+    const isActive = element.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+    if(!isActive) {
+      element.classList.add('active');
+    }
+  }
+
+  // Mobile Menu Toggle
+  function toggleMobileMenu() {
+    document.getElementById('mobileDrawer').classList.toggle('open');
+  }
+
+  // Header Nav Glass Effect on Scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('headerNav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(255, 255, 255, 0.9)';
+      nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.02)';
+    } else {
+      nav.style.background = 'rgba(250, 250, 249, 0.8)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Animated counters simulation
+  function animateCounters() {
+    const countTarget = (id, start, end, duration) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const currentVal = Math.floor(progress * (end - start) + start);
+        el.textContent = currentVal.toLocaleString() + (id.includes('success') ? '%' : '+');
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = end.toLocaleString() + (id.includes('success') ? '%' : '+');
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+    countTarget('stat-users', 0, 10000, 2000);
+    countTarget('stat-resumes', 0, 50000, 2000);
+    countTarget('stat-jobs', 0, 2000000, 2000);
+    countTarget('stat-success', 0, 95, 2000);
+  }
+
+  // Run counters on load
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(animateCounters, 200);
+  });
+</script>
+</body>
+</html>

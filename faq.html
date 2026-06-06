@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<title>FAQ — JobSyncAI Help & Answers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.12)">Login</a>
+    <a class="dnl auth-guest" href="signup.html" >Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+</div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd)">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none;margin-top:1rem;border-top:1px solid var(--bd)">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+<div id="app">
+  <div class="page seo-page on">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Frequently asked questions about JobSyncAI features, plans, ATS checks, and accounts.</p>
+    </div>
+    <div class="seo-content"><div class="faq-item"><div class="faq-q">What is JobSyncAI?</div><div class="faq-a">An AI career platform for Indian job seekers: job search with match scores, ATS resume checking, resume builder, cover letters, and career tips.</div></div>
+<div class="faq-item"><div class="faq-q">Is JobSyncAI free?</div><div class="faq-a">Yes. Free accounts include limited daily usage on search, ATS, and resume features. <a href="pricing.html">Premium</a> unlocks full reports and higher limits.</div></div>
+<div class="faq-item"><div class="faq-q">How does the ATS score work?</div><div class="faq-a">Upload or paste your resume on the <a href="ats.html">ATS page</a>. We analyze keywords, formatting, and structure and return a score, grade, and suggestions. Free users see a summary; Premium users get the full report.</div></div>
+<div class="faq-item"><div class="faq-q">Where do job listings come from?</div><div class="faq-a">Search uses live job APIs where configured. <a href="latest.html">Latest Jobs</a> shows admin-curated listings matched to your profile interests.</div></div>
+<div class="faq-item"><div class="faq-q">Can I cancel Premium?</div><div class="faq-a">Yes. Manage your plan from <a href="profile.html">Profile</a>. See <a href="pricing.html">Pricing</a> for refund details.</div></div>
+<div class="faq-item"><div class="faq-q">Is my resume data private?</div><div class="faq-a">We use your uploads only to provide features you request. Read our <a href="privacy-policy.html">Privacy Policy</a> for full details.</div></div>
+<div class="faq-item"><div class="faq-q">How do I contact support?</div><div class="faq-a">Email <a href="mailto:vedantshuklagola@gmail.com">vedantshuklagola@gmail.com</a> or use the <a href="contact.html">Contact</a> page.</div></div></div>
+  </div>
+</div>
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

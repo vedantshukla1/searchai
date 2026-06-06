@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="seo-config.js"></script>
+  <script src="seo.js"></script>
+  <title>Notification Center | JobSyncAI</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --acc: #2563EB;
+      --acc-rgb: 37, 99, 235;
+      --red: #ef4444;
+      --ylw: #f59e0b;
+    }
+    body {
+      background: var(--bg);
+      color: var(--w);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .notif-container {
+      max-width: 900px;
+      margin: 80px auto 40px auto;
+      padding: 1.5rem;
+    }
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .notif-card {
+      background: var(--s1);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .notif-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--bd);
+      transition: background 0.2s ease;
+      align-items: flex-start;
+      border-radius: 8px;
+    }
+    .notif-item:hover {
+      background: var(--s2);
+    }
+    .notif-item.unread {
+      background: rgba(var(--acc-rgb), 0.05);
+      border-left: 4px solid var(--acc);
+    }
+    .notif-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .notif-icon.SUCCESS { background: rgba(16, 185, 129, 0.15); color: var(--grn); }
+    .notif-icon.INFO { background: rgba(59, 130, 246, 0.15); color: var(--acc); }
+    .notif-icon.WARNING { background: rgba(245, 158, 11, 0.15); color: var(--ylw); }
+    .notif-icon.ERROR { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    
+    .notif-content {
+      flex: 1;
+    }
+    .notif-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--w);
+      margin-bottom: 0.25rem;
+    }
+    .notif-desc {
+      font-size: 0.85rem;
+      color: var(--g1);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+    .notif-meta {
+      font-size: 0.75rem;
+      color: var(--g1);
+      display: flex;
+      gap: 1rem;
+    }
+    .notif-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn-icon {
+      background: none;
+      border: none;
+      color: var(--g1);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .btn-icon:hover {
+      color: var(--w);
+      background: var(--s2);
+    }
+    .btn-icon.delete:hover {
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER MOUNTED VIA header.js -->
+<header id="headerNav" class="header-nav"></header>
+
+<div class="notif-container">
+  <div class="notif-header">
+    <div>
+      <h1 style="font-size: 1.75rem; font-weight: 800; margin: 0;">🔔 Notification Center</h1>
+      <p style="color: var(--g1); font-size: 0.85rem; margin-top: 0.25rem;">Stay updated with real-time career events and updates.</p>
+    </div>
+    <div style="display:flex; gap:0.5rem;">
+    
+      <button class="btn btn-sm" style="width:auto; margin:0;" onclick="markAllRead()">Mark All Read</button>
+    </div>
+  </div>
+
+  <div class="notif-card">
+    <div class="filter-bar">
+      <input type="text" id="notif-search" class="finput" placeholder="Search notifications..." style="margin:0; flex:1; min-width:200px; font-size:0.85rem;" oninput="renderNotificationsList()">
+      <select id="notif-filter-cat" class="finput" style="margin:0; width:auto; font-size:0.85rem;" onchange="renderNotificationsList()">
+        <option value="all">All Categories</option>
+        <option value="Application">Applications</option>
+        <option value="Interview">Interviews</option>
+        <option value="Message">Messages</option>
+        <option value="Premium">Subscriptions</option>
+      </select>
+      <select id="notif-filter-type" class="finput" style="margin:0; width:auto; font-size:0.85rem;" onchange="renderNotificationsList()">
+        <option value="all">All Types</option>
+        <option value="SUCCESS">Success</option>
+        <option value="INFO">Info</option>
+        <option value="WARNING">Warning</option>
+        <option value="ERROR">Error</option>
+      </select>
+    </div>
+
+    <div id="notifications-main-list" style="display:flex; flex-direction:column; gap:0.5rem;">
+      <!-- Dynamic list of notifications -->
+    </div>
+  </div>
+</div>
+
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+<script>
+  let localNotifications = [];
+
+  async function loadNotificationCenter() {
+    const token = getToken();
+    if (!token) {
+      window.location.href = 'login.html?next=notifications.html';
+      return;
+    }
+    
+    try {
+      const res = await fetchAPI('/api/notifications');
+      if (res.ok) {
+        localNotifications = await res.json();
+        renderNotificationsList();
+      }
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  function renderNotificationsList() {
+    const container = document.getElementById('notifications-main-list');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const search = document.getElementById('notif-search').value.toLowerCase().trim();
+    const cat = document.getElementById('notif-filter-cat').value;
+    const type = document.getElementById('notif-filter-type').value;
+
+    const filtered = localNotifications.filter(n => {
+      const matchesSearch = !search || n.title.toLowerCase().includes(search) || n.message.toLowerCase().includes(search);
+      const matchesCat = cat === 'all' || (n.category && n.category.toLowerCase().includes(cat.toLowerCase()));
+      const matchesType = type === 'all' || n.type === type;
+      return matchesSearch && matchesCat && matchesType;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div style="text-align:center; padding:3rem; color:var(--g1); font-size:0.9rem;">
+          📭 No notifications match your filters.
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach(n => {
+      let icon = '🔔';
+      if (n.type === 'SUCCESS') icon = '✔️';
+      if (n.type === 'WARNING') icon = '⚠️';
+      if (n.type === 'ERROR') icon = '🛑';
+      if (n.category === 'Message') icon = '💬';
+      if (n.category === 'Interview') icon = '🗓️';
+
+      container.innerHTML += `
+        <div class="notif-item ${n.is_read ? '' : 'unread'}" id="item-${n.id}">
+          <div class="notif-icon ${n.type}">${icon}</div>
+          <div class="notif-content">
+            <div class="notif-title">${n.title}</div>
+            <div class="notif-desc">${n.message}</div>
+            <div class="notif-meta">
+              <span>⏱️ ${new Date(n.created_at).toLocaleString()}</span>
+              <span style="color:var(--acc); font-weight:600;">#${n.category || 'General'}</span>
+            </div>
+          </div>
+          <div class="notif-actions">
+            ${n.is_read ? '' : `<button class="btn-icon" title="Mark as read" onclick="markAsRead('${n.id}')">👁️</button>`}
+            <button class="btn-icon delete" title="Delete" onclick="deleteNotification('${n.id}')">🗑️</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  async function markAsRead(id) {
+    const token = getToken();
+    try {
+      const res = await fetch('/api/notifications/read', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ id })
+      });
+      if (res.ok) {
+        localNotifications.forEach(n => {
+          if (n.id === id) n.is_read = true;
+        });
+        renderNotificationsList();
+        if (typeof fetchNotifications === 'function') fetchNotifications();
+      }
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  async function markAllRead() {
+    const token = getToken();
+    try {
+      const res = await fetch('/api/notifications/read', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ id: 'all' })
+      });
+      if (res.ok) {
+        localNotifications.forEach(n => n.is_read = true);
+        renderNotificationsList();
+        if (typeof fetchNotifications === 'function') fetchNotifications();
+      }
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  async function deleteNotification(id) {
+    const token = getToken();
+    try {
+      const res = await fetch(`/api/notifications/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        localNotifications = localNotifications.filter(n => n.id !== id);
+        renderNotificationsList();
+        if (typeof fetchNotifications === 'function') fetchNotifications();
+      }
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadNotificationCenter();
+    document.addEventListener('notification-received', () => {
+      loadNotificationCenter();
+    });
+  });
+</script>
+</body>
+</html>

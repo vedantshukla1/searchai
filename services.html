@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Explore the comprehensive AI-powered career and recruiting solutions offered by JobSyncAI.">
+<title>Our Services | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.services-hero {
+  background: linear-gradient(135deg, #2557a7 0%, #1a4389 60%, #0f2b5e 100%);
+  padding: 5rem 2rem 4rem; text-align: center; color: #fff;
+  border-radius: 0 0 20px 20px; margin-bottom: 3rem;
+}
+.services-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 1rem;
+  font-family: var(--font-body); letter-spacing: -0.03em;
+}
+.services-hero p {
+  font-size: 1.1rem; color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto; line-height: 1.6;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto 5rem; padding: 0 1.5rem;
+}
+@media(max-width: 900px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+.service-card {
+  background: #fff; border: 1px solid var(--bd); border-radius: 14px; padding: 2rem;
+  transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.service-card:hover {
+  transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-color: var(--bd2);
+}
+.service-icon {
+  font-size: 2.2rem; margin-bottom: 1.25rem; display: inline-block;
+}
+.service-title {
+  font-size: 1.15rem; font-weight: 700; color: var(--w); margin-bottom: 0.65rem; letter-spacing: -0.02em;
+}
+.service-desc {
+  font-size: 0.85rem; color: var(--g1); line-height: 1.6; margin-bottom: 1.25rem;
+}
+.service-link {
+  font-size: 0.8rem; font-weight: 700; color: var(--acc); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;
+}
+.service-link:hover {
+  color: var(--acc2);
+}
+</style>
+</head>
+<body>
+
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.2);text-decoration:none">Login</a>
+    <a class="dnl auth-guest" href="signup.html" style="background:#fff;color:#000;text-decoration:none">Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd);text-decoration:none">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+
+<div class="services-hero">
+  <h1>AI Career & Hiring Suite</h1>
+  <p>Discover how our next-generation platform empowers both job seekers and hiring teams through industry-leading AI capabilities.</p>
+</div>
+
+<div class="services-grid">
+  <!-- 1. AI Resume Builder -->
+  <div class="service-card">
+    <span class="service-icon">✏️</span>
+    <h3 class="service-title">AI Resume Builder</h3>
+    <p class="service-desc">Instantly compile or rewrite your professional resume tailored to your target job profile using state-of-the-art AI generators.</p>
+    <a href="resume.html" class="service-link">Build Resume →</a>
+  </div>
+
+  <!-- 2. ATS Resume Checker -->
+  <div class="service-card">
+    <span class="service-icon">📊</span>
+    <h3 class="service-title">ATS Resume Checker</h3>
+    <p class="service-desc">Check how well your resume scores against typical Applicant Tracking Systems to avoid parsing and formatting filters.</p>
+    <a href="ats.html" class="service-link">Check Score →</a>
+  </div>
+
+  <!-- 3. Resume Analysis -->
+  <div class="service-card">
+    <span class="service-icon">🔍</span>
+    <h3 class="service-title">Resume Analysis</h3>
+    <p class="service-desc">Get a deep analytical breakdown of your resume content, including formatting suggestions, power words, and structure audits.</p>
+    <a href="ats.html" class="service-link">Analyze Resume →</a>
+  </div>
+
+  <!-- 4. Job Search -->
+  <div class="service-card">
+    <span class="service-icon">💼</span>
+    <h3 class="service-title">Job Search</h3>
+    <p class="service-desc">Search through thousands of live openings. Instantly calculate skill matches and match score explanations before applying.</p>
+    <a href="search.html" class="service-link">Search Jobs →</a>
+  </div>
+
+  <!-- 5. AI Career Coach -->
+  <div class="service-card">
+    <span class="service-icon">💬</span>
+    <h3 class="service-title">AI Career Coach</h3>
+    <p class="service-desc">Discuss your career path, interview strategies, salary negotiations, or general professional queries with our AI coach.</p>
+    <a href="profile.html" class="service-link">Consult Coach →</a>
+  </div>
+
+  <!-- 6. Cover Letter Generator -->
+  <div class="service-card">
+    <span class="service-icon">💌</span>
+    <h3 class="service-title">Cover Letter Generator</h3>
+    <p class="service-desc">Generate customized, professional cover letters that highlight your strengths for any specific job role description.</p>
+    <a href="cover-letter.html" class="service-link">Generate Letter →</a>
+  </div>
+
+  <!-- 7. Interview Preparation -->
+  <div class="service-card">
+    <span class="service-icon">📝</span>
+    <h3 class="service-title">Interview Preparation</h3>
+    <p class="service-desc">Generate practice questions and suggested guidelines based on target roles to ensure you pass recruiter screens.</p>
+    <a href="profile.html" class="service-link">Prepare Now →</a>
+  </div>
+
+  <!-- 8. Employer Hiring Solutions -->
+  <div class="service-card">
+    <span class="service-icon">🏢</span>
+    <h3 class="service-title">Employer Solutions</h3>
+    <p class="service-desc">Post jobs, build team recruiting flows, verify your company details, and track conversions on our platform.</p>
+    <a class="service-link">Hiring Portal →</a>
+  </div>
+
+  <!-- 9. Recruitment ATS Software -->
+  <div class="service-card">
+    <span class="service-icon">⚡</span>
+    <h3 class="service-title">Recruitment ATS</h3>
+    <p class="service-desc">Manage applicant pipelines from screening, shortlist, video interview schedules, offers, all the way to onboarding.</p>
+    <a class="service-link">Manage Pipeline →</a>
+  </div>
+
+  <!-- 10. Candidate Screening AI -->
+  <div class="service-card">
+    <span class="service-icon">🤖</span>
+    <h3 class="service-title">Candidate Screening AI</h3>
+    <p class="service-desc">Auto-rank and match applicants based on role requirements, skills, and ATS verification scores to save screening time.</p>
+    <a class="service-link">Learn More →</a>
+  </div>
+
+  <!-- 11. Job Promotion Services -->
+  <div class="service-card">
+    <span class="service-icon">🚀</span>
+    <h3 class="service-title">Job Promotions</h3>
+    <p class="service-desc">Pin your company's critical openings to the top of employee searches and latest curated jobs to attract premium talent.</p>
+    <a class="service-link">Promote Openings →</a>
+  </div>
+
+  <!-- 12. Company Branding -->
+  <div class="service-card">
+    <span class="service-icon">✨</span>
+    <h3 class="service-title">Company Branding</h3>
+    <p class="service-desc">Establish verified company pages, detail your vision, location, team photos, and culture to stand out to job seekers.</p>
+    <a class="service-link">Create Profile →</a>
+  </div>
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

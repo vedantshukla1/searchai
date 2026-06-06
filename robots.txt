@@ -1,0 +1,7 @@
+# Update Sitemap URL when you deploy (or use /robots.txt from server with SITE_URL in .env)
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+
+Sitemap: http://localhost:3001/sitemap.xml

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Generate a stunning, personalized AI cover letter tailored to any job description.">
+<title>AI Cover Letter Generator | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .cl-hero {
+    text-align: center;
+    padding: 2.5rem 0;
+  }
+  .cl-hero h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.4rem;
+  }
+  .cl-hero p {
+    font-size: 0.9rem;
+    color: var(--g2);
+  }
+  
+  .tracker-paywall-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(9, 9, 11, 0.45);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    border: 1px dashed rgba(251, 191, 36, 0.3);
+    padding: 2rem;
+    text-align: center;
+    min-height: 450px;
+  }
+  .tpl-icon { font-size: 3rem; margin-bottom: 1rem; animation: float 2.5s ease-in-out infinite; }
+  .tpl-title { font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+  .tpl-desc { font-size: 0.92rem; color: var(--g2); max-width: 480px; margin-bottom: 1.8rem; line-height: 1.6; }
+
+  .tracker-locked-container {
+    position: relative;
+    min-height: 500px;
+  }
+
+  .letter-box {
+    background: var(--s2);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 2rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--g1);
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+    max-height: 600px;
+    overflow-y: auto;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on">
+    
+    <div id="cl-gate-wrapper" class="tracker-locked-container">
+      
+      <!-- Free User Lock Screen -->
+      <div id="cl-lock-paywall" class="tracker-paywall-overlay" style="display:none;">
+        <div class="tpl-icon">🔒</div>
+        <div class="tpl-title">Pro AI Cover Letter Generator</div>
+        <div class="tpl-desc">Generate tailored, persuasive, and ATS-optimized cover letters for any job using advanced Groq AI matching models.</div>
+        <button class="btn" style="width:auto;padding:0.75rem 2rem;background:linear-gradient(135deg, #fbbf24 0%, #d97706 100%);color:#000;border:none;font-weight:700;" onclick="showUpgradeModal('coverLetter')">Upgrade to Pro to Unlock ⭐</button>
+      </div>
+
+      <!-- Main Cover Letter Workspace -->
+      <div id="cl-interactive-content">
+        <div class="cl-hero">
+          <h2>Tailored AI Cover Letter</h2>
+          <p>Instantly generate a compelling, professional cover letter matching your resume to any job desc.</p>
+        </div>
+
+        <div class="g2">
+          <!-- Left settings panel -->
+          <div>
+            <div class="fgroup">
+              <label>Upload Resume *</label>
+              <div class="upload" id="s-zone">
+                <input type="file" id="cl-resume-file" accept=".pdf,.docx,.txt" onchange="handleUpload('cl-resume-file','cl-uname','cl-resume-text')">
+                <div class="upload-icon">📄</div>
+                <div class="upload-title">Drop resume here or click to browse</div>
+                <div class="upload-hint">PDF · DOCX · TXT · Max 5MB</div>
+                <div class="upload-name" id="cl-uname"></div>
+              </div>
+              <textarea id="cl-resume-text" style="display:none;"></textarea>
+            </div>
+            
+            <div class="fgroup">
+              <label>Target Role *</label>
+              <input type="text" id="cl-role" class="finput" placeholder="e.g. Senior Frontend Engineer">
+            </div>
+            
+            <div class="fgroup">
+              <label>Company Name</label>
+              <input type="text" id="cl-company" class="finput" placeholder="e.g. Microsoft">
+            </div>
+
+            <div class="fgroup">
+              <label>Job Description *</label>
+              <textarea id="cl-jd" class="finput" style="height:120px" placeholder="Paste the job description or matching requirements here..."></textarea>
+            </div>
+
+            <button class="btn" id="cl-btn" onclick="generateCoverLetter()"><span id="cl-btntxt">Generate Cover Letter →</span></button>
+            <div class="loader" id="cl-load"><div class="spin"></div><p>Drafting customized cover letter...</p></div>
+            <div class="errmsg" id="cl-err"></div>
+          </div>
+
+          <!-- Right results panel -->
+          <div id="cl-results-container" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+              <h4 style="font-size:0.95rem;font-weight:700;color:#fff;margin:0;">Custom Cover Letter</h4>
+              <button class="copy-btn" onclick="copyCoverLetter()">📋 Copy Letter</button>
+            </div>
+            <div class="letter-box" id="cl-out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+<script>
+  async function checkLetterAccess() {
+    const token = getToken();
+    if (!token) {
+      window.location.href = typeof loginUrl === 'function' ? loginUrl('cover-letter.html') : 'login.html?next=cover-letter.html';
+      return;
+    }
+  }
+
+  async function generateCoverLetter() {
+    const resumeText = document.getElementById('cl-resume-text').value.trim();
+    const jobDesc = document.getElementById('cl-jd').value.trim();
+    const jobTitle = document.getElementById('cl-role').value.trim();
+    const company = document.getElementById('cl-company').value.trim();
+    
+    if (!resumeText) {
+      alert("Please upload your resume first.");
+      return;
+    }
+    if (!jobDesc || !jobTitle) {
+      alert("Role and Job Description are required.");
+      return;
+    }
+    
+    busy('cl', true, 'Drafting...'); load('cl', true); setErr('cl', '');
+    document.getElementById('cl-results-container').style.display = 'none';
+    
+    try {
+      const res = await fetchAPI('/api/ai/cover-letter', {
+        method: 'POST',
+        body: JSON.stringify({ resumeText, jobDesc, jobTitle, company })
+      });
+      
+      if (res.status === 403 || res.status === 429) {
+        const errData = await res.json();
+        showUpgradeModal('coverLetter', errData.error || errData.message);
+        setErr('cl', errData.error || errData.message);
+        return;
+      }
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || `HTTP ${res.status}`);
+      }
+      
+      const data = await res.json();
+      document.getElementById('cl-out').textContent = data.coverLetter;
+      document.getElementById('cl-results-container').style.display = 'block';
+      document.getElementById('cl-results-container').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      setErr('cl', err.message);
+    } finally {
+      busy('cl', false, 'Generate Cover Letter →'); load('cl', false);
+    }
+  }
+
+  function copyCoverLetter() {
+    const text = document.getElementById('cl-out').textContent;
+    navigator.clipboard.writeText(text);
+    alert("Cover Letter copied to clipboard!");
+  }
+
+  document.addEventListener('DOMContentLoaded', checkLetterAccess);
+</script>
+</body>
+</html>

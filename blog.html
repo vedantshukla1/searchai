@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Latest insights on careers, AI tools for job seekers, and getting hired.">
+<title>Career Blog | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on page-fw" id="page-blog">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>📰 Career Blog</h2>
+      <p>Insights, guides and tips to supercharge your career.</p>
+    </div>
+    <div id="blog-grid" class="fw-grid">
+      <!-- Loaded dynamically -->
+    </div>
+  </div>
+
+  <!-- SINGLE ARTICLE VIEW -->
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

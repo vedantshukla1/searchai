@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Unlock JobSyncAI Premium for 100+ job matching results, complete ATS roadmap, and unlimited resume generation.">
+<title>Pricing & Plans | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .pricing-hero {
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .pricing-hero h2 {
+    font-size: 2.5rem;
+    font-weight: 850;
+    color: var(--w);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--w) 30%, var(--acc) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pricing-hero p {
+    font-size: 1rem;
+    color: var(--g1);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  .plans-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 900px) {
+    .plans-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .pricing-card {
+    background: var(--s1);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+  }
+  .pricing-card:hover {
+    border-color: var(--bd2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+  }
+  .pricing-card.premium-featured {
+    border-color: var(--acc);
+    background: linear-gradient(180deg, rgba(var(--acc-rgb), 0.03) 0%, rgba(0, 0, 0, 0) 100%), var(--s1);
+    box-shadow: 0 10px 40px rgba(var(--acc-rgb), 0.06);
+  }
+  .pricing-card.premium-featured::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--acc) 0%, var(--acc2) 100%);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 0.25rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  
+  .card-plan-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--w);
+    margin-bottom: 0.5rem;
+  }
+  .pricing-card.premium-featured .card-plan-name {
+    color: var(--acc);
+  }
+  .card-plan-desc {
+    font-size: 0.8rem;
+    color: var(--g2);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .card-plan-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .card-plan-price {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--w);
+  }
+  .card-plan-dur {
+    font-size: 0.85rem;
+    color: var(--g2);
+  }
+  .card-plan-features {
+    list-style: none;
+    padding: 0; margin: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+  }
+  .card-plan-features li {
+    font-size: 0.82rem;
+    color: var(--g1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-plan-features li .check-icon {
+    color: var(--acc);
+    font-weight: 700;
+  }
+  
+  /* Comparison section */
+  .comparison-section {
+    margin-top: 4rem;
+  }
+  .comparison-section h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--w);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: var(--s1);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--bd);
+  }
+  .comp-table th, .comp-table td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bd);
+  }
+  .comp-table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--g2);
+    background: var(--s2);
+  }
+  .comp-table td {
+    font-size: 0.85rem;
+    color: var(--g1);
+  }
+  .comp-table tr:last-child td {
+    border-bottom: none;
+  }
+  .comp-feat-name {
+    font-weight: 600;
+    color: var(--w);
+  }
+  
+  /* FAQ section */
+  .faq-section {
+    margin-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .faq-section h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--w);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  @media(max-width:768px){
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+  .faq-item {
+    background: var(--s1);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+  .faq-q {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--w);
+    margin-bottom: 0.5rem;
+  }
+  .faq-a {
+    font-size: 0.82rem;
+    color: var(--g1);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- DESKTOP NAV -->
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.12)">Login</a>
+    <a class="dnl auth-guest" href="signup.html" >Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+</div>
+
+<!-- OVERLAY + SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd)">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none;margin-top:1rem;border-top:1px solid var(--bd)">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+
+<div id="app">
+  <div class="page on">
+    <div class="pricing-hero">
+      <h2>Elevate your career with Pro</h2>
+      <p>Upgrade to Pro and land your dream role 3x faster with unlimited AI searches, deep ATS suggestions, application trackers, and personalized cover letters.</p>
+    </div>
+    
+    <div class="plans-container">
+      <!-- Plan 1 -->
+      <div class="pricing-card">
+        <div class="card-plan-name">Pro Monthly</div>
+        <div class="card-plan-desc">Perfect for an active short-term job search.</div>
+        <div class="card-plan-price-wrap">
+          <div class="card-plan-price">₹199</div>
+          <div class="card-plan-dur">/ month</div>
+        </div>
+        <ul class="card-plan-features">
+          <li><span class="check-icon">✓</span> 100+ Job search results</li>
+          <li><span class="check-icon">✓</span> Gated ATS score breakdown</li>
+          <li><span class="check-icon">✓</span> Unlimited resume rewrites</li>
+          <li><span class="check-icon">✓</span> Unlimited resume downloads</li>
+          <li><span class="check-icon">✓</span> Application tracker & Cover letters</li>
+          <li><span class="check-icon">✓</span> Advanced tips & premium blog</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="selectPlan('premium_monthly'); startRazorpayCheckout('premium_monthly')" style="margin-top:auto;">Choose Monthly</button>
+      </div>
+      
+      <!-- Plan 2 -->
+      <div class="pricing-card premium-featured">
+        <div class="card-plan-name">Pro Quarterly</div>
+        <div class="card-plan-desc">Our most popular package for job switchers.</div>
+        <div class="card-plan-price-wrap">
+          <div class="card-plan-price">₹499</div>
+          <div class="card-plan-dur">/ 3 months</div>
+        </div>
+        <ul class="card-plan-features">
+          <li><span class="check-icon">✓</span> Everything in Monthly</li>
+          <li><span class="check-icon">✓</span> Save 17% overall</li>
+          <li><span class="check-icon">✓</span> Unlimited AI analysis</li>
+          <li><span class="check-icon">✓</span> Match score compatibility</li>
+          <li><span class="check-icon">✓</span> Priority Groq AI processing</li>
+        </ul>
+        <button class="btn" onclick="selectPlan('premium_quarterly'); startRazorpayCheckout('premium_quarterly')" style="margin-top:auto;background:linear-gradient(135deg, var(--acc) 0%, var(--acc2) 100%);color:#fff;border:none;">Get Started Now →</button>
+      </div>
+      
+      <!-- Plan 3 -->
+      <div class="pricing-card">
+        <div class="card-plan-name">Pro Yearly</div>
+        <div class="card-plan-desc">Ultimate long-term career management.</div>
+        <div class="card-plan-price-wrap">
+          <div class="card-plan-price">₹1,499</div>
+          <div class="card-plan-dur">/ year</div>
+        </div>
+        <ul class="card-plan-features">
+          <li><span class="check-icon">✓</span> Everything in Quarterly</li>
+          <li><span class="check-icon">✓</span> Save 37% overall</li>
+          <li><span class="check-icon">✓</span> Lifetime career dashboard</li>
+          <li><span class="check-icon">✓</span> First-priority developer support</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="selectPlan('premium_yearly'); startRazorpayCheckout('premium_yearly')" style="margin-top:auto;">Choose Yearly</button>
+      </div>
+    </div>
+    
+    <!-- Comparison table -->
+    <div class="comparison-section">
+      <h3>Compare Free vs Pro Features</h3>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free Plan</th>
+            <th>Pro Plan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="comp-feat-name">Job Search Results</td>
+            <td>7 jobs per search</td>
+            <td>100+ jobs per search</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">ATS Score checker</td>
+            <td>Overall status only</td>
+            <td>0-100 Score + Section breakdown</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">AI Resume generations</td>
+            <td>2 generation per day</td>
+            <td>Unlimited rewrites</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">Resume downloads</td>
+            <td>2 downloads per day</td>
+            <td>Unlimited downloads</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">AI Cover Letter builder</td>
+            <td>✕ Gated</td>
+            <td>✓ Unlimited</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">Application Tracker</td>
+            <td>✕ Gated</td>
+            <td>✓ Unlimited boards</td>
+          </tr>
+          <tr>
+            <td class="comp-feat-name">Job Match Scoring</td>
+            <td>✕ Gated</td>
+            <td>✓ Full analysis</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section">
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q">Can I cancel my subscription anytime?</div>
+          <div class="faq-a">Yes! You can cancel your subscription renewal directly from your profile settings anytime with no cancellation fees.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is the Razorpay payment gateway secure?</div>
+          <div class="faq-a">Yes! All payments are processed through Razorpay's premium, bank-grade encrypted payment gateway supporting UPI, Cards, Netbanking, and Wallets.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What is the resume generation limit on Free plan?</div>
+          <div class="faq-a">Free users get 1 daily resume generation and 2 monthly downloads. Moving to Pro completely removes all limits.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you offer a refund policy?</div>
+          <div class="faq-a">Yes! We offer a 7-day money-back guarantee if you are not fully wowed by our suite of premium career tools.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="footer.js"></script>
+<script src="payments.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

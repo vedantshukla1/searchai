@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Join JobSyncAI to fast-track your career.">
+<title>Sign Up | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div id="app">
+  <div class="page on auth-shell" id="page-signup">
+     <div class="auth-card">
+      <div class="pg-header">
+        <h2>Create your account</h2>
+        <p>Join JobSyncAI — search, ATS checks, and resume AI in one place.</p>
+      </div>
+
+      <div class="fgroup"><label>Full name</label>
+        <div class="finput-icon"><span class="ic">👤</span><input type="text" id="reg-name" class="finput" placeholder="John Doe" autocomplete="name"></div></div>
+      <div class="fgroup"><label>Email address</label>
+        <div class="finput-icon"><span class="ic">✉️</span><input type="email" id="reg-email" class="finput" placeholder="you@example.com" autocomplete="email"></div></div>
+      <div class="fgroup"><label>Password</label>
+        <div class="finput-icon"><span class="ic">🔒</span><input type="password" id="reg-pwd" class="finput" placeholder="At least 8 characters" autocomplete="new-password"></div></div>
+      
+      <button class="btn" type="button" onclick="doSignup()" style="margin-top: 1.5rem;">Sign Up →</button>
+
+      <div style="display: flex; align-items: center; justify-content: center; margin: 1rem 0;">
+        <span style="flex-grow: 1; border-bottom: 1px solid var(--bd);"></span>
+        <span style="padding: 0 10px; font-size: 0.8rem; color: var(--g1);">or</span>
+        <span style="flex-grow: 1; border-bottom: 1px solid var(--bd);"></span>
+      </div>
+      <div id="google-signin-btn" style="display: flex; justify-content: center; margin-bottom: 1rem;"></div>
+
+      <div class="auth-foot">
+        Already have an account? <a href="login.html" data-auth-link="login.html">Log in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

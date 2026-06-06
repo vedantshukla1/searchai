@@ -1,0 +1,1187 @@
+{
+  "admins": [
+    {
+      "id": "admin1",
+      "name": "Super Admin",
+      "email": "admin@jobsync.ai",
+      "mobile": "+91 8948948992",
+      "passwordHash": "scrypt$c7ae9774d8bd6edf8a9e5a518e980f26$b13fe7fcf660e0b7ee314aa2a9746950a27b9b44bb6ed5b28638ed5beb653b0e9e61cfbaa8ea32bd15ca7b24fc0f9986a736190f8c2a591c82d30511166be209",
+      "permissions": [
+        "admin"
+      ]
+    },
+    {
+      "id": "admin_1780561028288",
+      "name": "ved",
+      "email": "veer01@gmail.com",
+      "passwordHash": "scrypt$22b7f30d538368bea6dee35df28607a9$956a93be56920a3c062811349a32d08fe662bd162401deac2cbe84e2b23e45a5dbdbcba5cf20d21c923c7140a048787770f82bf6a6fb72ad5e42464e4ed67614",
+      "permissions": [
+        "seekers_view",
+        "employers_view",
+        "jobs_view",
+        "articles",
+        "blogs",
+        "tickets"
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "ticket1",
+      "userId": "user1",
+      "userType": "employee",
+      "subject": "Resume builder issue",
+      "message": "I am trying to export my resume but getting blank screen",
+      "status": "closed",
+      "replies": [],
+      "createdAt": "2026-06-03T18:16:56.746Z"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "b1",
+      "title": "How ATS Actually Works in 2026",
+      "desc": "We break down the truth behind Applicant Tracking Systems and how to beat them.",
+      "date": "2026-06-03T18:16:56.746Z",
+      "author": "JobSyncAI",
+      "tags": "ATS, Resume",
+      "image": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80"
+    },
+    {
+      "id": "b2",
+      "title": "Top 10 AI Tools for Job Seekers",
+      "desc": "Boost your productivity and land interviews faster with these top AI tools.",
+      "date": "2026-06-03T18:16:56.746Z",
+      "author": "JobSyncAI",
+      "tags": "AI, Tips",
+      "image": "https://images.unsplash.com/photo-1485827404727-83b0f562737b?w=800&q=80"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f1",
+      "question": "How do I check my ATS score?",
+      "answer": "Go to ATS Score from navigation, upload your resume, and paste your job description.",
+      "category": "Resume Tools"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "WELCOME50",
+      "discountPercent": 50,
+      "active": true,
+      "expiryDate": "2026-12-31"
+    }
+  ],
+  "adminTokens": {
+    "a56ad356a48eec8c594d06351303e2c46170d529fe254adc8ceea2d236520e58": "admin1",
+    "43e129a76c2e323caa419e146e0ef79b5af82d1f5d83d447a2d52d8db296ba69": "admin1",
+    "f41e258cdd3e2090dc785625d2a71c8122c6e1f7a358c004faddedc8580170db": "admin1",
+    "b372d22f420c748be6b1097735a86c8f796b031fe6a74744d420b8e39f00a5bd": "admin1",
+    "7cf4d871b7b977de73ae29755f2be55a8d45131a1c9f2fff4dc511ccb6d6d17a": "admin1",
+    "7465779180eaac2ac019b19bf50753db68404d04ae19e3748ecfcc9954acfc41": "admin1",
+    "7c9f5e7e9f7d916346370b64c64f9ea4332462e028bddea4c47d7a3a9653f7cc": "admin1",
+    "2ff46c86df159748c6ef5ec661b0d83322defab26205d7b709a29b634134c2a5": "admin1",
+    "2ab1eed0ae8eefdb85e80762358b47ee510abd0e3658222ab384eec35c06c0c4": "admin1",
+    "c4e5749211f554508c9e5ea38292b102f93a1bda912859ed3db7fcf7a0310fb7": "admin1",
+    "5e19c79ce0fa88b38cf7c1bcd9230bc752c81d8b9637934761cbdeb2454fad21": "admin1",
+    "b0a36978d3c50a5959b3742441c248903f364bf1b2e92e8dbddde1c7d812ed7c": "admin1",
+    "e403aaea3ba42b8aa773a1aa2d5e1796e3e9e3b60155866edb0104336d228d0b": "admin1",
+    "7a7291064fc64959638716d056c96321b548f26b91ecc56dd388d628f6ee85d1": "admin1",
+    "31c9d1cb39a964254245bfb926ec9dadc35d336a36afcdb4ef57cb0c8429b226": "admin_1780561028288",
+    "1837c212036fe3f69387a09f20cf02c9d4432fd685567170154a095ddeb4fbb7": "admin1",
+    "fb77c322ff7c769f70ca96c361612bfdf7b7757b5d83be1b465a0c9cedd036c5": "admin1",
+    "ee54d681b78a340c523608f851c03c75c3b7657a0ac4bfc75d376d8bb5c5bcdb": "admin_1780561028288",
+    "a5c9b8f4acfb592f3166f8b8cbc320593178fa2dc34c87fec73bba885ecdd758": "admin_1780561028288",
+    "a3c14f5c6098e5e10d9a66f1c3615e5960de8d31fbabbe496d2b04eb0ab8ad60": "admin_1780561028288",
+    "e5c016e9907d4edb2fe2e5063f4f83c89ccbf0744ef56ba856f7474c368344b3": "admin_1780561028288",
+    "1e76d812a4552de92096ccf871970fea6c8b797d34fcb94351daef516167b9cf": "admin1",
+    "8a51237b7feda65fba966187ef7477d624ab018b700c2530301d38141104aaeb": "admin1",
+    "1c9f659ffa0d9957bfa0a78019729264d94e913bc218ca2f941d6944e33f41d1": "admin1",
+    "6e9f996ee21ec8f2c2e5785c13384291864ab987c4d3acc7e59c148618d31640": "admin1",
+    "0f01e705a7667ff0aa4e2b39308da94f56c14c16868c6a2511cc370d8c37f226": "admin1",
+    "c5b25f1b24eeb4673103e17a85e961cee4090b0999743328c30caacc21735c7f": "admin1",
+    "aefd9213a7c0bf23db04c0ed89c8939c27f645c3161f133c4ccdd8b9832846aa": "admin1",
+    "b9724797de9337da880a3753334a6da133d1945546fef953d479e8115f124bf8": "admin1",
+    "dc94cd46e2f8d1590012e45cb4c41211e7fd57d0a3509968f3719d57473243f7": "admin1",
+    "3cad985805c8b8d56fbc556e72ee89faa7489c3898e12a3799276b1651fa235f": "admin1",
+    "6778efc06bf69cbd287885f7d0275528f513d2bf949ea7a71a35a53b9dfda8f5": "admin1",
+    "768b046b9a77aa996c0f89a7d5747160a2c170dae5354ffbdd84bd4c50720ab9": "admin1",
+    "c96c719bc085e0a8c2c4c2323392832386c3d80458cee614460ab62784ac80b4": "admin1",
+    "a19544c97b6a0447cb405ab6dd8923220f97182387be8e15896bbad41b3b0643": "admin1",
+    "51938df17ea993017a1277c3c9b0e22ac3345824095c4e14f59a8bfea3433007": "admin1",
+    "1c1c9f82ff6ef066f037d858802c95f074ea298b0e46785733bd0cff025128b0": "admin1",
+    "e7e1c0a01350b4f944b0967f4e8f57aeeb212ee61c035020c4d7a681837bc990": "admin1",
+    "b4715d1db7a9516c5bd31ff6fe4ca960a10caba7cbef18766d1bd545621ffd98": "admin1",
+    "e5cc6e5c6e772fbe3c14b5bdf3737d23d146748abea2dad0bb685d5a19979840": "admin1",
+    "e8c84501e5d8416524bc1110d0eb6201ad21c4649a7d938d709ab8cf9234c469": "admin1",
+    "dfbf30506fcea490699d9e7d6249bb9c9ccc9f4fb5e343e1014227647ead2b2d": "admin1",
+    "0553574ba2d3959128e9d2c86816f1404a0e122c212044a201fce6b5dd1d8bc6": "admin1",
+    "cb61763f5d161d9fa8169573df941c92301d07bce21261b2523c0d7635e9530a": "admin_1780561028288",
+    "0be1c3ebdb19e8c5a549014a808ef50da0d22978b1c8bd0bef294c42ca918352": "admin1",
+    "899dd0fe26880feffaa4afdf35dd20964e0c7f026cea06f7f1cc957ee76a188e": "admin1"
+  },
+  "auditLogs": [
+    {
+      "id": "audit_1780692736336_2blzh",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-05T20:52:16.336Z"
+    },
+    {
+      "id": "audit_1780691131147_7awtw",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-05T20:25:31.147Z"
+    },
+    {
+      "id": "audit_1780691088619_grqx7",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-05T20:24:48.619Z"
+    },
+    {
+      "id": "audit_1780638716987_gu2bf",
+      "adminId": "admin1",
+      "action": "Update Global Settings",
+      "details": {
+        "maintenanceMode": false,
+        "supportEmail": "support@jobsync.ai",
+        "freeAtsLimit": 5,
+        "freeCoverLetterLimit": 0,
+        "freeResumeLimit": 2
+      },
+      "at": "2026-06-05T05:51:56.987Z"
+    },
+    {
+      "id": "audit_1780637657698_0vls9",
+      "adminId": "admin1",
+      "action": "Update Employer",
+      "details": {
+        "employerId": "emp_1780579132172",
+        "companyName": "Shukla vedant"
+      },
+      "at": "2026-06-05T05:34:17.698Z"
+    },
+    {
+      "id": "audit_1780637575730_aykyl",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-05T05:32:55.733Z"
+    },
+    {
+      "id": "audit_1780607611735_2jubu",
+      "adminId": "admin1",
+      "action": "Modify User",
+      "details": {
+        "userId": "emp_u_1780605200217",
+        "name": "ce",
+        "email": "vedamdigitechoffical@gmail.com",
+        "plan": "premium"
+      },
+      "at": "2026-06-04T21:13:31.735Z"
+    },
+    {
+      "id": "audit_1780607587099_6uumx",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T21:13:07.100Z"
+    },
+    {
+      "id": "audit_1780606731019_5a6ei",
+      "adminId": "admin1",
+      "action": "Modify User",
+      "details": {
+        "userId": "emp_u_1780605200217",
+        "name": "ce",
+        "email": "vedamdigitechoffical@gmail.com",
+        "plan": "premium_yearly"
+      },
+      "at": "2026-06-04T20:58:51.019Z"
+    },
+    {
+      "id": "audit_1780606714006_ijp2k",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T20:58:34.007Z"
+    },
+    {
+      "id": "audit_1780596021431_kbgqi",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T18:00:21.432Z"
+    },
+    {
+      "id": "audit_1780595262374_lci7k",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T17:47:42.376Z"
+    },
+    {
+      "id": "audit_1780593527134_9osxj",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T17:18:47.140Z"
+    },
+    {
+      "id": "audit_1780585446036_b7oft",
+      "adminId": "admin1",
+      "action": "Verify Employer",
+      "details": {
+        "employerId": "emp_1780585194329",
+        "verified": true,
+        "badge": true
+      },
+      "at": "2026-06-04T15:04:06.036Z"
+    },
+    {
+      "id": "audit_1780585426463_62pp5",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T15:03:46.470Z"
+    },
+    {
+      "id": "audit_1780576693968_wz5hs",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:38:13.973Z"
+    },
+    {
+      "id": "audit_1780576267633_or0sc",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:31:07.633Z"
+    },
+    {
+      "id": "audit_1780576214223_6u5db",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:14.224Z"
+    },
+    {
+      "id": "audit_1780576214024_2dned",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:14.024Z"
+    },
+    {
+      "id": "audit_1780576213816_nsp3g",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:13.816Z"
+    },
+    {
+      "id": "audit_1780576213574_asv4n",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:13.574Z"
+    },
+    {
+      "id": "audit_1780576213297_3b6pf",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:13.305Z"
+    },
+    {
+      "id": "audit_1780576213034_3o73c",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:13.034Z"
+    },
+    {
+      "id": "audit_1780576212586_yb3vk",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:12.586Z"
+    },
+    {
+      "id": "audit_1780576212296_ek8jh",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:12.296Z"
+    },
+    {
+      "id": "audit_1780576212048_g66g1",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:12.048Z"
+    },
+    {
+      "id": "audit_1780576211738_wivts",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T12:30:11.743Z"
+    },
+    {
+      "id": "audit_1780572524960_l3c89",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T11:28:44.960Z"
+    },
+    {
+      "id": "audit_1780571890638_rqekd",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T11:18:10.640Z"
+    },
+    {
+      "id": "audit_1780570224046_1nxu0",
+      "adminId": "admin1",
+      "action": "Modify User",
+      "details": {
+        "userId": "emp_u_2",
+        "name": "Jane Smith Seeker",
+        "email": "jane@seeker.com",
+        "plan": "premium"
+      },
+      "at": "2026-06-04T10:50:24.046Z"
+    },
+    {
+      "id": "audit_1780569832067_cji67",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T10:43:52.069Z"
+    },
+    {
+      "id": "audit_1780567777298_pfaky",
+      "adminId": "admin1",
+      "action": "Update Employer",
+      "details": {
+        "employerId": "emp_1780510693451",
+        "companyName": "vedam"
+      },
+      "at": "2026-06-04T10:09:37.299Z"
+    },
+    {
+      "id": "audit_1780567744836_uf3nq",
+      "adminId": "admin1",
+      "action": "Verify Employer",
+      "details": {
+        "employerId": "emp_1780510693451",
+        "verified": true,
+        "badge": true
+      },
+      "at": "2026-06-04T10:09:04.836Z"
+    },
+    {
+      "id": "audit_1780567742677_53pa0",
+      "adminId": "admin1",
+      "action": "Verify Employer",
+      "details": {
+        "employerId": "emp_1780510693451",
+        "verified": false,
+        "badge": false
+      },
+      "at": "2026-06-04T10:09:02.687Z"
+    },
+    {
+      "id": "audit_1780565003400_zc0br",
+      "adminId": "admin1",
+      "action": "Bulk Delete Users",
+      "details": {
+        "count": 2
+      },
+      "at": "2026-06-04T09:23:23.400Z"
+    },
+    {
+      "id": "audit_1780564306754_my47j",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T09:11:46.754Z"
+    },
+    {
+      "id": "audit_1780564209365_8rrt4",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T09:10:09.365Z"
+    },
+    {
+      "id": "audit_1780563550819_s6e6y",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:59:10.819Z"
+    },
+    {
+      "id": "audit_1780563520620_joggo",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:58:40.620Z"
+    },
+    {
+      "id": "audit_1780563454208_p21ve",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_1780555291193",
+        "status": "active"
+      },
+      "at": "2026-06-04T08:57:34.208Z"
+    },
+    {
+      "id": "audit_1780563453617_pboz8",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_1780555291193",
+        "status": "paused"
+      },
+      "at": "2026-06-04T08:57:33.617Z"
+    },
+    {
+      "id": "audit_1780563452280_ays3w",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_employer_test_123",
+        "status": "active"
+      },
+      "at": "2026-06-04T08:57:32.280Z"
+    },
+    {
+      "id": "audit_1780563451679_1t1w5",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_employer_test_123",
+        "status": "paused"
+      },
+      "at": "2026-06-04T08:57:31.679Z"
+    },
+    {
+      "id": "audit_1780563348687_wb6ub",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:55:48.687Z"
+    },
+    {
+      "id": "audit_1780563286562_pscym",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:54:46.562Z"
+    },
+    {
+      "id": "audit_1780563185065_3tevr",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:53:05.065Z"
+    },
+    {
+      "id": "audit_1780563002024_jrki9",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:50:02.024Z"
+    },
+    {
+      "id": "audit_1780562988985_0gwcg",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:49:48.985Z"
+    },
+    {
+      "id": "audit_1780562895824_8r8hi",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:48:15.824Z"
+    },
+    {
+      "id": "audit_1780562862851_iy9sl",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:47:42.851Z"
+    },
+    {
+      "id": "audit_1780562696586_354sn",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:44:56.586Z"
+    },
+    {
+      "id": "audit_1780562687040_4bbzp",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:44:47.040Z"
+    },
+    {
+      "id": "audit_1780562535857_enyrk",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:42:15.857Z"
+    },
+    {
+      "id": "audit_1780562517195_a9wkh",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:41:57.196Z"
+    },
+    {
+      "id": "audit_1780562290269_0ar24",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:38:10.269Z"
+    },
+    {
+      "id": "audit_1780562256761_o2day",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_1780555446053",
+        "status": "active"
+      },
+      "at": "2026-06-04T08:37:36.761Z"
+    },
+    {
+      "id": "audit_1780562255727_or71c",
+      "adminId": "admin_1780561028288",
+      "action": "Modify Job Status",
+      "details": {
+        "jobId": "j_1780555446053",
+        "status": "paused"
+      },
+      "at": "2026-06-04T08:37:35.727Z"
+    },
+    {
+      "id": "audit_1780562167324_tm2o3",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:36:07.324Z"
+    },
+    {
+      "id": "audit_1780561764898_m9ew1",
+      "adminId": "admin1",
+      "action": "Modify Ticket",
+      "details": {
+        "ticketId": "ticket1",
+        "status": "closed",
+        "replied": false
+      },
+      "at": "2026-06-04T08:29:24.898Z"
+    },
+    {
+      "id": "audit_1780561279566_5xa0n",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:21:19.566Z"
+    },
+    {
+      "id": "audit_1780561257679_9065w",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T08:20:57.679Z"
+    },
+    {
+      "id": "audit_1780561241043_4blln",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "name": "ved"
+      },
+      "at": "2026-06-04T08:20:41.043Z"
+    },
+    {
+      "id": "audit_1780561232518_dt4td",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T08:20:32.518Z"
+    },
+    {
+      "id": "audit_1780561036808_vsqmt",
+      "adminId": "admin_1780561028288",
+      "action": "Login",
+      "details": {
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:17:16.808Z"
+    },
+    {
+      "id": "audit_1780561028465_vdkkk",
+      "adminId": "admin1",
+      "action": "Create Staff/Employee",
+      "details": {
+        "staffId": "admin_1780561028288",
+        "email": "veer01@gmail.com"
+      },
+      "at": "2026-06-04T08:17:08.465Z"
+    },
+    {
+      "id": "audit_1780560989712_lnxcu",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin1",
+        "name": "Super Admin"
+      },
+      "at": "2026-06-04T08:16:29.712Z"
+    },
+    {
+      "id": "audit_1780560978833_flf6n",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin1",
+        "name": "Super Admin"
+      },
+      "at": "2026-06-04T08:16:18.835Z"
+    },
+    {
+      "id": "audit_1780560435303_w1k2v",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780560292646",
+        "name": "Test Employee Updated"
+      },
+      "at": "2026-06-04T08:07:15.303Z"
+    },
+    {
+      "id": "audit_1780560353165_lkz0d",
+      "adminId": "admin1",
+      "action": "Update Staff/Employee",
+      "details": {
+        "staffId": "admin_1780560292646",
+        "name": "Test Employee Updated"
+      },
+      "at": "2026-06-04T08:05:53.165Z"
+    },
+    {
+      "id": "audit_1780560292873_59c51",
+      "adminId": "admin1",
+      "action": "Create Staff/Employee",
+      "details": {
+        "staffId": "admin_1780560292646",
+        "email": "teststaff@jobsync.ai"
+      },
+      "at": "2026-06-04T08:04:52.873Z"
+    },
+    {
+      "id": "audit_1780560174965_zst0o",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T08:02:54.965Z"
+    },
+    {
+      "id": "audit_1780560031969_oyg5v",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T08:00:31.970Z"
+    },
+    {
+      "id": "audit_1780559732162_plw2v",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T07:55:32.162Z"
+    },
+    {
+      "id": "audit_1780559653832_wlnwq",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T07:54:13.833Z"
+    },
+    {
+      "id": "audit_1780556112441_qq3x7",
+      "adminId": "admin1",
+      "action": "Create Job",
+      "details": {
+        "jobId": "j_1780556112431",
+        "title": "Admin Redirect Test"
+      },
+      "at": "2026-06-04T06:55:12.441Z"
+    },
+    {
+      "id": "audit_1780555952350_6ycq1",
+      "adminId": "admin1",
+      "action": "Login",
+      "details": {
+        "email": "admin@jobsync.ai"
+      },
+      "at": "2026-06-04T06:52:32.353Z"
+    },
+    {
+      "id": "audit_1780555446063_9weg7",
+      "adminId": "admin1",
+      "action": "Create Job",
+      "details": {
+        "jobId": "j_1780555446053",
+        "title": "hello3"
+      },
+      "at": "2026-06-04T06:44:06.063Z"
+    },
+    {
+      "id": "audit_1780555291196_shz4l",
+      "adminId": "admin1",
+      "action": "Create Job",
+      "details": {
+        "jobId": "j_1780555291193",
+        "title": "hell2"
+      },
+      "at": "2026-06-04T06:41:31.196Z"
+    },
+    {
+      "id": "audit_1780555257727_rm03k",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j_1780555026138"
+      },
+      "at": "2026-06-04T06:40:57.727Z"
+    },
+    {
+      "id": "audit_1780555253724_gc2k4",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j_admin_test_123"
+      },
+      "at": "2026-06-04T06:40:53.724Z"
+    },
+    {
+      "id": "audit_1780555026146_xcrov",
+      "adminId": "admin1",
+      "action": "Create Job",
+      "details": {
+        "jobId": "j_1780555026138",
+        "title": "hello1"
+      },
+      "at": "2026-06-04T06:37:06.146Z"
+    },
+    {
+      "id": "audit_1780554472212_1oeur",
+      "adminId": "admin1",
+      "action": "Update Job",
+      "details": {
+        "jobId": "j_admin_test_123",
+        "title": "Admin Test Officer"
+      },
+      "at": "2026-06-04T06:27:52.212Z"
+    },
+    {
+      "id": "audit_1780554303740_7fju3",
+      "adminId": "admin1",
+      "action": "Update Employer",
+      "details": {
+        "employerId": "emp1",
+        "companyName": "MetaCorp"
+      },
+      "at": "2026-06-04T06:25:03.740Z"
+    },
+    {
+      "id": "audit_1780554262574_00m8d",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j5"
+      },
+      "at": "2026-06-04T06:24:22.574Z"
+    },
+    {
+      "id": "audit_1780554260126_6dzhk",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j2"
+      },
+      "at": "2026-06-04T06:24:20.126Z"
+    },
+    {
+      "id": "audit_1780554257625_fvfzy",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j1"
+      },
+      "at": "2026-06-04T06:24:17.625Z"
+    },
+    {
+      "id": "audit_1780554254148_pdrzz",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j3"
+      },
+      "at": "2026-06-04T06:24:14.148Z"
+    },
+    {
+      "id": "audit_1780554250478_ipfwr",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j4"
+      },
+      "at": "2026-06-04T06:24:10.478Z"
+    },
+    {
+      "id": "audit_1780554247575_av3o3",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j7"
+      },
+      "at": "2026-06-04T06:24:07.576Z"
+    },
+    {
+      "id": "audit_1780554245352_5oqqt",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j6"
+      },
+      "at": "2026-06-04T06:24:05.352Z"
+    },
+    {
+      "id": "audit_1780554242245_ehjn2",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j8"
+      },
+      "at": "2026-06-04T06:24:02.245Z"
+    },
+    {
+      "id": "audit_1780554240018_z1p3y",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j9"
+      },
+      "at": "2026-06-04T06:24:00.018Z"
+    },
+    {
+      "id": "audit_1780554236993_31hc9",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j10"
+      },
+      "at": "2026-06-04T06:23:56.993Z"
+    },
+    {
+      "id": "audit_1780554233934_l4iix",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j11"
+      },
+      "at": "2026-06-04T06:23:53.934Z"
+    },
+    {
+      "id": "audit_1780554231761_nwx0k",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j12"
+      },
+      "at": "2026-06-04T06:23:51.761Z"
+    },
+    {
+      "id": "audit_1780554229428_fcpa5",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j13"
+      },
+      "at": "2026-06-04T06:23:49.428Z"
+    },
+    {
+      "id": "audit_1780554226522_h5d8h",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j14"
+      },
+      "at": "2026-06-04T06:23:46.522Z"
+    },
+    {
+      "id": "audit_1780554224181_5nv22",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j15"
+      },
+      "at": "2026-06-04T06:23:44.181Z"
+    },
+    {
+      "id": "audit_1780554221288_02n0y",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "job_1780525890095"
+      },
+      "at": "2026-06-04T06:23:41.288Z"
+    },
+    {
+      "id": "audit_1780554218039_fu9z7",
+      "adminId": "admin1",
+      "action": "Delete Job",
+      "details": {
+        "jobId": "j_1780529206293"
+      },
+      "at": "2026-06-04T06:23:38.042Z"
+    }
+  ],
+  "settings": {
+    "maintenanceMode": false,
+    "supportEmail": "support@jobsync.ai",
+    "freeAtsLimit": 5,
+    "freeCoverLetterLimit": 0,
+    "freeResumeLimit": 2
+  },
+  "notifications": [
+    {
+      "id": "notif_1780605200339_t96cy",
+      "userId": "admin1",
+      "title": "New Seeker Registration 👤",
+      "message": "New user registration: ce (vedamdigitechoffical@gmail.com)",
+      "type": "INFO",
+      "category": "New user registrations",
+      "referenceId": "emp_u_1780605200217",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-04T20:33:20.339Z"
+    },
+    {
+      "id": "notif_1780609241081_o7isn",
+      "userId": "admin1",
+      "title": "New Seeker Registration 👤",
+      "message": "New user registration: Test User (testuser@gmail.com)",
+      "type": "INFO",
+      "category": "New user registrations",
+      "referenceId": "emp_u_1780609240814",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-04T21:40:41.082Z"
+    },
+    {
+      "id": "notif_1780639350665_ig3by",
+      "userId": "admin1",
+      "title": "New Employer Registration 🏢",
+      "message": "New employer registered: vedam (veer01@gmail.com)",
+      "type": "INFO",
+      "category": "New employer registrations",
+      "referenceId": "emp_1780639350585",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-05T06:02:30.665Z"
+    },
+    {
+      "id": "notif_1780640589028_m56vu",
+      "userId": "admin1",
+      "title": "New Employer Registration 🏢",
+      "message": "New employer registered: vedam (vedamdigitechoffical@gmail.com)",
+      "type": "INFO",
+      "category": "New employer registrations",
+      "referenceId": "emp_1780640588921",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-05T06:23:09.028Z"
+    },
+    {
+      "id": "notif_1780667638747_jdsk5",
+      "userId": "admin1",
+      "title": "New Seeker Registration 👤",
+      "message": "New user registration: Share Tester (test_share@seeker.com)",
+      "type": "INFO",
+      "category": "New user registrations",
+      "referenceId": "emp_u_1780667638502",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-05T13:53:58.747Z"
+    },
+    {
+      "id": "notif_1780682512340_t0ka8",
+      "userId": "admin1",
+      "title": "New Seeker Registration 👤",
+      "message": "New user registration: Shukla vedant (vedantshukla136@gmail.com)",
+      "type": "INFO",
+      "category": "New user registrations",
+      "referenceId": "emp_u_1780682512246",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-05T18:01:52.340Z"
+    },
+    {
+      "id": "notif_1780682628053_l7ysr",
+      "userId": "admin1",
+      "title": "New Seeker Registration 👤",
+      "message": "New user registration: John Seeker (testseeker@test.com)",
+      "type": "INFO",
+      "category": "New user registrations",
+      "referenceId": "emp_u_1780682627957",
+      "priority": "MEDIUM",
+      "is_read": false,
+      "created_at": "2026-06-05T18:03:48.053Z"
+    },
+    {
+      "id": "notif_1780690739361_ztpq6",
+      "userId": "admin1",
+      "title": "Premium Purchase Received 💰",
+      "message": "User Vedant Shukla (vedantshuklagola@gmail.com) purchased plan: premium_quarterly",
+      "type": "SUCCESS",
+      "category": "Premium purchases",
+      "referenceId": "emp_u_1780575683288",
+      "priority": "HIGH",
+      "is_read": false,
+      "created_at": "2026-06-05T20:18:59.361Z"
+    }
+  ]
+}

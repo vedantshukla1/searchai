@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Browse our exclusive, hand-picked latest job listings.">
+<title>Latest Jobs | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link active" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link active" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on page-fw" id="page-latest">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>⭐ Latest Jobs</h2>
+      <p>Fresh opportunities from JobSyncAI employers + top job portals.</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="latest-filter-bar" id="latest-filter-bar">
+      <div class="lf-row">
+        <div class="lf-field">
+          <label>Role / Title</label>
+          <input type="text" id="lf-title" placeholder="e.g. Developer, Designer, Data..." />
+        </div>
+        <div class="lf-field">
+          <label>Location</label>
+          <input type="text" id="lf-location" placeholder="e.g. Bangalore, Remote..." />
+        </div>
+        <div class="lf-field">
+          <label>Job Type</label>
+          <select id="lf-type">
+            <option value="">All Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+        <div class="lf-field">
+          <label>Source</label>
+          <select id="lf-source">
+            <option value="">All Sources</option>
+            <option value="local">⚡ JobSyncAI Only</option>
+            <option value="jsearch">External Portals Only</option>
+          </select>
+        </div>
+        <button class="lf-btn" onclick="applyLatestFilters()">🔍 Search</button>
+      </div>
+    </div>
+
+    <!-- RESULTS SUMMARY -->
+    <div id="latest-summary" class="latest-summary" style="display:none;"></div>
+
+    <!-- LOADER -->
+    <div class="loader" id="latest-loader"><div class="spin"></div><p>Fetching latest jobs...</p></div>
+
+    <div id="latest-jobs-grid" class="fw-grid">
+      <!-- Rendered via JS -->
+    </div>
+  </div>
+
+  <!-- JOB SEARCH -->
+</div>
+
+<style>
+  .latest-filter-bar {
+    background: #fff;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.04), 0 2px 6px -1px rgba(17, 24, 39, 0.02);
+  }
+  .lf-row { display: flex; align-items: flex-end; gap: .75rem; flex-wrap: wrap; }
+  .lf-field { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: .35rem; }
+  .lf-field label { font-size: .7rem; font-weight: 600; color: var(--g2); text-transform: uppercase; letter-spacing: .06em; }
+  .lf-field input, .lf-field select {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: .6rem .8rem;
+    font-size: .85rem;
+    font-family: var(--font-body);
+    color: var(--w);
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .lf-field input:focus, .lf-field select:focus {
+    border-color: var(--acc);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+  .lf-btn {
+    background: var(--acc);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: .65rem 1.5rem;
+    font-size: .85rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.08);
+  }
+  .lf-btn:hover {
+    background: var(--acc2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+  }
+  .latest-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .75rem 0;
+    margin-bottom: .5rem;
+    border-bottom: 1px solid var(--bd);
+  }
+  .latest-summary-title { font-size: .88rem; font-weight: 600; color: var(--w); }
+  .latest-summary-meta { font-size: .75rem; color: var(--g2); }
+  @media(max-width: 768px) {
+    .lf-row { flex-direction: column; }
+    .lf-field { min-width: 100%; }
+  }
+</style>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

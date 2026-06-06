@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<title>Sitemap | JobSyncAI — All Pages</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-links">
+    <a class="dnl" href="index.html">Home</a>
+    <a class="dnl" href="search.html">Search Jobs</a>
+    <a class="dnl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="dnl" href="ats.html">ATS Score</a>
+    <a class="dnl" href="resume.html">Resume AI</a>
+    <a class="dnl" href="tips.html">Tips</a>
+    <a class="dnl" href="cover-letter.html">Cover Letter</a>
+    <a class="dnl" href="blog.html">Blog</a>
+    <a class="dnl auth-guest" href="login.html" style="margin-left:1rem;border:1px solid rgba(255,255,255,0.12)">Login</a>
+    <a class="dnl auth-guest" href="signup.html" >Sign Up</a>
+    <a class="dnl auth-user" href="profile.html" style="display:none">Profile</a>
+    <div class="dnl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">Admin</div>
+    
+  </div>
+</nav>
+<div class="mnav">
+  <button class="hamburger" onclick="openSidebar()">☰</button>
+  <div class="mnav-logo" onclick="window.location.href='index.html'">JobSync<em>AI</em></div>
+</div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">JobSync<em>AI</em></div>
+  <div class="sb-links">
+    <a class="snl" href="index.html">🏠 Home</a>
+    <a class="snl" href="search.html">🔍 Search Jobs</a>
+    <a class="snl" href="latest.html" style="color:#fbbf24">⭐ Latest Jobs</a>
+    <a class="snl" href="ats.html">📊 ATS Check</a>
+    <a class="snl" href="resume.html">✏️ Resume AI</a>
+    <a class="snl" href="tips.html">💡 Career Tips</a>
+    <a class="snl" href="cover-letter.html">💌 Cover Letter</a>
+    <a class="snl" href="blog.html">📰 Blog</a>
+    <a class="snl auth-guest" href="login.html" style="margin-top:1rem;border-top:1px solid var(--bd)">🔑 Login</a>
+    <a class="snl auth-guest" href="signup.html">📝 Sign Up</a>
+    <a class="snl auth-user" href="profile.html" style="display:none;margin-top:1rem;border-top:1px solid var(--bd)">👤 Profile</a>
+    <div class="snl auth-admin" onclick="window.location.href='admin.html'" style="display:none;color:#fbbf24;">⚙️ Admin</div>
+    <div class="snl auth-user" onclick="doLogout()" style="display:none;color:#f87171;">🚪 Logout</div>
+  </div>
+  <div class="sb-close" onclick="closeSidebar()">✕ Close</div>
+</nav>
+<div id="app">
+  <div class="page seo-page on">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>Sitemap</h2>
+      <p>Browse all JobSyncAI pages, tools, and blog articles.</p>
+    </div>
+    <div class="seo-content"><p>Use this page to find every public section of JobSyncAI. Search engines can also use our XML sitemap at <code>/sitemap.xml</code>.</p>
+<div class="sitemap-grid">
+<div class="sitemap-group"><h3>Main</h3>
+<a href="index.html">Home</a>
+<a href="search.html">Job Search</a>
+<a href="latest.html">Latest Jobs</a>
+<a href="pricing.html">Pricing</a>
+</div>
+<div class="sitemap-group"><h3>Tools</h3>
+<a href="ats.html">ATS Score</a>
+<a href="resume.html">Resume Builder</a>
+<a href="cover-letter.html">Cover Letter</a>
+<a href="tips.html">Career Tips</a>
+</div>
+<div class="sitemap-group"><h3>Content</h3>
+<a href="blog.html">Blog</a>
+<div id="sitemap-blog-links"><span style="color:var(--g2);font-size:.8rem">Loading articles…</span></div>
+</div>
+<div class="sitemap-group"><h3>Company</h3>
+<a href="about.html">About Us</a>
+<a href="services.html">Our Services</a>
+<a href="contact.html">Contact</a>
+<a href="faq.html">FAQ</a>
+<a href="sitemap.html">Sitemap</a>
+</div>
+<div class="sitemap-group"><h3>Legal</h3>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-of-service.html">Terms of Service</a>
+</div>
+<div class="sitemap-group"><h3>Account</h3>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+<a href="profile.html">Profile</a>
+</div>
+</div></div>
+  </div>
+</div>
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const el = document.getElementById('sitemap-blog-links');
+  if (!el) return;
+  try {
+    const res = await fetch('/api/blogs');
+    const blogs = await res.json();
+    if (!blogs.length) { el.innerHTML = '<span style="color:var(--g2);font-size:.8rem">No articles yet.</span>'; return; }
+    el.innerHTML = blogs.map(b => '<a href="article.html?id=' + encodeURIComponent(b.id) + '">' + (b.title || 'Article') + '</a>').join('');
+  } catch (e) {
+    el.innerHTML = '<span style="color:var(--g2);font-size:.8rem">Could not load articles.</span>';
+  }
+});
+</script>
+</body>
+</html>

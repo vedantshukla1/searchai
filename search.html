@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Find matching jobs with AI scoring and direct apply links.">
+<title>Job Search | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link active" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on" id="page-search">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>Job Search</h2>
+      <p>Fill in details and AI will find the best matching jobs for you.</p>
+    </div>
+
+    <!-- Indeed/Naukri/LinkedIn style horizontal search bar -->
+    <div class="search-bar-section">
+      <div class="search-bar-row">
+        <div class="search-bar-field">
+          <span class="sb-icon">💼</span>
+          <input type="text" id="s-title" placeholder="Job title, keywords, or company">
+        </div>
+        <div class="search-bar-divider"></div>
+        <div class="search-bar-field">
+          <span class="sb-icon">📍</span>
+          <input type="text" id="s-loc" placeholder="City, state, or remote">
+        </div>
+        <button class="search-bar-submit" id="s-btn" onclick="doSearch()">
+          <span id="s-btntxt">Find Jobs →</span>
+        </button>
+      </div>
+
+      <!-- Advanced Filters (collapsible) -->
+      <div class="filter-section" style="margin-top: 1rem; margin-bottom: 0;">
+        <button class="filter-toggle-btn" onclick="toggleFilters(); return false;">
+          <span>⚙️ Advanced Filters</span>
+          <span class="ft-arrow" id="filter-arrow">▼</span>
+        </button>
+        <div class="filter-panel" id="filter-panel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label>Experience</label>
+              <select class="finput" id="s-exp">
+                <option value="">Any</option>
+                <option>Fresher (0-1 yr)</option>
+                <option>Junior (1-3 yrs)</option>
+                <option>Mid (3-5 yrs)</option>
+                <option>Senior (5+ yrs)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Job Type</label>
+              <select class="finput" id="s-type">
+                <option value="">All</option>
+                <option>Full-Time</option>
+                <option>Part-Time</option>
+                <option>Internship</option>
+                <option>Remote</option>
+                <option>Contract</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Industry</label>
+              <select class="finput" id="s-ind">
+                <option value="">Any</option>
+                <option>Tech / IT</option>
+                <option>Startup</option>
+                <option>Fintech</option>
+                <option>Edtech</option>
+                <option>E-commerce</option>
+                <option>MNC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-grid" style="margin-top: 1rem;">
+            <div class="filter-group">
+              <label>Date Posted</label>
+              <select class="finput" id="s-posted">
+                <option value="">Anytime</option>
+                <option value="24h">Last 24 hours</option>
+                <option value="3d">Last 3 days</option>
+                <option value="7d">Last 7 days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-grid" style="grid-template-columns: 1fr 1.2fr; margin-top: 1rem;">
+            <div class="filter-group">
+              <label>Your Skills</label>
+              <div class="finput-icon">
+                <span class="ic">⚡</span>
+                <input class="finput" id="s-skills" placeholder="e.g. React, Node.js, Python">
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Upload Resume (optional — for better AI matching)</label>
+              <div class="upload upload-compact" id="s-zone">
+                <input type="file" id="s-file" accept=".pdf,.docx,.txt" onchange="handleUpload('s-file','s-uname','s-resume-text')">
+                <div class="upload-icon">📄</div>
+                <div class="upload-title">Click to upload resume</div>
+                <div class="upload-name" id="s-uname"></div>
+              </div>
+              <textarea id="s-resume-text" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loader" id="s-load"><div class="spin"></div><p>Finding best jobs for you...</p></div>
+    <div class="errmsg" id="s-err"></div>
+    <div id="s-results"></div>
+  </div>
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

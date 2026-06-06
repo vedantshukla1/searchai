@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="seo-config.js"></script>
+<script src="seo.js"></script>
+<meta name="description" content="Upload your resume and get a detailed ATS score with keyword analysis.">
+<title>ATS Score Checker | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<!-- PREMIUM NAVBAR -->
+<header class="header-nav" id="headerNav">
+  <div class="nav-container">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="search.html">Search Jobs</a>
+      <a class="nav-link" href="latest.html">Latest Jobs</a>
+      <a class="nav-link active" href="ats.html">ATS Score</a>
+      <a class="nav-link" href="resume.html">Resume AI</a>
+      <a class="nav-link" href="tips.html">Career Tips</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Guest Links -->
+      <a class="btn btn-outline auth-guest" href="login.html" id="navLoginBtn">Login</a>
+      <a class="btn btn-primary auth-guest" href="signup.html" id="navSignupBtn">Sign Up</a>
+      <!-- User Links -->
+      <a class="btn btn-outline auth-user" href="profile.html" style="display:none;" id="navProfileBtn">Dashboard</a>
+      <a class="btn btn-primary auth-admin" href="admin/dashboard.html" style="display:none;" id="navAdminBtn">Admin Panel</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-header">
+    <a class="logo" href="index.html">JobSync<em>AI</em></a>
+    <button class="mobile-menu-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-link" href="index.html">Home</a>
+  <a class="nav-link" href="search.html">Search Jobs</a>
+  <a class="nav-link" href="latest.html">Latest Jobs</a>
+  <a class="nav-link active" href="ats.html">ATS Score</a>
+  <a class="nav-link" href="resume.html">Resume AI</a>
+  <a class="nav-link" href="tips.html">Career Tips</a>
+</div>
+
+<div id="app">
+  <div class="page on" id="page-ats">
+    <div class="pg-header">
+      <div class="pg-back" onclick="window.location.href='index.html'">← Back</div>
+      <h2>ATS Score Checker</h2>
+      <p>Upload your resume and see how well it performs with ATS systems.</p>
+    </div>
+    <div class="info-box"><strong>How it works —</strong> Upload your resume + paste the job description. AI gives a detailed score with section-by-section feedback and keyword analysis.</div>
+    <div class="fgroup"><label>Upload Resume *</label>
+      <div class="upload" id="ats-zone">
+        <input type="file" id="ats-file" accept=".pdf,.docx,.txt" onchange="handleUpload('ats-file','ats-uname','ats-text')">
+        <div class="upload-icon">📄</div>
+        <div class="upload-title">Drop file here or click to browse</div>
+        <div class="upload-hint">PDF · DOCX · TXT · Max 5MB</div>
+        <div class="upload-name" id="ats-uname"></div>
+      </div>
+      <textarea id="ats-text" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+    </div>
+    <div class="fgroup"><label>Job Description (recommended)</label>
+      <textarea class="finput" id="ats-jd" placeholder="Paste the job description you're applying for..."></textarea></div>
+    <div class="fgroup"><label>Target Role</label>
+      <div class="finput-icon"><span class="ic">🎯</span><input class="finput" id="ats-role" placeholder="e.g. Full Stack Developer"></div></div>
+    <button class="btn" id="ats-btn" onclick="doATS()"><span id="ats-btntxt">Check ATS Score →</span></button>
+    <div class="loader" id="ats-load"><div class="spin"></div><p>Analysing your resume...</p></div>
+    <div class="errmsg" id="ats-err"></div>
+    <div id="ats-results"></div>
+  </div>
+
+  <!-- RESUME -->
+</div>
+
+<!-- SITE FOOTER (footer.js) -->
+<footer id="site-footer" class="site-footer" role="contentinfo"></footer>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
