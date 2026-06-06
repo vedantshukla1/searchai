@@ -1,0 +1,3671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recruiter Dashboard | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; }
+.dash-layout { display: grid; grid-template-columns: 240px 1fr; flex: 1; }
+.sidebar-nav { background: #fff; border-right: 1px solid var(--bd); padding: 2rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.side-item { padding: 0.75rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--g1); border-radius: 10px; cursor: pointer; transition: all 0.15s; border: 1px solid transparent; }
+.side-item:hover { background: var(--s3); color: var(--w); }
+.side-item.active { background: rgba(var(--acc-rgb),0.06); color: var(--acc); border-color: rgba(var(--acc-rgb),0.1); }
+.dash-content { padding: 2.5rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+.kpi-card { background: #fff; border: 1px solid var(--bd); border-radius: 14px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+.kpi-num { font-size: 2rem; font-weight: 800; color: var(--w); margin-bottom: 0.25rem; }
+.kpi-lbl { font-size: 0.7rem; color: var(--g1); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+.panel-card { background: #fff; border: 1px solid var(--bd); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.02); }
+.panel-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--w); margin-bottom: 1.5rem; border-bottom: 1px solid var(--bd); padding-bottom: 0.5rem; }
+.tmodal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.tmodal.on { opacity: 1; pointer-events: auto; }
+.tmodal-content { background: #fff; border: 1px solid var(--bd); border-radius: 16px; width: 92%; max-width: 600px; padding: 2rem; position: relative; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--g1); }
+.pipeline-select { padding: 0.35rem 0.6rem; font-size: 0.75rem; border-radius: 6px; background: var(--s2); border: 1px solid var(--bd); color: var(--w); font-weight: 600; cursor: pointer; }
+.pipeline-select:focus { border-color: var(--acc); outline: none; }
+@media(max-width: 900px) { .dash-layout { grid-template-columns: 1fr; } .sidebar-nav { display: none; } .kpi-row { grid-template-columns: 1fr 1fr; } }
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+@media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+.bulk-bar { display: none; background: rgba(var(--acc-rgb), 0.05); border: 1px solid rgba(var(--acc-rgb), 0.2); border-radius: 12px; padding: 0.75rem 1.25rem; margin-bottom: 1.5rem; align-items: center; justify-content: space-between; gap: 1rem; }
+.bulk-bar.active { display: flex; animation: slideDown 0.2s ease; }
+@keyframes slideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.meter-container { display: flex; flex-direction: column; gap: 1rem; background: var(--s2); border: 1px solid var(--bd); padding: 1.5rem; border-radius: 12px; }
+.meter-row { margin-bottom: 0.75rem; }
+.meter-label-row { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--w); }
+.meter-bar { height: 8px; background: var(--s3); border-radius: 4px; overflow: hidden; }
+.meter-fill { height: 100%; background: var(--acc); width: 0%; transition: width 0.3s ease; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.upgrade-plan-card {
+  background: var(--s2);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+  position: relative;
+}
+.upgrade-plan-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--acc);
+}
+.upgrade-plan-card.current {
+  border-color: var(--grn);
+}
+.upgrade-plan-card.current::before {
+  content: 'Current Plan';
+  position: absolute;
+  top: -10px;
+  background: var(--grn);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+.plan-badge-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.plan-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--w);
+  margin-bottom: 0.25rem;
+}
+.plan-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--acc);
+  margin: 0.5rem 0;
+}
+.plan-price span {
+  font-size: 0.8rem;
+  color: var(--g1);
+  font-weight: 500;
+}
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem 0;
+  font-size: 0.78rem;
+  color: var(--g1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  width: 100%;
+}
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.wizard-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding: 0 1rem;
+}
+.wizard-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--bd);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+.wizard-step {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border: 2px solid var(--bd);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--g1);
+  transition: all 0.2s ease;
+}
+.wizard-step.active {
+  border-color: var(--acc);
+  color: var(--acc);
+  box-shadow: 0 0 10px rgba(var(--acc-rgb), 0.25);
+  background: rgba(var(--acc-rgb), 0.05);
+}
+.wizard-step.completed {
+  border-color: var(--grn);
+  background: var(--grn);
+  color: #fff;
+}
+.wizard-step-label {
+  position: absolute;
+  top: 42px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--g1);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.wizard-step.active .wizard-step-label {
+  color: var(--acc);
+}
+.wizard-step.completed .wizard-step-label {
+  color: var(--grn);
+}
+.wizard-panel {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.wizard-panel.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.review-item {
+  background: #f8fafc;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.review-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--g1);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.review-val {
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+/* Kanban board styling */
+.kanban-board {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  margin-top: 1rem;
+}
+.kanban-col {
+  flex: 1;
+  min-width: 230px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 0.85rem;
+  border: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.kanban-col-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--w);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--bd);
+}
+.kanban-card {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.kanban-card:hover {
+  border-color: var(--acc);
+  box-shadow: 0 4px 10px rgba(var(--acc-rgb), 0.15);
+}
+.kanban-card-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--w);
+}
+.kanban-card-meta {
+  font-size: 0.72rem;
+  color: var(--g1);
+  margin-top: 0.25rem;
+}
+.kanban-card-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(var(--acc-rgb), 0.1);
+  color: var(--acc);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+/* Star Rating styling */
+.rating-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.star {
+  color: #475569;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.star.filled {
+  color: var(--ylw);
+}
+/* Candidate tags */
+.candidate-tag {
+  font-size: 0.65rem;
+  background: var(--s2);
+  color: var(--g1);
+  border: 1px solid var(--bd);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin-right: 0.25rem;
+  margin-top: 0.25rem;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.gallery-img-container {
+  height: 90px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  position: relative;
+  background: var(--s2);
+}
+.gallery-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-delete {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+.switch-slider-round {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #374151;
+  transition: .3s;
+  border-radius: 34px;
+}
+.switch-slider-round:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+input:checked + .switch-slider-round {
+  background-color: var(--acc);
+}
+input:checked + .switch-slider-round:before {
+  transform: translateX(14px);
+}
+</style>
+</head>
+<body>
+
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='../index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-center"></div>
+  <div class="dnav-right" style="display:flex; align-items:center; gap:0.75rem;">
+    <!-- Notification Bell -->
+    <div id="employer-notification-bell" style="position: relative; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--w);">
+       <span style="font-size: 1.15rem; padding: 0.25rem;">🔔</span>
+       <span id="employer-notification-count" style="display: none; position: absolute; top: -3px; right: -3px; background: #dc2626; color: #fff; font-size: 0.55rem; font-weight: 700; width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">0</span>
+       <!-- Dropdown preview -->
+       <div id="employer-notification-dropdown" style="display: none; position: absolute; top: 100%; right: 0; width: 300px; background: var(--s1); border: 1px solid var(--bd); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); overflow: hidden; z-index: 1000; margin-top: 8px; text-align: left;">
+          <div style="padding: 0.6rem 0.8rem; background: var(--acc); color: #fff; font-weight: 700; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem;">
+             <span>Company Notifications</span>
+             <span style="font-size: 0.65rem; cursor: pointer; text-decoration: underline;" onclick="markAllEmployerNotificationsAsRead(event)">Mark all read</span>
+          </div>
+          <div id="employer-notifications-list" style="max-height: 250px; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column;">
+             <div style="padding: 1rem; text-align: center; color: var(--g1); font-size: 0.7rem;">Loading notifications...</div>
+          </div>
+          <!-- Preferences Toggle Button -->
+          <div style="border-top: 1px solid var(--bd); background: var(--s1); display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.8rem;">
+             <span style="font-size: 0.7rem; color: var(--g1);">In-App Alerts</span>
+             <label class="switch" style="width: 32px; height: 18px; position: relative; display: inline-block; margin: 0;">
+                <input type="checkbox" id="emp-pref-in-app" style="opacity:0; width:0; height:0;" onchange="toggleEmployerInAppAlerts(this.checked)">
+                <span class="switch-slider-round"></span>
+             </label>
+          </div>
+       </div>
+    </div>
+
+    <span style="font-size:0.75rem; font-weight:700; background:rgba(var(--acc-rgb),0.1); color:var(--acc); padding:0.25rem 0.6rem; border-radius:12px;" id="company-badge">MetaCorp</span>
+    <button class="btn btn-ghost btn-sm" onclick="doEmployerLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <!-- Sidebar Nav -->
+  <aside class="sidebar-nav">
+    <div class="side-item active" id="btn-overview" onclick="switchPanel('overview')">📊 Dashboard</div>
+    <div class="side-item" id="btn-jobs" onclick="switchPanel('jobs')">💼 Jobs</div>
+    <div class="side-item" id="btn-applicants" onclick="switchPanel('applicants')">👥 Candidates</div>
+    <div class="side-item" id="btn-ai-hiring" onclick="switchPanel('ai-hiring')">🤖 AI Hiring</div>
+    <div class="side-item" id="btn-interviews" onclick="switchPanel('interviews')">📅 Interviews</div>
+    <div class="side-item" id="btn-messages" onclick="switchPanel('messages')">💬 Messages</div>
+    <div class="side-item" id="btn-analytics" onclick="switchPanel('analytics')">📈 Analytics</div>
+    <div class="side-item" id="btn-team" onclick="switchPanel('team')">👨‍💼 Team</div>
+    <div class="side-item" id="btn-profile" onclick="switchPanel('profile')">🏢 Company</div>
+    <div class="side-item" id="btn-billing" onclick="switchPanel('billing')">💳 Billing</div>
+    <div class="side-item" id="btn-settings" onclick="switchPanel('settings')">⚙️ Settings</div>
+  </aside>
+
+  <!-- Main Panel Content -->
+  <main class="dash-content">
+    
+    <!-- PROFILE COMPLETION WARNING BANNER -->
+    <div id="profile-warning-banner" style="display:none; background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%); border: 1px solid #ffeeba; color: #856404; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; align-items: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+      <span style="font-size: 1.25rem;">⚠️</span>
+      <span>Please complete your company profile details (Website Link, Location, and Company Description) to unlock the recruiter dashboard.</span>
+    </div>
+
+    <!-- PANEL: OVERVIEW -->
+    <div id="panel-overview">
+      <div class="kpi-row" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem;">
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-total-jobs">0</div>
+          <div class="kpi-lbl">Total Posts</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-active-jobs">0</div>
+          <div class="kpi-lbl">Active Jobs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-total-apps">0</div>
+          <div class="kpi-lbl">Applications</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-shortlisted">0</div>
+          <div class="kpi-lbl">Shortlisted</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-interviews">0</div>
+          <div class="kpi-lbl">Interviews</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-hires">0</div>
+          <div class="kpi-lbl">Hires Made</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="stat-profile-completion">0%</div>
+          <div class="kpi-lbl">Profile Comp.</div>
+        </div>
+      </div>
+      
+      <!-- Visual Charts Grid -->
+      <div class="charts-grid">
+        <div class="panel-card" style="margin:0;">
+          <h3 style="margin-top:0; border-bottom:1px solid var(--bd); padding-bottom:0.5rem; color:var(--w);">📈 Applicant Volume Trend</h3>
+          <div style="height: 250px; position: relative;">
+            <canvas id="chart-sub-growth"></canvas>
+          </div>
+        </div>
+        <div class="panel-card" style="margin:0;">
+          <h3 style="margin-top:0; border-bottom:1px solid var(--bd); padding-bottom:0.5rem; color:var(--w);">📊 Candidate Pipeline Funnel</h3>
+          <div style="height: 250px; position: relative;">
+            <canvas id="chart-pipeline-funnel"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Hiring Funnel Details</h3>
+        <div style="display:flex; flex-direction:column; gap:1rem;" id="funnel-container">
+          <!-- Dynamically populated applicant counts by state -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: JOB POSTINGS -->
+    <div id="panel-jobs" style="display:none;">
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3 style="margin:0; border:none; padding:0;">Job Openings</h3>
+          <button class="btn" style="width:auto; margin:0;" onclick="openJobModal()">+ Post New Job</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;" id="jobs-list-container">
+          <!-- Dynamically populated jobs -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: APPLICANTS -->
+    <div id="panel-applicants" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3 style="margin:0; border:none; padding:0;">Candidates Tracker</h3>
+        <div style="display:flex; gap:0.5rem; background:var(--s2); padding:0.25rem; border-radius:8px;">
+          <button class="btn btn-sm" id="btn-toggle-table" style="width:auto; margin:0; padding:0.4rem 1rem; background:var(--acc);" onclick="switchCandidatesView('table')">📋 List View</button>
+          <button class="btn btn-sm btn-ghost" id="btn-toggle-kanban" style="width:auto; margin:0; padding:0.4rem 1rem;" onclick="switchCandidatesView('kanban')">📊 Kanban Pipeline</button>
+        </div>
+      </div>
+
+      <!-- Vertical Filters Card (Full Width) -->
+      <div style="background: var(--s2); border: 1px solid var(--bd); padding: 1.25rem; border-radius: 12px; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+        <h4 style="margin:0; font-size:0.85rem; font-weight:700; color:var(--w); border-bottom:1px solid var(--bd); padding-bottom:0.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <span>Filters</span>
+          <span style="font-size:0.75rem; color:var(--g1); cursor:pointer;" onclick="resetFilters()">Clear all</span>
+        </h4>
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600; text-transform:uppercase; color:var(--g1); letter-spacing:0.05em;">Search Name/Skills</label>
+          <input type="text" id="filter-app-search" class="finput" style="padding:0.45rem 0.75rem; margin-top:0.25rem;" placeholder="Search candidate..." oninput="filterApplicantsList()">
+        </div>
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600; text-transform:uppercase; color:var(--g1); letter-spacing:0.05em;">Filter by Job Posting</label>
+          <select id="filter-app-job" class="finput" style="padding:0.45rem 0.75rem; margin-top:0.25rem;" onchange="filterApplicantsList()">
+            <option value="all">All Jobs</option>
+          </select>
+        </div>
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600; text-transform:uppercase; color:var(--g1); letter-spacing:0.05em;">Pipeline Stage</label>
+          <select id="filter-app-stage" class="finput" style="padding:0.45rem 0.75rem; margin-top:0.25rem;" onchange="filterApplicantsList()">
+            <option value="all">All Stages</option>
+            <option value="applied">Applied</option>
+            <option value="viewed">Viewed</option>
+            <option value="screening">Screening</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="hired">Hired</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600; text-transform:uppercase; color:var(--g1); letter-spacing:0.05em;">Min ATS Score</label>
+          <input type="number" id="filter-app-ats" class="finput" style="padding:0.45rem 0.75rem; margin-top:0.25rem;" min="0" max="100" placeholder="e.g. 70" oninput="filterApplicantsList()">
+        </div>
+      </div>
+      
+      <!-- Right Main Tracker Area -->
+      <div class="panel-card" style="margin:0;">
+        <!-- LIST VIEW CONTAINER -->
+        <div id="candidates-table-view">
+          <!-- Bulk Action Bar -->
+          <div class="bulk-bar" id="bulk-bar-rec-applicants" style="margin-top:0; margin-bottom:1rem;">
+            <div style="font-size:0.85rem; font-weight:600;"><span id="bulk-count-rec-applicants">0</span> candidate(s) selected</div>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-sm btn-ghost" style="width:auto; margin:0; border-color:var(--ylw); color:var(--ylw);" onclick="bulkExportRecApplicants()">📥 Export Selected</button>
+              <button class="btn btn-sm btn-ghost" style="width:auto; margin:0; border-color:var(--grn); color:var(--grn);" onclick="bulkChangeRecApplicants('shortlisted')">✔️ Shortlist Selected</button>
+              <button class="btn btn-sm btn-ghost" style="width:auto; margin:0; border-color:var(--red); color:var(--red);" onclick="bulkChangeRecApplicants('rejected')">🗑️ Reject Selected</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.85rem;" id="applicants-table">
+              <thead>
+                <tr style="text-align:left; border-bottom:1px solid var(--bd);">
+                  <th style="padding:0.75rem; width:40px;"><input type="checkbox" id="select-all-rec-applicants" onchange="toggleSelectAllRecApplicants()"></th>
+                  <th style="padding:0.75rem;">Name</th>
+                  <th style="padding:0.75rem;">Email</th>
+                  <th style="padding:0.75rem;">Role Applied</th>
+                  <th style="padding:0.75rem;">Skills Match</th>
+                  <th style="padding:0.75rem;">ATS Score</th>
+                  <th style="padding:0.75rem;">Pipeline Stage</th>
+                  <th style="padding:0.75rem;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applicants-list-body">
+                <!-- Dynamically populated applicants -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KANBAN VIEW CONTAINER -->
+        <div id="candidates-kanban-view" style="display:none;">
+          <div class="kanban-board" id="kanban-board-container">
+            <!-- Dynamically populated columns -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: TEAM SETTINGS -->
+    <div id="panel-team" style="display:none;">
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3 style="margin:0; border:none; padding:0;">HR Team Directory</h3>
+          <button class="btn" style="width:auto; margin:0;" onclick="openTeamModal()">+ Invite Member</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;" id="team-list-container">
+          <!-- Dynamically populated team members -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: COMPANY DETAILS -->
+    <div id="panel-profile" style="display:none;">
+      <div class="panel-card">
+        <h3>Company Profile Details</h3>
+        
+        <!-- Cover Image Container -->
+        <div style="position:relative; height:180px; border-radius:12px; border:1px solid var(--bd); background:#f1f5f9; overflow:hidden; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center;" id="comp-cover-container">
+          <img id="comp-cover-preview" src="" style="width:100%; height:100%; object-fit:cover; display:none;">
+          <div id="comp-cover-placeholder" style="text-align:center; color:var(--g1);">
+            <span style="font-size:2rem;">🖼️</span>
+            <div style="font-size:0.75rem; font-weight:700; margin-top:0.25rem;">No Cover Image Uploaded</div>
+          </div>
+          <button class="btn btn-sm" style="position:absolute; bottom:12px; right:12px; width:auto; background:rgba(0,0,0,0.6); color:#fff; border:none; margin:0; padding:0.4rem 1rem;" onclick="document.getElementById('comp-cover-file').click(); return false;">Change Cover</button>
+          <input type="file" id="comp-cover-file" accept="image/*" style="display:none;" onchange="handleCoverUpload(event)">
+          <input type="hidden" id="comp-cover">
+        </div>
+
+        <div class="g2">
+          <div class="fgroup">
+            <label>Company Logo</label>
+            <div style="display:flex; align-items:center; gap:1rem; margin-top:0.25rem;">
+              <div style="width:50px; height:50px; border-radius:8px; border:1px solid var(--bd); background:#f8fafc; display:flex; align-items:center; justify-content:center; overflow:hidden;" id="comp-logo-preview-container">
+                <img id="comp-logo-preview" src="" style="width:100%; height:100%; object-fit:cover; display:none;">
+                <span id="comp-logo-placeholder" style="font-size:1.2rem; color:var(--g1);">🏢</span>
+              </div>
+              <div style="position:relative;">
+                <button class="btn btn-sm btn-ghost" style="width:auto; margin:0;" onclick="document.getElementById('comp-logo-file').click(); return false;">Upload Image</button>
+                <input type="file" id="comp-logo-file" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+              </div>
+              <input type="hidden" id="comp-logo">
+            </div>
+          </div>
+          <div class="fgroup"><label>Website Link <span style="color: var(--red);">*</span></label><input type="text" class="finput" id="comp-web" placeholder="https://mycompany.com"></div>
+        </div>
+
+        <div class="g3" style="margin-top:0.75rem;">
+          <div class="fgroup">
+            <label>Industry</label>
+            <select class="finput" id="comp-ind">
+              <option>Tech / IT</option><option>Fintech</option><option>E-commerce</option><option>Startup</option><option>Healthcare</option><option>Consulting</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Company Size</label>
+            <select class="finput" id="comp-size">
+              <option>1-10 employees</option><option>11-50 employees</option><option>51-200 employees</option><option>200-500 employees</option><option>500+ employees</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Founded Year</label>
+            <input type="number" class="finput" id="comp-founded" placeholder="e.g. 2018">
+          </div>
+        </div>
+
+        <div class="g2" style="margin-top:0.75rem;">
+          <div class="fgroup"><label>Company Email</label><input type="email" class="finput" id="comp-email" placeholder="hr@company.com"></div>
+          <div class="fgroup"><label>Contact Number</label><input type="text" class="finput" id="comp-phone" placeholder="+91 98765 43210"></div>
+        </div>
+
+        <div class="g2" style="margin-top:0.75rem;">
+          <div class="fgroup"><label>GST Number</label><input type="text" class="finput" id="comp-gst" placeholder="e.g. 29GGGGG1314R9Z6"></div>
+          <div class="fgroup"><label>CIN Number</label><input type="text" class="finput" id="comp-cin" placeholder="e.g. U72200KA2021PTC142000"></div>
+        </div>
+
+        <div class="g2" style="margin-top:0.75rem;">
+          <div class="fgroup"><label>Location <span style="color: var(--red);">*</span></label><input type="text" class="finput" id="comp-loc" placeholder="Bangalore, India"></div>
+          <div class="fgroup"><label>LinkedIn Page</label><input type="text" class="finput" id="comp-li" placeholder="https://linkedin.com/company/..."></div>
+        </div>
+
+        <div class="g2" style="margin-top:0.75rem;">
+          <div class="fgroup"><label>Twitter/X URL</label><input type="text" class="finput" id="comp-tw" placeholder="https://x.com/username"></div>
+          <div class="fgroup"><label>Facebook URL</label><input type="text" class="finput" id="comp-fb" placeholder="https://facebook.com/brand"></div>
+        </div>
+
+        <div class="fgroup" style="margin-top:0.75rem;">
+          <label>Company Description <span style="color: var(--red);">*</span></label>
+          <textarea class="finput" id="comp-desc" style="min-height:70px;" placeholder="Describe what your company does..."></textarea>
+        </div>
+
+        <div class="fgroup" style="margin-top:0.75rem;">
+          <label>Benefits & Perks offered</label>
+          <textarea class="finput" id="comp-benefits" style="min-height:70px;" placeholder="e.g. Health Insurance, Remote-first culture, Learning allowances..."></textarea>
+        </div>
+
+        <!-- Office Photo Gallery -->
+        <div class="fgroup" style="margin-top:0.75rem;">
+          <label>Office Gallery & Culture Photos</label>
+          <div class="gallery-grid" id="comp-gallery-container">
+            <!-- Populated via script -->
+          </div>
+          <button class="btn btn-sm btn-ghost" style="width:auto; margin-top:0.5rem;" onclick="document.getElementById('comp-gallery-file').click(); return false;">+ Add Photo to Gallery</button>
+          <input type="file" id="comp-gallery-file" accept="image/*" style="display:none;" onchange="handleGalleryUpload(event)">
+        </div>
+
+        <!-- Verification Badge Section -->
+        <div style="background:var(--s2); border:1px solid var(--bd); border-radius:10px; padding:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; color:var(--w);">Verified Recruiter Badge</div>
+            <div style="font-size:0.72rem; color:var(--g1); margin-top:0.25rem;">Get a blue checkmark next to your jobs to increase applications by 45%.</div>
+          </div>
+          <button class="btn btn-sm" id="btn-request-verification" style="width:auto; margin:0;" onclick="requestVerificationBadge()">Request Verification</button>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+          <button class="btn" style="width:auto; padding:0.75rem 2.5rem;" onclick="saveCompanyDetails()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: AI HIRING -->
+    <div id="panel-ai-hiring" style="display:none;">
+      <!-- AI Candidate Match Score & summary simulator -->
+      <div class="panel-card" style="margin-bottom:1.5rem;">
+        <h3>🤖 AI Candidate Screening & Match Scores</h3>
+        <p style="font-size:0.8rem; color:var(--g1); margin-top:-0.5rem; margin-bottom:1.5rem;">Select a candidate to generate their AI Match Score, Summary, and Recommendations.</p>
+        <div class="g2">
+          <div class="fgroup">
+            <label>Select Candidate</label>
+            <select class="finput" id="ai-candidate-select" onchange="simulateAICandidateAnalysis()">
+              <option value="">-- Choose Candidate --</option>
+            </select>
+          </div>
+          <div class="fgroup" id="ai-match-score-card" style="display:none; background:var(--s2); border:1px solid var(--bd); border-radius:10px; padding:1.25rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--g1); text-transform:uppercase;">AI Match Rating</span>
+              <span class="badge" id="ai-recommendation-badge" style="background:rgba(var(--acc-rgb),0.1); color:var(--acc);">Strong Candidate</span>
+            </div>
+            <div style="font-size:2.2rem; font-weight:800; color:var(--acc); margin-top:0.25rem;" id="ai-match-percentage">92%</div>
+            <div style="font-size:0.8rem; color:var(--w); margin-top:0.75rem;" id="ai-skills-match"><strong>Skills Match:</strong> React, Node.js, MongoDB</div>
+            <div style="font-size:0.8rem; color:var(--w); margin-top:0.25rem;" id="ai-experience-match"><strong>Experience Match:</strong> 4 / 5 years</div>
+            <div style="font-size:0.78rem; color:var(--g1); margin-top:0.75rem; border-top:1px solid var(--bd); padding-top:0.5rem; line-height:1.4;" id="ai-candidate-summary-text">
+              "Strong technical foundation in modern Javascript. Candidate demonstrates good leadership potential but could improve on system architecture design."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI JD Generator & Interview Question Generator -->
+      <div class="g2">
+        <div class="panel-card" style="margin:0;">
+          <h3>✍️ AI Job Description Generator</h3>
+          <div class="fgroup"><label>Role Title</label><input type="text" class="finput" id="ai-jd-title" placeholder="e.g. Staff Fullstack Engineer"></div>
+          <div class="fgroup"><label>Keywords / Skills</label><input type="text" class="finput" id="ai-jd-skills" placeholder="e.g. Next.js, GraphQL, AWS"></div>
+          <button class="btn btn-sm" onclick="generateAIJobDescription()">Generate JD Draft</button>
+          <div id="ai-jd-output-container" style="display:none; margin-top:1rem; border-top:1px solid var(--bd); padding-top:1rem;">
+            <textarea class="finput" id="ai-jd-output" style="min-height:150px; font-family: monospace; font-size:0.8rem;"></textarea>
+          </div>
+        </div>
+        <div class="panel-card" style="margin:0;">
+          <h3>❓ AI Interview Question Generator</h3>
+          <div class="fgroup"><label>Role / Position</label><input type="text" class="finput" id="ai-question-title" placeholder="e.g. Senior Product Manager"></div>
+          <button class="btn btn-sm" onclick="generateAIInterviewQuestions()">Generate Questions</button>
+          <div id="ai-questions-output" style="display:none; margin-top:1rem; background:var(--s2); border:1px solid var(--bd); padding:1rem; border-radius:8px; font-size:0.8rem; color:var(--w); line-height:1.6;">
+            <!-- Questions list -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: INTERVIEWS -->
+    <div id="panel-interviews" style="display:none;">
+      <!-- Schedule Interview Form Card -->
+      <div class="panel-card" style="margin-bottom:1.5rem;">
+        <h3>🗓️ Schedule New Interview</h3>
+        <div class="g5" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; align-items: flex-end;">
+          <div class="fgroup" style="margin:0; position:relative;">
+            <label style="font-size:0.75rem; font-weight:600;">Select Candidate</label>
+            <input type="text" class="finput" id="sched-candidate-search" style="margin-top:0.25rem;" placeholder="Search candidate..." oninput="searchSchedCandidate()" onfocus="searchSchedCandidate()" autocomplete="off">
+            <input type="hidden" id="sched-candidate-select">
+            <div id="sched-candidate-results" style="display:none; position:absolute; top:100%; left:0; right:0; background:var(--s1); border:1px solid var(--bd); max-height:220px; overflow-y:auto; border-radius:8px; z-index:100; box-shadow:0 8px 24px rgba(0,0,0,0.3); margin-top:4px;"></div>
+          </div>
+          <div class="fgroup" style="margin:0;">
+            <label style="font-size:0.75rem; font-weight:600;">Date & Time</label>
+            <input type="datetime-local" class="finput" id="sched-date-time" style="margin-top:0.25rem;">
+          </div>
+          <div class="fgroup" style="margin:0;">
+            <label style="font-size:0.75rem; font-weight:600;">Interview Format</label>
+            <select class="finput" id="sched-format" style="margin-top:0.25rem;">
+              <option value="Video Call (Google Meet)">Video Call (Google Meet)</option>
+              <option value="Video Call (Zoom)">Video Call (Zoom)</option>
+              <option value="In-Person Interview">In-Person Interview</option>
+              <option value="Technical Screen">Technical Screen</option>
+            </select>
+          </div>
+          <div class="fgroup" style="margin:0;">
+            <label style="font-size:0.75rem; font-weight:600;">Meeting Link / Venue</label>
+            <input type="text" class="finput" id="sched-link" style="margin-top:0.25rem;" placeholder="e.g. https://meet.google.com/abc-defg-hij">
+          </div>
+          <div class="fgroup" style="margin:0;">
+            <button class="btn btn-sm" style="margin:0; height:38px; width:100%;" onclick="scheduleNewInterviewFromTab()">Schedule Interview</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3 style="margin:0;">📅 Scheduled Interviews</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-sm btn-ghost" style="width:auto; margin:0;" onclick="alert('✓ Google Calendar Synced successfully!')">🗓️ Calendar Sync</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+            <thead>
+              <tr style="text-align:left; border-bottom:1px solid var(--bd);">
+                <th style="padding:0.75rem;">Candidate</th>
+                <th style="padding:0.75rem;">Job Role</th>
+                <th style="padding:0.75rem;">Date & Time</th>
+                <th style="padding:0.75rem;">Format</th>
+                <th style="padding:0.75rem;">Link / Venue</th>
+                <th style="padding:0.75rem;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="interviews-list-body">
+              <!-- Dynamically populated interviews -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interview Feedback Form -->
+      <div class="panel-card" style="margin-top:1.5rem;">
+        <h3>✍️ Post-Interview Feedback Form</h3>
+        <div class="g3">
+          <div class="fgroup">
+            <label>Select Candidate</label>
+            <select class="finput" id="feedback-candidate-select"></select>
+          </div>
+          <div class="fgroup">
+            <label>Hiring Score (1-5)</label>
+            <select class="finput" id="feedback-score">
+              <option value="5">⭐⭐⭐⭐⭐ Excellent match</option>
+              <option value="4">⭐⭐⭐⭐ Good</option>
+              <option value="3">⭐⭐⭐ Average</option>
+              <option value="2">⭐⭐ Poor</option>
+              <option value="1">⭐ Rejection candidate</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Decision recommendation</label>
+            <select class="finput" id="feedback-decision">
+              <option value="proceed">Proceed to offer</option>
+              <option value="next_round">Move to next round</option>
+              <option value="hold">Keep on hold</option>
+              <option value="reject">Reject candidate</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgroup" style="margin-top:0.75rem;">
+          <label>Detailed Interview Notes</label>
+          <textarea class="finput" id="feedback-notes" style="min-height:80px;" placeholder="Write specific questions asked, candidate behavior, strengths, and weaknesses..."></textarea>
+        </div>
+        <button class="btn btn-sm" style="margin-top:0.75rem; width:auto;" onclick="submitInterviewFeedback()">Submit Feedback</button>
+      </div>
+    </div>
+
+    <!-- PANEL: MESSAGES -->
+    <div id="panel-messages" style="display:none;">
+      <div class="panel-card" style="padding:0; display:flex; height:500px; border-radius:12px; overflow:hidden;">
+        <!-- Left Inbox -->
+        <div style="width:280px; border-right:1px solid var(--bd); display:flex; flex-direction:column;">
+          <div style="padding:1rem; border-bottom:1px solid var(--bd); font-weight:700; color:var(--w);">Conversations</div>
+          <div style="padding: 0.5rem; border-bottom: 1px solid var(--bd);">
+            <input type="text" id="chat-inbox-search" class="finput" placeholder="Search candidate..." style="margin:0; font-size:0.75rem; padding:0.4rem;" oninput="loadChats()">
+          </div>
+          <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.25rem; padding:0.5rem;" id="chat-inbox-container">
+            <!-- Dynamic chats list -->
+          </div>
+        </div>
+        <!-- Right Chat window -->
+        <div style="flex:1; display:flex; flex-direction:column; background:var(--s2);">
+          <div style="padding:1rem; border-bottom:1px solid var(--bd); background:var(--bg); display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-weight:700; color:var(--w);" id="chat-active-name">No Active Conversation</div>
+              <div style="font-size:0.72rem; color:var(--g1);" id="chat-active-status">Select a candidate from the left panel to begin messaging</div>
+            </div>
+            <span style="font-size:0.65rem; background:rgba(var(--acc-rgb),0.1); color:var(--acc); padding:0.2rem 0.5rem; border-radius:12px; text-transform:uppercase; font-weight:700; display:none;" id="chat-active-badge">Online</span>
+          </div>
+          <!-- Messages flow -->
+          <div style="flex:1; overflow-y:auto; padding:1.25rem; display:flex; flex-direction:column; gap:1rem;" id="chat-messages-container">
+            <!-- Messages -->
+          </div>
+          <!-- Chat input -->
+          <div style="padding:1rem; border-top:1px solid var(--bd); background:var(--bg); display:flex; gap:0.75rem; align-items:center;">
+            <input type="text" class="finput" id="chat-input" placeholder="Type candidate message..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn" style="width:auto; margin:0; padding:0.65rem 1.25rem;" onclick="sendChatMessage()">Send 🚀</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: ANALYTICS -->
+    <div id="panel-analytics" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h2 style="font-size:1.2rem; font-weight:800; color:var(--w); margin:0;">📈 Advanced Recruitment Analytics</h2>
+        <button class="btn btn-sm btn-ghost" style="width:auto; margin:0; border-color:var(--acc); color:var(--acc);" onclick="alert('✓ Monthly Hiring Report successfully generated and exported as PDF!')">📥 Export PDF Report</button>
+      </div>
+
+      <!-- Financial Metrics Row -->
+      <div class="kpi-row" style="margin-bottom:1.5rem;">
+        <div class="kpi-card">
+          <div class="kpi-num">14 Days</div>
+          <div class="kpi-lbl">Avg. Time-to-Hire</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">₹14,500</div>
+          <div class="kpi-lbl">Cost-per-Hire</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">88%</div>
+          <div class="kpi-lbl">Offer Acceptance Rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">LinkedIn</div>
+          <div class="kpi-lbl">Top Sourcing Channel</div>
+        </div>
+      </div>
+
+      <div class="charts-grid" style="margin-bottom:1.5rem;">
+        <div class="panel-card" style="margin:0;">
+          <h3>📈 Sourcing Channels Breakdown</h3>
+          <div style="height: 220px; position: relative;">
+            <canvas id="chart-sourcing-sources"></canvas>
+          </div>
+        </div>
+        <div class="panel-card" style="margin:0;">
+          <h3>📊 Monthly Application Velocity</h3>
+          <div style="height: 220px; position: relative;">
+            <canvas id="chart-monthly-velocity"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: BILLING -->
+    <div id="panel-billing" style="display:none;">
+      <!-- Billing Usage Indicator Card -->
+      <div class="panel-card" style="margin-bottom: 1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
+          <p style="font-size: 0.85rem; color: var(--g1); margin: 0;">
+            Current Plan: <strong id="billing-plan-name" style="color: var(--acc);">Starter</strong>
+          </p>
+          <button class="btn btn-sm btn-ghost" style="width:auto; margin:0;" onclick="openUpgradePlanModal()">⭐ Upgrade Plan</button>
+        </div>
+        <div class="meter-container">
+          <div class="meter-row">
+            <div class="meter-label-row">
+              <span>Active Job Postings</span>
+              <span id="billing-jobs-text">0 / 0 slots filled</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="billing-jobs-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label-row">
+              <span>Team Seats</span>
+              <span id="billing-team-text">0 / 0 seats taken</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="billing-team-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Plans Grid -->
+      <div class="panel-card">
+        <h3>Available Upgrade Options</h3>
+        <div class="pricing-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-top:1.5rem;">
+          <div style="border: 1px solid var(--bd); padding: 1.5rem; border-radius: 12px; display:flex; flex-direction:column; background:var(--s2);">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--w);">Starter Plan</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--acc); margin-top:0.5rem;">₹999<span style="font-size:0.8rem; font-weight:normal; color:var(--g1);">/month</span></div>
+            <ul style="padding-left:1.25rem; font-size:0.78rem; color:var(--g1); margin-top:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <li>5 active jobs</li>
+              <li>2 team seats</li>
+              <li>Basic screening</li>
+            </ul>
+            <button class="btn btn-sm btn-ghost" style="margin-top:auto;" onclick="buyEmployerPlan('starter')">Current Plan</button>
+          </div>
+          <div style="border: 2px solid var(--acc); padding: 1.5rem; border-radius: 12px; display:flex; flex-direction:column; background:var(--bg); position:relative;">
+            <span style="position:absolute; top:-12px; right:12px; background:var(--acc); color:#fff; font-size:0.65rem; font-weight:700; padding:0.25rem 0.5rem; border-radius:8px; text-transform:uppercase;">Popular</span>
+            <div style="font-size:1.1rem; font-weight:700; color:var(--w);">Growth Plan</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--acc); margin-top:0.5rem;">₹2,999<span style="font-size:0.8rem; font-weight:normal; color:var(--g1);">/month</span></div>
+            <ul style="padding-left:1.25rem; font-size:0.78rem; color:var(--g1); margin-top:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <li>25 active jobs</li>
+              <li>10 team seats</li>
+              <li>AI Candidate Matching</li>
+              <li>Kanban boards</li>
+            </ul>
+            <button class="btn btn-sm" style="margin-top:auto;" onclick="buyEmployerPlan('growth')">Upgrade Now</button>
+          </div>
+          <div style="border: 1px solid var(--bd); padding: 1.5rem; border-radius: 12px; display:flex; flex-direction:column; background:var(--s2);">
+            <div style="font-size:1.1rem; font-weight:700; color:var(--w);">Enterprise Plan</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--acc); margin-top:0.5rem;">₹9,999<span style="font-size:0.8rem; font-weight:normal; color:var(--g1);">/month</span></div>
+            <ul style="padding-left:1.25rem; font-size:0.78rem; color:var(--g1); margin-top:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <li>Unlimited jobs</li>
+              <li>Unlimited seats</li>
+              <li>Dedicated integrations</li>
+              <li>Premium 24/7 support</li>
+            </ul>
+            <button class="btn btn-sm btn-ghost" style="margin-top:auto;" onclick="buyEmployerPlan('enterprise')">Go Enterprise</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: SETTINGS -->
+    <div id="panel-settings" style="display:none;">
+      <div class="panel-card">
+        <h3>⚙️ Developer & Security Settings</h3>
+        
+        <!-- Two Factor Authentication -->
+        <div style="padding:1rem 0; border-bottom:1px solid var(--bd); display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; color:var(--w);">Two-Factor Authentication (2FA)</div>
+            <div style="font-size:0.72rem; color:var(--g1); margin-top:0.25rem;">Secure your recruitment account with 2FA code sent via email.</div>
+          </div>
+          <label style="position:relative; display:inline-block; width:44px; height:24px;">
+            <input type="checkbox" id="settings-2fa" style="opacity:0; width:0; height:0;" onchange="alert('✓ 2FA Security Preferences successfully updated!')">
+            <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#475569; transition:0.3s; border-radius:24px;"></span>
+          </label>
+        </div>
+
+        <!-- Email Preferences -->
+        <div style="padding:1rem 0; border-bottom:1px solid var(--bd); display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; color:var(--w);">Instant Applicant Notifications</div>
+            <div style="font-size:0.72rem; color:var(--g1); margin-top:0.25rem;">Receive email alerts immediately when candidates apply to active jobs.</div>
+          </div>
+          <label style="position:relative; display:inline-block; width:44px; height:24px;">
+            <input type="checkbox" id="settings-alerts" checked style="opacity:0; width:0; height:0;" onchange="alert('✓ Notification Preferences successfully updated!')">
+            <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:var(--acc); transition:0.3s; border-radius:24px;"></span>
+          </label>
+        </div>
+
+        <!-- API Keys -->
+        <div style="margin-top:1.5rem;">
+          <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.5rem;">JobSync API Keys</h4>
+          <p style="font-size:0.72rem; color:var(--g1); margin-top:-0.25rem; margin-bottom:0.75rem;">Generate read/write tokens to connect JobSyncAI directly to your external ATS (e.g. Greenhouse, Workday).</p>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <input type="text" class="finput" id="settings-api-key" readonly style="font-family:monospace; background:var(--s2); font-size:0.78rem;" value="js_live_e39f82d1c97a48fb8e10d29cb1f">
+            <button class="btn btn-ghost" style="width:auto; margin:0;" onclick="generateMockAPIKey()">Regenerate</button>
+          </div>
+        </div>
+
+        <!-- Webhooks -->
+        <div style="margin-top:1.5rem;">
+          <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.5rem;">Webhook URLs</h4>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" class="finput" id="settings-webhook" placeholder="https://api.mycompany.com/jobsync-webhook" style="margin:0;">
+            <button class="btn" style="width:auto; margin:0;" onclick="alert('✓ Webhook listener successfully updated!')">Save Webhook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL: Job Posting -->
+<div class="tmodal" id="job-modal">
+  <div class="tmodal-content" style="max-height:85vh; overflow-y:auto;">
+    <button class="modal-close" onclick="closeJobModal()">✕</button>
+    <h3 style="font-size:1.15rem; font-weight:700; color:var(--w); margin-bottom:1.5rem;" id="job-modal-title">Create Job Posting</h3>
+    <input type="hidden" id="job-id">
+
+    <!-- Progress steps indicator -->
+    <div class="wizard-steps">
+      <div class="wizard-step active" id="step-dot-1">1<span class="wizard-step-label">Role Info</span></div>
+      <div class="wizard-step" id="step-dot-2">2<span class="wizard-step-label">Location & Salary</span></div>
+      <div class="wizard-step" id="step-dot-3">3<span class="wizard-step-label">Requirements</span></div>
+      <div class="wizard-step" id="step-dot-4">4<span class="wizard-step-label">Review</span></div>
+    </div>
+
+    <!-- Step 1 Panel: Role Information -->
+    <div class="wizard-panel active" id="wizard-step-1">
+      <div class="g2">
+        <div class="fgroup"><label>Job Title *</label><input type="text" class="finput" id="job-title" placeholder="e.g. Frontend Engineer" required></div>
+        <div class="fgroup"><label>Department</label><input type="text" class="finput" id="job-dept" placeholder="Engineering, Product..."></div>
+      </div>
+      <div class="g2" style="margin-top:0.5rem;">
+        <div class="fgroup">
+          <label>Employment Type</label>
+          <select class="finput" id="job-type">
+            <option>Full-Time</option><option>Part-Time</option><option>Internship</option><option>Contract</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Number of Openings</label><input type="number" class="finput" id="job-openings" value="1"></div>
+      </div>
+    </div>
+
+    <!-- Step 2 Panel: Location & Compensation -->
+    <div class="wizard-panel" id="wizard-step-2">
+      <div class="g2">
+        <div class="fgroup">
+          <label>Work Mode</label>
+          <select class="finput" id="job-mode">
+            <option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">Onsite</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Location</label><input type="text" class="finput" id="job-loc" placeholder="e.g. Bangalore or Remote"></div>
+      </div>
+      <div class="g2" style="margin-top:0.5rem;">
+        <div class="fgroup">
+          <label>Experience Required</label>
+          <select class="finput" id="job-exp">
+            <option>Fresher (0-1 yr)</option><option>Junior (1-3 yrs)</option><option>Mid (3-5 yrs)</option><option>Senior (5+ yrs)</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Salary Range</label><input type="text" class="finput" id="job-sal" placeholder="e.g. ₹12–18 LPA"></div>
+      </div>
+    </div>
+
+    <!-- Step 3 Panel: Description & Skills -->
+    <div class="wizard-panel" id="wizard-step-3">
+      <div class="fgroup">
+        <label>Required Skills (comma separated)</label>
+        <input type="text" class="finput" id="job-skills" placeholder="React, Node.js, CSS">
+      </div>
+      <div class="fgroup" style="margin-top:0.5rem;">
+        <label>Job Description</label>
+        <textarea class="finput" id="job-desc" style="min-height:100px;" placeholder="Detail out role requirements..."></textarea>
+      </div>
+      <div class="fgroup" style="margin-top:0.5rem;">
+        <label>Benefits & Perks</label>
+        <input type="text" class="finput" id="job-benefits" placeholder="Health insurance, Remote work setup allowance...">
+      </div>
+    </div>
+
+    <!-- Step 4 Panel: Review & Publish -->
+    <div class="wizard-panel" id="wizard-step-4">
+      <div style="max-height: 250px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 0.5rem;">
+        <div class="review-item">
+          <div class="review-label">Job Title</div>
+          <div class="review-val" id="review-title">—</div>
+        </div>
+        <div class="g2">
+          <div class="review-item">
+            <div class="review-label">Department</div>
+            <div class="review-val" id="review-dept">—</div>
+          </div>
+          <div class="review-item">
+            <div class="review-label">Employment Type</div>
+            <div class="review-val" id="review-type">—</div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="review-item">
+            <div class="review-label">Work Mode</div>
+            <div class="review-val" id="review-mode">—</div>
+          </div>
+          <div class="review-item">
+            <div class="review-label">Location</div>
+            <div class="review-val" id="review-loc">—</div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="review-item">
+            <div class="review-label">Experience Required</div>
+            <div class="review-val" id="review-exp">—</div>
+          </div>
+          <div class="review-item">
+            <div class="review-label">Salary Range</div>
+            <div class="review-val" id="review-sal">—</div>
+          </div>
+        </div>
+        <div class="review-item">
+          <div class="review-label">Required Skills</div>
+          <div class="review-val" id="review-skills">—</div>
+        </div>
+        <div class="review-item">
+          <div class="review-label">Job Description</div>
+          <div class="review-val" id="review-desc" style="white-space: pre-line;">—</div>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Posting Status</label>
+        <select class="finput" id="job-status">
+          <option value="active">Active (Visible immediately)</option>
+          <option value="paused">Paused (Draft state)</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Wizard Navigation controls -->
+    <div style="display:flex; justify-content:space-between; margin-top:2rem; align-items:center;">
+      <button class="btn btn-ghost" id="btn-prev-step" onclick="prevJobStep()" style="display:none; width:auto; margin:0; padding:0.6rem 1.5rem;">← Back</button>
+      <div style="flex-grow:1;"></div>
+      <button class="btn" id="btn-next-step" onclick="nextJobStep()" style="width:auto; margin:0; padding:0.6rem 2rem;">Next →</button>
+      <button class="btn" id="btn-save-job" onclick="saveJobPosting()" style="display:none; width:auto; margin:0; padding:0.6rem 2.5rem; background:var(--grn); color:#fff; border:none;">Publish Job ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Upgrade Plan -->
+<div class="tmodal" id="upgrade-plan-modal">
+  <div class="tmodal-content" style="max-width:800px; max-height:90vh; overflow-y:auto;">
+    <button class="modal-close" onclick="closeUpgradePlanModal()">✕</button>
+    <h3 style="font-size:1.25rem; font-weight:800; color:var(--w); margin-bottom:0.25rem; text-align:center;">🚀 Elevate Your Hiring Potential</h3>
+    <p style="font-size:0.85rem; color:var(--g1); margin-bottom:1.5rem; text-align:center;">Choose a recruitment plan that scales with your growth</p>
+    
+    <div class="pricing-grid">
+      <!-- Starter Plan -->
+      <div class="upgrade-plan-card" id="plan-card-starter">
+        <div class="plan-badge-icon">🌱</div>
+        <div class="plan-title">Starter Plan</div>
+        <div class="plan-price">₹999<span>/month</span></div>
+        <ul class="plan-features">
+          <li>✔️ <strong>5</strong> Active Job Postings</li>
+          <li>✔️ <strong>2</strong> Team Seats</li>
+          <li>✔️ Basic Candidate Screening</li>
+          <li>✔️ Pipeline Management</li>
+        </ul>
+        <button class="btn btn-sm" style="margin-top:auto;" onclick="buyEmployerPlan('starter')">Choose Starter</button>
+      </div>
+
+      <!-- Growth Plan -->
+      <div class="upgrade-plan-card" id="plan-card-growth">
+        <div class="plan-badge-icon">⚡</div>
+        <div class="plan-title">Growth Plan</div>
+        <div class="plan-price">₹2,999<span>/month</span></div>
+        <ul class="plan-features">
+          <li>✔️ <strong>25</strong> Active Job Postings</li>
+          <li>✔️ <strong>10</strong> Team Seats</li>
+          <li>✔️ Advanced Applicant Tracking</li>
+          <li>✔️ Priority Candidate Export</li>
+          <li>✔️ Full Collaborative Tools</li>
+        </ul>
+        <button class="btn btn-sm" style="margin-top:auto; background:linear-gradient(135deg, var(--acc) 0%, var(--acc2) 100%); border:none; color:#fff;" onclick="buyEmployerPlan('growth')">Upgrade to Growth</button>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="upgrade-plan-card" id="plan-card-enterprise">
+        <div class="plan-badge-icon">🏢</div>
+        <div class="plan-title">Enterprise Plan</div>
+        <div class="plan-price">₹9,999<span>/month</span></div>
+        <ul class="plan-features">
+          <li>✔️ <strong>Unlimited</strong> Job Postings</li>
+          <li>✔️ <strong>Unlimited</strong> Team Seats</li>
+          <li>✔️ Dedicated Account Manager</li>
+          <li>✔️ Custom HR Integrations</li>
+          <li>✔️ 24/7 Premium Support</li>
+        </ul>
+        <button class="btn btn-sm" style="margin-top:auto;" onclick="buyEmployerPlan('enterprise')">Go Enterprise</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Team Invitation -->
+<div class="tmodal" id="team-modal">
+  <div class="tmodal-content">
+    <button class="modal-close" onclick="closeTeamModal()">✕</button>
+    <h3 style="font-size:1.1rem; font-weight:700; color:var(--w); margin-bottom:1.5rem;">Invite Team Member</h3>
+    <div class="fgroup"><label>Full Name</label><input type="text" class="finput" id="team-name" placeholder="Sarah Jenkins"></div>
+    <div class="fgroup"><label>Email address</label><input type="email" class="finput" id="team-email" placeholder="sarah@company.com"></div>
+    <div class="fgroup"><label>Password</label><input type="password" class="finput" id="team-pwd" placeholder="Temporary login password"></div>
+    <div class="fgroup">
+      <label>Role</label>
+      <select class="finput" id="team-role">
+        <option value="admin">Admin (Full access)</option>
+        <option value="recruiter">Recruiter (Post jobs & screen candidates)</option>
+        <option value="hiring_manager">Hiring Manager (Read-only applicant profiles)</option>
+      </select>
+    </div>
+    <button class="btn" style="margin-top:1.5rem;" onclick="saveTeamMember()">Send Invitation</button>
+  </div>
+</div>
+
+<!-- MODAL: Applicant Detail -->
+<div class="tmodal" id="applicant-modal">
+  <div class="tmodal-content" style="max-width:680px; max-height:85vh; overflow-y:auto;">
+    <button class="modal-close" onclick="closeApplicantModal()">✕</button>
+    <h3 style="font-size:1.2rem; font-weight:700; color:var(--w); margin-bottom:1rem;" id="app-detail-name">Candidate Details</h3>
+    <p id="app-detail-email" style="font-size:0.85rem; color:var(--g1); margin-bottom:1rem; margin-top:-0.5rem;"></p>
+    
+    <div class="g2" style="margin-bottom:1.5rem;">
+      <div style="background:var(--s2); padding:1rem; border-radius:10px;">
+        <div style="font-size:0.7rem; color:var(--g1); text-transform:uppercase; font-weight:700;">ATS Score</div>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--acc);" id="app-detail-ats">0%</div>
+      </div>
+      <div style="background:var(--s2); padding:1rem; border-radius:10px;">
+        <div style="font-size:0.7rem; color:var(--g1); text-transform:uppercase; font-weight:700;">Skills Match</div>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--grn);" id="app-detail-match">0%</div>
+      </div>
+    </div>
+
+    <!-- Candidate Resume Text -->
+    <div style="margin-bottom:1.5rem;">
+      <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.5rem;">Parsed Resume Content</h4>
+      <div class="resume-out" id="app-detail-resume-text" style="max-height:180px;">No resume text parsed.</div>
+    </div>
+
+    <!-- Seeker Skill Assessment Badges -->
+    <div style="margin-bottom:1.5rem;">
+      <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.5rem;">🏆 Seeker Skill Assessments</h4>
+      <div id="app-detail-assessments" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-size:0.8rem; color:var(--g1);">No assessments completed.</span>
+      </div>
+    </div>
+
+    <!-- Schedule Interview Section & Email Template Selector -->
+    <div style="background:var(--s2); padding:1.25rem; border-radius:12px; margin-bottom:1.5rem;">
+      <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.75rem;">🗓️ Schedule & Recruiter Email Templates</h4>
+      <div class="g2" style="margin-bottom:0.75rem;">
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600;">Interview Date & Time</label>
+          <input type="datetime-local" class="finput" id="interview-time">
+        </div>
+        <div class="fgroup" style="margin:0;">
+          <label style="font-size:0.7rem; font-weight:600;">Interview Format</label>
+          <select class="finput" id="interview-type">
+            <option value="Video Call (Google Meet)">Video Call (Google Meet)</option>
+            <option value="In-Person Interview">In-Person Interview</option>
+            <option value="Technical Screen">Technical Screen</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="fgroup" style="margin-bottom:0.75rem;">
+        <label style="font-size:0.7rem; font-weight:600;">Select Email Template</label>
+        <select class="finput" id="interview-template" onchange="applyEmailTemplate()">
+          <option value="none">-- Custom Email --</option>
+          <option value="tech_screen">Technical Screen Invite</option>
+          <option value="panel_interview">Panel Interview Invite</option>
+          <option value="job_offer">Job Offer Proposal</option>
+          <option value="rejection">Polite Rejection</option>
+        </select>
+      </div>
+
+      <div class="fgroup" style="margin-bottom:0.75rem;">
+        <label style="font-size:0.7rem; font-weight:600;">Email Message Body</label>
+        <textarea class="finput" id="interview-email-body" style="min-height:120px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem;" placeholder="Select a template or write customized content..."></textarea>
+      </div>
+
+      <button class="btn" style="width:auto; padding:0.5rem 1.25rem;" onclick="scheduleInterview()">Schedule & Send Email</button>
+      <div id="scheduled-list" style="margin-top:0.5rem; font-size:0.8rem; color:var(--g1);"></div>
+    </div>
+
+    <!-- Internal Notes & Comments -->
+    <div>
+      <h4 style="font-size:0.85rem; font-weight:700; color:var(--w); margin-bottom:0.5rem;">Internal Comments & Feedback</h4>
+      <div id="comments-list" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem; font-size:0.8rem; max-height:120px; overflow-y:auto;">
+        <!-- Comments -->
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <input type="text" class="finput" id="new-comment" placeholder="Write internal team feedback..." style="flex:1;">
+        <button class="btn" style="width:auto; margin:0; padding:0.65rem 1.25rem;" onclick="addApplicantComment()">Add Comment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentCompany = null;
+let currentTeamMember = null;
+let activePanel = 'overview';
+let activeApplicantId = null;
+
+let allApplicants = [];
+let allJobsMap = {};
+let selectedApplicantIds = new Set();
+let growthChart = null;
+let funnelChart = null;
+
+function checkEmployerPermission(permission) {
+  if (!currentTeamMember) return true; // Owner has all permissions
+  const permissions = currentTeamMember.permissions || [];
+  if (permissions.includes(permission)) return true;
+  const role = currentTeamMember.role;
+  if (role === 'admin') return true;
+  if (role === 'recruiter') {
+    return ['jobs:write', 'applicants:read', 'applicants:write'].includes(permission);
+  }
+  if (role === 'hiring_manager') {
+    return ['applicants:read'].includes(permission);
+  }
+  return false;
+}
+
+function applyEmployerPermissions() {
+  const hasJobWrite = checkEmployerPermission('jobs:write');
+  const hasTeamManage = checkEmployerPermission('team:manage');
+
+  // Hide Job Posting creation button if no write permission
+  const postJobBtn = document.querySelector("button[onclick='openJobModal()']");
+  if (postJobBtn) {
+    postJobBtn.style.display = hasJobWrite ? 'block' : 'none';
+  }
+  
+  // Hide Team Invitation and sidebar tab if no manage permission
+  const inviteTeamBtn = document.querySelector("button[onclick='openTeamModal()']");
+  if (inviteTeamBtn) {
+    inviteTeamBtn.style.display = hasTeamManage ? 'block' : 'none';
+  }
+  const btnTeam = document.getElementById('btn-team');
+  if (btnTeam) {
+    btnTeam.style.display = hasTeamManage ? 'block' : 'none';
+  }
+}
+
+async function checkAuth() {
+  const token = localStorage.getItem('employer_token');
+  if(!token) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/employer/me', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if(!res.ok) throw new Error();
+    const data = await res.json();
+    currentCompany = data.company;
+    currentTeamMember = data.teamMember;
+    document.getElementById('company-badge').textContent = currentCompany.companyName;
+
+    // Load panels
+    loadOverview();
+    loadJobs();
+    loadApplicants();
+    loadTeam();
+    loadProfileDetails();
+    loadBillingUsage();
+    applyEmployerPermissions();
+
+    // Check profile completeness
+    const hasWebsite = currentCompany.profile?.website && currentCompany.profile.website.trim() !== '';
+    const hasLocation = currentCompany.profile?.location && currentCompany.profile.location.trim() !== '';
+    const hasDescription = currentCompany.profile?.description && currentCompany.profile.description.trim() !== '';
+    const profileComplete = hasWebsite && hasLocation && hasDescription;
+
+    const warningBanner = document.getElementById('profile-warning-banner');
+    if (!profileComplete) {
+      if (warningBanner) warningBanner.style.display = 'flex';
+      updateSidebarState(false);
+      switchPanel('profile');
+    } else {
+      if (warningBanner) warningBanner.style.display = 'none';
+      updateSidebarState(true);
+    }
+  } catch(e) {
+    localStorage.removeItem('employer_token');
+    window.location.href = 'index.html';
+  }
+}
+
+function updateSidebarState(isComplete) {
+  const items = ['overview', 'jobs', 'applicants', 'team'];
+  items.forEach(item => {
+    const el = document.getElementById('btn-' + item);
+    if (el) {
+      if (isComplete) {
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = '1';
+        el.style.cursor = 'pointer';
+      } else {
+        el.style.pointerEvents = 'none';
+        el.style.opacity = '0.4';
+        el.style.cursor = 'not-allowed';
+      }
+    }
+  });
+}
+
+function doEmployerLogout() {
+  localStorage.removeItem('employer_token');
+  window.location.href = 'index.html';
+}
+
+function switchPanel(panelId) {
+  const hasWebsite = currentCompany?.profile?.website && currentCompany.profile.website.trim() !== '';
+  const hasLocation = currentCompany?.profile?.location && currentCompany.profile.location.trim() !== '';
+  const hasDescription = currentCompany?.profile?.description && currentCompany.profile.description.trim() !== '';
+  const profileComplete = hasWebsite && hasLocation && hasDescription;
+
+  if (!profileComplete && panelId !== 'profile') {
+    panelId = 'profile';
+  }
+
+  const items = document.querySelectorAll('.side-item');
+  items.forEach(el => el.classList.remove('active'));
+  
+  const activeBtn = document.getElementById('btn-' + panelId);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
+
+  const panels = ['overview', 'jobs', 'applicants', 'team', 'profile'];
+  panels.forEach(p => {
+    document.getElementById('panel-' + p).style.display = p === panelId ? 'block' : 'none';
+  });
+
+  activePanel = panelId;
+}
+
+// ── OVERVIEW ──
+async function loadOverview() {
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/applicants', { headers: { 'Authorization': `Bearer ${token}` } });
+  const applicants = await res.json();
+
+  const jobsRes = await fetch('/api/employer/jobs', { headers: { 'Authorization': `Bearer ${token}` } });
+  const jobs = await jobsRes.json();
+
+  document.getElementById('stat-total-jobs').textContent = jobs.length;
+  document.getElementById('stat-total-apps').textContent = applicants.length;
+
+  let views = 0;
+  jobs.forEach(j => views += (j.viewsCount || 0));
+  document.getElementById('stat-job-views').textContent = views;
+
+  const rate = views ? Math.round((applicants.length / views) * 100) : 0;
+  document.getElementById('stat-conv-rate').textContent = rate + '%';
+
+  // Funnel counts
+  const stages = ['applied', 'screening', 'shortlisted', 'interview', 'offer', 'hired', 'rejected'];
+  const funnelContainer = document.getElementById('funnel-container');
+  funnelContainer.innerHTML = '';
+  
+  stages.forEach(st => {
+    const count = applicants.filter(a => a.pipelineStatus === st).length;
+    const percent = applicants.length ? Math.round((count / applicants.length) * 100) : 0;
+    funnelContainer.innerHTML += `
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">
+          <span style="text-transform:capitalize;">${st}</span>
+          <span>${count} candidates (${percent}%)</span>
+        </div>
+        <div style="height:6px; background:var(--s3); border-radius:3px; overflow:hidden;">
+          <div style="height:100%; background:var(--acc); width:${percent}%;"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Render Visual Charts
+  renderOverviewCharts(applicants);
+}
+
+function renderOverviewCharts(applicants) {
+  // 1. Growth trend (Line Chart)
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const now = new Date();
+  const last6Months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const label = `${monthNames[d.getMonth()]} ${d.getFullYear().toString().slice(-2)}`;
+    last6Months.push({ label, monthKey: `${d.getFullYear()}-${d.getMonth()}`, count: 0 });
+  }
+  
+  applicants.forEach(app => {
+    let appDate = new Date();
+    const match = app.id.match(/app_rec_(\d+)/);
+    if (match) appDate = new Date(parseInt(match[1]));
+    
+    const key = `${appDate.getFullYear()}-${appDate.getMonth()}`;
+    const target = last6Months.find(m => m.monthKey === key);
+    if (target) {
+      target.count++;
+    }
+  });
+
+  const growthLabels = last6Months.map(m => m.label);
+  const growthData = last6Months.map(m => m.count);
+
+  if (growthChart) growthChart.destroy();
+  const canvasGrowth = document.getElementById('chart-sub-growth');
+  if (canvasGrowth) {
+    const ctxGrowth = canvasGrowth.getContext('2d');
+    growthChart = new Chart(ctxGrowth, {
+      type: 'line',
+      data: {
+        labels: growthLabels,
+        datasets: [{
+          label: 'Applicants',
+          data: growthData,
+          borderColor: '#111827',
+          backgroundColor: 'rgba(17, 24, 39, 0.03)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 1, color: '#6B7280', font: { family: 'DM Sans' } },
+            grid: { color: 'rgba(0, 0, 0, 0.04)' }
+          },
+          x: {
+            ticks: { color: '#6B7280', font: { family: 'DM Sans' } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  // 2. Funnel Distribution (Horizontal Bar Chart)
+  const stages = ['applied', 'screening', 'shortlisted', 'interview', 'offer', 'hired', 'rejected'];
+  const stageLabels = ['Applied', 'Screening', 'Shortlisted', 'Interview', 'Offer', 'Hired', 'Rejected'];
+  const funnelData = stages.map(st => applicants.filter(a => a.pipelineStatus === st).length);
+
+  if (funnelChart) funnelChart.destroy();
+  const canvasFunnel = document.getElementById('chart-pipeline-funnel');
+  if (canvasFunnel) {
+    const ctxFunnel = canvasFunnel.getContext('2d');
+    funnelChart = new Chart(ctxFunnel, {
+      type: 'bar',
+      data: {
+        labels: stageLabels,
+        datasets: [{
+          label: 'Candidates',
+          data: funnelData,
+          backgroundColor: [
+            'rgba(17, 24, 39, 0.9)',
+            'rgba(31, 41, 55, 0.85)',
+            'rgba(55, 65, 81, 0.8)',
+            'rgba(75, 85, 99, 0.75)',
+            'rgba(107, 114, 128, 0.7)',
+            'rgba(156, 163, 175, 0.65)',
+            'rgba(209, 213, 219, 0.6)'
+          ],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { stepSize: 1, color: '#6B7280', font: { family: 'DM Sans' } },
+            grid: { color: 'rgba(0, 0, 0, 0.04)' }
+          },
+          y: {
+            ticks: { color: '#6B7280', font: { family: 'DM Sans' } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+}
+
+// ── JOBS ──
+async function loadJobs() {
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/jobs', { headers: { 'Authorization': `Bearer ${token}` } });
+  const jobs = await res.json();
+
+  const container = document.getElementById('jobs-list-container');
+  container.innerHTML = '';
+
+  const hasJobWrite = checkEmployerPermission('jobs:write');
+  const hasJobDelete = checkEmployerPermission('jobs:delete');
+
+  jobs.forEach(j => {
+    container.innerHTML += `
+      <div style="border:1px solid var(--bd); padding:1rem; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:700; color:var(--w);">${j.title}</div>
+          <div style="font-size:0.72rem; color:var(--g1); margin-top:0.25rem;">${j.department} · ${j.location} (${j.workMode}) · ${j.type}</div>
+          <div style="font-size:0.75rem; font-weight:600; margin-top:0.25rem; color:var(--acc);">${j.salary}</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <span style="font-size:0.68rem; font-weight:700; background:rgba(var(--acc-rgb),0.1); color:var(--acc); padding:0.25rem 0.5rem; border-radius:6px; text-transform:capitalize;">${j.status}</span>
+          ${hasJobWrite ? `<button class="btn btn-ghost btn-sm" onclick="editJobPosting('${j.id}')">Edit</button>` : ''}
+          ${hasJobDelete ? `<button class="btn btn-ghost btn-sm" style="color:var(--red); border-color:var(--red);" onclick="deleteJobPosting('${j.id}')">Delete</button>` : ''}
+        </div>
+      </div>
+    `;
+  });
+}
+
+let currentJobStep = 1;
+
+function updateJobWizardUI() {
+  document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('wizard-step-' + currentJobStep).classList.add('active');
+
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('step-dot-' + i);
+    if (i < currentJobStep) {
+      dot.className = 'wizard-step completed';
+    } else if (i === currentJobStep) {
+      dot.className = 'wizard-step active';
+    } else {
+      dot.className = 'wizard-step';
+    }
+  }
+
+  document.getElementById('btn-prev-step').style.display = currentJobStep === 1 ? 'none' : 'block';
+  document.getElementById('btn-next-step').style.display = currentJobStep === 4 ? 'none' : 'block';
+  document.getElementById('btn-save-job').style.display = currentJobStep === 4 ? 'block' : 'none';
+
+  if (currentJobStep === 4) {
+    document.getElementById('review-title').textContent = document.getElementById('job-title').value.trim() || '—';
+    document.getElementById('review-dept').textContent = document.getElementById('job-dept').value.trim() || '—';
+    document.getElementById('review-type').textContent = document.getElementById('job-type').value || '—';
+    document.getElementById('review-mode').textContent = document.getElementById('job-mode').value || '—';
+    document.getElementById('review-loc').textContent = document.getElementById('job-loc').value.trim() || '—';
+    document.getElementById('review-exp').textContent = document.getElementById('job-exp').value || '—';
+    document.getElementById('review-sal').textContent = document.getElementById('job-sal').value.trim() || '—';
+    document.getElementById('review-skills').textContent = document.getElementById('job-skills').value.trim() || '—';
+    document.getElementById('review-desc').textContent = document.getElementById('job-desc').value.trim() || '—';
+  }
+}
+
+function nextJobStep() {
+  if (currentJobStep === 1) {
+    const title = document.getElementById('job-title').value.trim();
+    if (!title) {
+      alert('Job Title is required.');
+      return;
+    }
+  }
+  if (currentJobStep === 3) {
+    const desc = document.getElementById('job-desc').value.trim();
+    if (!desc) {
+      alert('Job Description is required.');
+      return;
+    }
+  }
+  if (currentJobStep < 4) {
+    currentJobStep++;
+    updateJobWizardUI();
+  }
+}
+
+function prevJobStep() {
+  if (currentJobStep > 1) {
+    currentJobStep--;
+    updateJobWizardUI();
+  }
+}
+
+function openJobModal() {
+  document.getElementById('job-id').value = '';
+  document.getElementById('job-title').value = '';
+  document.getElementById('job-dept').value = '';
+  document.getElementById('job-sal').value = '';
+  document.getElementById('job-loc').value = '';
+  document.getElementById('job-skills').value = '';
+  document.getElementById('job-desc').value = '';
+  document.getElementById('job-benefits').value = '';
+  document.getElementById('job-openings').value = '1';
+  document.getElementById('job-modal-title').textContent = "Create Job Posting";
+  
+  currentJobStep = 1;
+  updateJobWizardUI();
+
+  document.getElementById('job-modal').classList.add('on');
+}
+function closeJobModal() {
+  document.getElementById('job-modal').classList.remove('on');
+}
+
+async function saveJobPosting() {
+  const id = document.getElementById('job-id').value;
+  const title = document.getElementById('job-title').value.trim();
+  const department = document.getElementById('job-dept').value.trim();
+  const experience = document.getElementById('job-exp').value;
+  const workMode = document.getElementById('job-mode').value;
+  const type = document.getElementById('job-type').value;
+  const salary = document.getElementById('job-sal').value.trim();
+  const location = document.getElementById('job-loc').value.trim();
+  const skills = document.getElementById('job-skills').value.trim();
+  const description = document.getElementById('job-desc').value.trim();
+  const benefits = document.getElementById('job-benefits').value.trim();
+  const openings = document.getElementById('job-openings').value;
+  const status = document.getElementById('job-status').value;
+
+  if(!title || !description) return alert('Title and description are required.');
+
+  const payload = { title, department, experience, workMode, type, salary, location, skills, description, benefits, openings, status };
+  const token = localStorage.getItem('employer_token');
+
+  try {
+    const url = id ? `/api/employer/jobs/${id}` : '/api/employer/jobs';
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(payload)
+    });
+    if(res.ok) {
+      alert('✓ Job posting saved.');
+      closeJobModal();
+      loadJobs();
+    } else {
+      const err = await res.json();
+      alert(err.error);
+    }
+  } catch(e) {
+    alert('Save connection error.');
+  }
+}
+
+async function editJobPosting(id) {
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/jobs', { headers: { 'Authorization': `Bearer ${token}` } });
+  const jobs = await res.json();
+  const job = jobs.find(j => j.id === id);
+  if(!job) return;
+
+  document.getElementById('job-id').value = job.id;
+  document.getElementById('job-title').value = job.title;
+  document.getElementById('job-dept').value = job.department;
+  document.getElementById('job-exp').value = job.experience;
+  document.getElementById('job-mode').value = job.workMode;
+  document.getElementById('job-type').value = job.type;
+  document.getElementById('job-sal').value = job.salary;
+  document.getElementById('job-loc').value = job.location;
+  document.getElementById('job-skills').value = (job.skills || []).join(', ');
+  document.getElementById('job-desc').value = job.description;
+  document.getElementById('job-benefits').value = job.benefits || '';
+  document.getElementById('job-openings').value = job.openings || 1;
+  document.getElementById('job-status').value = job.status || 'active';
+
+  document.getElementById('job-modal-title').textContent = "Edit Job Posting";
+  
+  currentJobStep = 1;
+  updateJobWizardUI();
+
+  document.getElementById('job-modal').classList.add('on');
+}
+
+async function deleteJobPosting(id) {
+  if(!confirm('Delete this posting?')) return;
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch(`/api/employer/jobs/${id}`, {
+    method: 'DELETE',
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  if(res.ok) {
+    loadJobs();
+  }
+}
+
+// ── APPLICANTS ──
+async function loadApplicants() {
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/applicants', { headers: { 'Authorization': `Bearer ${token}` } });
+  allApplicants = await res.json();
+
+  const jobsRes = await fetch('/api/employer/jobs', { headers: { 'Authorization': `Bearer ${token}` } });
+  const jobs = await jobsRes.json();
+  allJobsMap = Object.fromEntries(jobs.map(j=>[j.id, j.title]));
+
+  // Populate job filter select dropdown
+  const filterJobSelect = document.getElementById('filter-app-job');
+  const currentSelectedJob = filterJobSelect.value;
+  filterJobSelect.innerHTML = '<option value="all">All Jobs</option>';
+  jobs.forEach(j => {
+    filterJobSelect.innerHTML += `<option value="${j.id}">${j.title}</option>`;
+  });
+  filterJobSelect.value = currentSelectedJob || 'all';
+
+  // Reset checkboxes
+  selectedApplicantIds.clear();
+  updateBulkActionBar();
+
+  filterApplicantsList();
+  loadInterviews();
+  loadChats();
+  renderChatMessages();
+  renderWidgetChatMessages();
+}
+
+function filterApplicantsList() {
+  const searchQuery = document.getElementById('filter-app-search').value.toLowerCase().trim();
+  const jobFilter = document.getElementById('filter-app-job').value;
+  const stageFilter = document.getElementById('filter-app-stage').value;
+  const minAts = parseInt(document.getElementById('filter-app-ats').value) || 0;
+
+  const filtered = allApplicants.filter(a => {
+    const matchesSearch = !searchQuery || 
+      a.employeeName.toLowerCase().includes(searchQuery) || 
+      a.employeeEmail.toLowerCase().includes(searchQuery) || 
+      (a.resumeText && a.resumeText.toLowerCase().includes(searchQuery));
+    
+    const matchesJob = jobFilter === 'all' || a.jobId === jobFilter;
+    const matchesStage = stageFilter === 'all' || a.pipelineStatus === stageFilter;
+    const matchesAts = (a.atsScore || 75) >= minAts;
+
+    return matchesSearch && matchesJob && matchesStage && matchesAts;
+  });
+
+  renderApplicantsTable(filtered);
+}
+
+function renderApplicantsTable(applicants) {
+  const tbody = document.getElementById('applicants-list-body');
+  tbody.innerHTML = '';
+
+  if (applicants.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--g1);">No applicants match the filter criteria.</td></tr>`;
+    updateSelectAllCheckboxState([]);
+    return;
+  }
+
+  const hasAppWrite = checkEmployerPermission('applicants:write');
+
+  applicants.forEach(a => {
+    const isChecked = selectedApplicantIds.has(a.id);
+    tbody.innerHTML += `
+      <tr style="border-bottom:1px solid var(--bd);">
+        <td style="padding:0.75rem;"><input type="checkbox" class="row-select-checkbox" data-id="${a.id}" ${isChecked ? 'checked' : ''} onchange="handleSelectRow(this)"></td>
+        <td style="padding:0.75rem; font-weight:600; color:var(--w);">${a.employeeName}</td>
+        <td style="padding:0.75rem;">${a.employeeEmail || 'N/A'}</td>
+        <td style="padding:0.75rem;">${allJobsMap[a.jobId] || 'Developer Role'}</td>
+        <td style="padding:0.75rem; font-weight:700; color:var(--grn);">${a.matchScore || 70}%</td>
+        <td style="padding:0.75rem; font-weight:700; color:var(--acc);">${a.atsScore || 75}%</td>
+        <td style="padding:0.75rem;">
+          <select class="pipeline-select" ${hasAppWrite ? '' : 'disabled'} onchange="changeApplicantStage('${a.id}', this.value)">
+            <option value="applied" ${a.pipelineStatus==='applied'?'selected':''}>Applied</option>
+            <option value="viewed" ${a.pipelineStatus==='viewed'?'selected':''}>Viewed</option>
+            <option value="screening" ${a.pipelineStatus==='screening'?'selected':''}>Screening</option>
+            <option value="shortlisted" ${a.pipelineStatus==='shortlisted'?'selected':''}>Shortlisted</option>
+            <option value="interview" ${a.pipelineStatus==='interview'?'selected':''}>Interview</option>
+            <option value="offer" ${a.pipelineStatus==='offer'?'selected':''}>Offer</option>
+            <option value="hired" ${a.pipelineStatus==='hired'?'selected':''}>Hired</option>
+            <option value="rejected" ${a.pipelineStatus==='rejected'?'selected':''}>Rejected</option>
+          </select>
+        </td>
+        <td style="padding:0.75rem;">
+          <button class="btn btn-ghost btn-sm" onclick="viewApplicantDetails('${a.id}')">View Resume</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  updateSelectAllCheckboxState(applicants);
+}
+
+function handleSelectRow(checkbox) {
+  const id = checkbox.getAttribute('data-id');
+  if (checkbox.checked) {
+    selectedApplicantIds.add(id);
+  } else {
+    selectedApplicantIds.delete(id);
+  }
+  updateBulkActionBar();
+}
+
+function toggleSelectAllRecApplicants() {
+  const master = document.getElementById('select-all-rec-applicants');
+  const checkboxes = document.querySelectorAll('.row-select-checkbox');
+  
+  checkboxes.forEach(cb => {
+    const id = cb.getAttribute('data-id');
+    cb.checked = master.checked;
+    if (master.checked) {
+      selectedApplicantIds.add(id);
+    } else {
+      selectedApplicantIds.delete(id);
+    }
+  });
+
+  updateBulkActionBar();
+}
+
+function updateSelectAllCheckboxState(visibleApplicants) {
+  const master = document.getElementById('select-all-rec-applicants');
+  if (!master) return;
+  if (visibleApplicants.length === 0) {
+    master.checked = false;
+    return;
+  }
+  const allVisibleSelected = visibleApplicants.every(a => selectedApplicantIds.has(a.id));
+  master.checked = allVisibleSelected;
+}
+
+function updateBulkActionBar() {
+  const bar = document.getElementById('bulk-bar-rec-applicants');
+  const countSpan = document.getElementById('bulk-count-rec-applicants');
+  const count = selectedApplicantIds.size;
+
+  if (countSpan) countSpan.textContent = count;
+  if (bar) {
+    if (count > 0) {
+      bar.classList.add('active');
+    } else {
+      bar.classList.remove('active');
+    }
+  }
+}
+
+async function bulkChangeRecApplicants(stage) {
+  if (selectedApplicantIds.size === 0) return;
+  if (!confirm(`Change pipeline stage to "${stage}" for all ${selectedApplicantIds.size} selected candidate(s)?`)) return;
+
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/employer/applicants/bulk-status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({
+        ids: Array.from(selectedApplicantIds),
+        pipelineStatus: stage
+      })
+    });
+    if (res.ok) {
+      alert(`✓ Updated status for selected candidates.`);
+      selectedApplicantIds.clear();
+      updateBulkActionBar();
+      await loadApplicants();
+      await loadOverview();
+      await loadBillingUsage();
+    } else {
+      const err = await res.json();
+      alert(err.error || 'Failed to update candidates.');
+    }
+  } catch(e) {
+    alert('Bulk status update connection error.');
+  }
+}
+
+function bulkExportRecApplicants() {
+  if (selectedApplicantIds.size === 0) return;
+  
+  const selectedApps = allApplicants.filter(a => selectedApplicantIds.has(a.id));
+  
+  let csvContent = "data:text/csv;charset=utf-8,";
+  csvContent += "Name,Email,Job Title,ATS Score,Match Score,Pipeline Stage\n";
+  
+  selectedApps.forEach(a => {
+    const roleName = allJobsMap[a.jobId] || 'Developer Role';
+    const cleanName = a.employeeName.replace(/"/g, '""');
+    const cleanRole = roleName.replace(/"/g, '""');
+    csvContent += `"${cleanName}","${a.employeeEmail}","${cleanRole}",${a.atsScore || 75},${a.matchScore || 70},"${a.pipelineStatus}"\n`;
+  });
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", `job_sync_applicants_${Date.now()}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+async function changeApplicantStage(id, stage) {
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${id}/status`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ pipelineStatus: stage })
+    });
+    if(res.ok) {
+      await loadOverview();
+      await loadApplicants();
+      await loadBillingUsage();
+    }
+  } catch(e) {
+    alert('Pipeline stage update connection error.');
+  }
+}
+
+const EMAIL_TEMPLATES = {
+  tech_screen: `Dear [Candidate Name],
+
+Thank you for your application for the [Job Title] role at [Company Name].
+
+We are impressed by your background and would love to invite you for a 45-minute Technical Screening interview. During this session, we will discuss your technical experience and work on some live coding challenges.
+
+Proposed details:
+Format: [Interview Type]
+Date/Time: [Date/Time]
+
+Please let us know if this works for you.
+
+Best regards,
+The Recruitment Team
+[Company Name]`,
+
+  panel_interview: `Dear [Candidate Name],
+
+Great news! We would like to invite you to the next stage: a Panel Interview for the [Job Title] position.
+
+You will be meeting with members of our engineering and product teams to dive deeper into system design, architecture, and team collaboration.
+
+Proposed details:
+Format: [Interview Type]
+Date/Time: [Date/Time]
+
+Looking forward to speaking with you!
+
+Best regards,
+[Company Name] Team`,
+
+  job_offer: `Dear [Candidate Name],
+
+We are thrilled to offer you the position of [Job Title] at [Company Name]!
+
+After reviewing your interviews, our team is confident you will be a fantastic addition. We're excited about what we can build together.
+
+We will follow up shortly with a formal offer letter detailing the compensation and benefits package.
+
+Congratulations!
+
+Warm regards,
+[Company Name] Hiring Team`,
+
+  rejection: `Dear [Candidate Name],
+
+Thank you for taking the time to apply and interview for the [Job Title] role at [Company Name].
+
+While we were impressed with your background and skills, we have decided to move forward with other candidates whose experience more closely matches our current business needs.
+
+We will keep your resume on file for future opportunities. We wish you all the best in your career search.
+
+Sincerely,
+[Company Name] Talent Acquisition`
+};
+
+function applyEmailTemplate() {
+  const select = document.getElementById('interview-template');
+  const textarea = document.getElementById('interview-email-body');
+  if (!select || !textarea) return;
+  const tempKey = select.value;
+
+  if (tempKey === 'none') {
+    textarea.value = '';
+    return;
+  }
+
+  const templateText = EMAIL_TEMPLATES[tempKey];
+  if (!templateText) return;
+
+  const name = document.getElementById('app-detail-name').textContent || 'Candidate';
+  const roleSelect = document.getElementById('filter-app-job');
+  const roleName = roleSelect.options[roleSelect.selectedIndex]?.text || 'the Developer role';
+  const companyName = currentCompany?.companyName || 'JobSync Partner';
+  const rawTime = document.getElementById('interview-time').value;
+  const timeStr = rawTime ? new Date(rawTime).toLocaleString() : '[Select Date/Time above]';
+  const formatStr = document.getElementById('interview-type').value;
+
+  let text = templateText
+    .replace(/\[Candidate Name\]/g, name)
+    .replace(/\[Job Title\]/g, roleName)
+    .replace(/\[Company Name\]/g, companyName)
+    .replace(/\[Date\/Time\]/g, timeStr)
+    .replace(/\[Interview Type\]/g, formatStr);
+
+  textarea.value = text;
+}
+
+async function viewApplicantDetails(id) {
+  activeApplicantId = id;
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/applicants', { headers: { 'Authorization': `Bearer ${token}` } });
+  const applicants = await res.json();
+  const applicant = applicants.find(a => a.id === id);
+  if(!applicant) return;
+
+  if (applicant.pipelineStatus === 'applied') {
+    await changeApplicantStage(id, 'viewed');
+  }
+
+  document.getElementById('app-detail-name').textContent = applicant.employeeName;
+  document.getElementById('app-detail-email').textContent = applicant.employeeEmail;
+  document.getElementById('app-detail-ats').textContent = (applicant.atsScore || 75) + '%';
+  document.getElementById('app-detail-match').textContent = (applicant.matchScore || 70) + '%';
+  document.getElementById('app-detail-resume-text').textContent = applicant.resumeText || 'No plain-text resume content parsed.';
+
+  // Populate assessments
+  const assessList = document.getElementById('app-detail-assessments');
+  if (assessList) {
+    assessList.innerHTML = '';
+    if (applicant.assessmentScores && applicant.assessmentScores.length > 0) {
+      applicant.assessmentScores.forEach(a => {
+        const badgeColor = a.score >= 80 ? 'var(--grn)' : (a.score >= 50 ? 'var(--ylw)' : 'var(--red)');
+        assessList.innerHTML += `
+          <div style="background:var(--s2); border:1px solid ${badgeColor}; padding:0.35rem 0.6rem; border-radius:8px; display:flex; align-items:center; gap:0.35rem; font-size:0.75rem;">
+            <span>🏆</span>
+            <strong style="color:var(--w);">${a.title}</strong>
+            <span style="color:${badgeColor}; font-weight:700;">${a.score}%</span>
+          </div>
+        `;
+      });
+    } else {
+      assessList.innerHTML = '<span style="font-size:0.8rem; color:var(--g1);">No skill assessments completed by candidate.</span>';
+    }
+  }
+
+  // Reset template selectors & body
+  document.getElementById('interview-template').value = 'none';
+  document.getElementById('interview-email-body').value = '';
+  document.getElementById('interview-time').value = '';
+
+  // Populate comments
+  const commsList = document.getElementById('comments-list');
+  commsList.innerHTML = '';
+  (applicant.comments || []).forEach(c => {
+    commsList.innerHTML += `
+      <div style="background:var(--s2); padding:0.5rem 0.75rem; border-radius:8px;">
+        <span style="font-weight:700; color:var(--acc);">${c.author} (${c.role}):</span> ${c.text}
+        <span style="font-size:0.6rem; color:var(--g1); float:right;">${new Date(c.date).toLocaleDateString()}</span>
+      </div>
+    `;
+  });
+
+  // Populate scheduled interview times
+  const schedList = document.getElementById('scheduled-list');
+  schedList.innerHTML = '';
+  if (applicant.interviews?.length > 0) {
+    applicant.interviews.forEach(int => {
+      schedList.innerHTML += `<div style="margin-top:0.25rem;">✓ Scheduled: <strong>${new Date(int.date).toLocaleString()}</strong> (${int.type})</div>`;
+    });
+  }
+
+  document.getElementById('applicant-modal').classList.add('on');
+}
+
+function closeApplicantModal() {
+  document.getElementById('applicant-modal').classList.remove('on');
+}
+
+async function addApplicantComment() {
+  const input = document.getElementById('new-comment');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${activeApplicantId}/comments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ text })
+    });
+    if(res.ok) {
+      input.value = '';
+      viewApplicantDetails(activeApplicantId);
+    }
+  } catch(e) {
+    alert('Add comment connection error.');
+  }
+}
+
+async function scheduleInterview() {
+  const time = document.getElementById('interview-time').value;
+  const type = document.getElementById('interview-type').value;
+  const emailBody = document.getElementById('interview-email-body').value;
+  if(!time) return alert('Select date and time.');
+
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${activeApplicantId}/interviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ date: time, type, notes: emailBody })
+    });
+    if(res.ok) {
+      alert('✓ Interview scheduled! Candidate email invitation sent.');
+      viewApplicantDetails(activeApplicantId);
+    }
+  } catch(e) {
+    alert('Schedule connection error.');
+  }
+}
+
+async function loadBillingUsage() {
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/employer/billing', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if(!res.ok) return;
+    const data = await res.json();
+    
+    document.getElementById('billing-plan-name').textContent = data.plan;
+    
+    // Highlight current plan in the pricing modal
+    const planIdLower = String(data.plan).toLowerCase();
+    document.querySelectorAll('.upgrade-plan-card').forEach(card => card.classList.remove('current'));
+    const currentCard = document.getElementById(`plan-card-${planIdLower}`);
+    if (currentCard) currentCard.classList.add('current');
+    
+    // Active jobs limit
+    const activeJobs = data.activeJobs;
+    const maxJobs = data.maxJobs;
+    document.getElementById('billing-jobs-text').textContent = `${activeJobs} / ${maxJobs} slots filled`;
+    if (maxJobs === 'Unlimited') {
+      document.getElementById('billing-jobs-fill').style.width = '100%';
+      document.getElementById('billing-jobs-fill').style.background = 'var(--grn)';
+    } else {
+      const jobPct = Math.min((activeJobs / maxJobs) * 100, 100);
+      document.getElementById('billing-jobs-fill').style.width = `${jobPct}%`;
+      if (jobPct >= 90) {
+        document.getElementById('billing-jobs-fill').style.background = 'var(--red)';
+      } else if (jobPct >= 70) {
+        document.getElementById('billing-jobs-fill').style.background = 'var(--ylw)';
+      } else {
+        document.getElementById('billing-jobs-fill').style.background = 'var(--acc)';
+      }
+    }
+    
+    // Team members limit
+    const teamMembers = data.teamMembers;
+    const maxTeam = data.maxTeam;
+    document.getElementById('billing-team-text').textContent = `${teamMembers} / ${maxTeam} seats taken`;
+    if (maxTeam === 'Unlimited') {
+      document.getElementById('billing-team-fill').style.width = '100%';
+      document.getElementById('billing-team-fill').style.background = 'var(--grn)';
+    } else {
+      const teamPct = Math.min((teamMembers / maxTeam) * 100, 100);
+      document.getElementById('billing-team-fill').style.width = `${teamPct}%`;
+      if (teamPct >= 90) {
+        document.getElementById('billing-team-fill').style.background = 'var(--red)';
+      } else if (teamPct >= 70) {
+        document.getElementById('billing-team-fill').style.background = 'var(--ylw)';
+      } else {
+        document.getElementById('billing-team-fill').style.background = 'var(--acc)';
+      }
+    }
+  } catch(e) {
+    console.error('Error loading billing usage:', e);
+  }
+}
+
+function loadRazorpayCheckoutScript() {
+  return new Promise((resolve, reject) => {
+    if (window.Razorpay) {
+      resolve();
+      return;
+    }
+    const existing = document.querySelector('script[src*="checkout.razorpay.com"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve());
+      existing.addEventListener('error', () => reject(new Error('Failed to load Razorpay')));
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Failed to load Razorpay checkout'));
+    document.head.appendChild(s);
+  });
+}
+
+function openUpgradePlanModal() {
+  document.getElementById('upgrade-plan-modal').classList.add('on');
+}
+
+function closeUpgradePlanModal() {
+  document.getElementById('upgrade-plan-modal').classList.remove('on');
+}
+
+async function buyEmployerPlan(planId) {
+  const token = localStorage.getItem('employer_token');
+  if (!token) return alert('Please log in first.');
+
+  let config;
+  try {
+    const configRes = await fetch('/api/subscription/config');
+    config = await configRes.json();
+    if (!configRes.ok) throw new Error(config.error || 'Could not load payment config');
+  } catch (e) {
+    alert(e.message || 'Payment setup error');
+    return;
+  }
+
+  if (!config.enabled) {
+    alert(config.message || 'Online payments are not configured yet. Please contact support.');
+    return;
+  }
+
+  let order;
+  try {
+    const orderRes = await fetch('/api/employer/subscription/create-order', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({ planId })
+    });
+    order = await orderRes.json();
+    if (!orderRes.ok) throw new Error(order.error || order.message || 'Could not create order');
+  } catch (e) {
+    alert(e.message || 'Failed to start checkout');
+    return;
+  }
+
+  try {
+    await loadRazorpayCheckoutScript();
+  } catch (e) {
+    alert('Could not load payment gateway. Check your connection and try again.');
+    return;
+  }
+
+  const options = {
+    key: config.keyId,
+    amount: order.amount,
+    currency: order.currency || 'INR',
+    name: 'JobSyncAI',
+    description: order.planName || 'Employer subscription',
+    order_id: order.orderId,
+    prefill: {
+      name: (typeof currentCompany !== 'undefined' && currentCompany?.companyName) || '',
+      email: (typeof currentCompany !== 'undefined' && currentCompany?.email) || ''
+    },
+    theme: { color: '#fbbf24' },
+    modal: {
+      ondismiss: function () {
+        /* user closed checkout */
+      }
+    },
+    handler: async function (response) {
+      try {
+        const verifyRes = await fetch('/api/employer/subscription/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            planId,
+            razorpayPaymentId: response.razorpay_payment_id,
+            razorpayOrderId: response.razorpay_order_id,
+            razorpaySignature: response.razorpay_signature
+          })
+        });
+        const data = await verifyRes.json();
+        if (!verifyRes.ok) {
+          alert(data.error || data.message || 'Payment verification failed');
+          return;
+        }
+        alert('Payment successful! Your employer plan has been updated.');
+        closeUpgradePlanModal();
+        await loadBillingUsage();
+        if (typeof checkAuth === 'function') await checkAuth();
+      } catch (err) {
+        alert('Verification error: ' + (err.message || 'Please contact support with your payment ID.'));
+      }
+    }
+  };
+
+  const rzp = new window.Razorpay(options);
+  rzp.on('payment.failed', function (resp) {
+    const msg = resp.error && resp.error.description ? resp.error.description : 'Payment failed';
+    alert(msg);
+  });
+  rzp.open();
+}
+
+// Attach event listeners for template updates
+document.addEventListener('DOMContentLoaded', () => {
+  const timeInput = document.getElementById('interview-time');
+  const typeSelect = document.getElementById('interview-type');
+  if (timeInput) {
+    timeInput.addEventListener('change', () => {
+      if (document.getElementById('interview-template').value !== 'none') {
+        applyEmailTemplate();
+      }
+    });
+  }
+  if (typeSelect) {
+    typeSelect.addEventListener('change', () => {
+      if (document.getElementById('interview-template').value !== 'none') {
+        applyEmailTemplate();
+      }
+    });
+  }
+});
+
+// ── TEAM SETTINGS ──
+async function loadTeam() {
+  const token = localStorage.getItem('employer_token');
+  const res = await fetch('/api/employer/team', { headers: { 'Authorization': `Bearer ${token}` } });
+  const team = await res.json();
+
+  const container = document.getElementById('team-list-container');
+  container.innerHTML = '';
+
+  team.forEach(t => {
+    container.innerHTML += `
+      <div style="border:1px solid var(--bd); padding:1rem; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:700; color:var(--w);">${t.name}</div>
+          <div style="font-size:0.72rem; color:var(--g1); margin-top:0.25rem;">${t.email}</div>
+        </div>
+        <span style="font-size:0.68rem; font-weight:700; background:rgba(var(--acc-rgb),0.1); color:var(--acc); padding:0.25rem 0.5rem; border-radius:6px; text-transform:uppercase;">${t.role.replace('_',' ')}</span>
+      </div>
+    `;
+  });
+}
+
+function openTeamModal() {
+  document.getElementById('team-name').value = '';
+  document.getElementById('team-email').value = '';
+  document.getElementById('team-pwd').value = '';
+  document.getElementById('team-modal').classList.add('on');
+}
+function closeTeamModal() {
+  document.getElementById('team-modal').classList.remove('on');
+}
+
+async function saveTeamMember() {
+  const name = document.getElementById('team-name').value.trim();
+  const email = document.getElementById('team-email').value.trim();
+  const password = document.getElementById('team-pwd').value.trim();
+  const role = document.getElementById('team-role').value;
+
+  if(!name || !email || !password) return alert('All fields are required.');
+
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/employer/team', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ name, email, password, role })
+    });
+    if(res.ok) {
+      alert('✓ Team member invited successfully.');
+      closeTeamModal();
+      loadTeam();
+    } else {
+      const err = await res.json();
+      alert(err.error);
+    }
+  } catch(e) {
+    alert('Team invitation connection error.');
+  }
+}
+
+// ── COMPANY DETAILS ──
+// ── COMPANY DETAILS & UPLOADS ──
+let activeChatCandidateId = null;
+let mockChats = {};
+let mockInterviews = [
+  { id: 1, name: "Arjun Mehta", role: "Frontend Engineer", date: "2026-06-05 14:00", format: "Video Call (Google Meet)", link: "https://meet.google.com/abc-defg-hij", status: "scheduled" },
+  { id: 2, name: "Priya Sharma", role: "UI Designer", date: "2026-06-06 11:30", format: "Video Call (Zoom)", link: "https://zoom.us/j/123456789", status: "scheduled" }
+];
+
+function handleLogoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const base64 = e.target.result;
+    document.getElementById('comp-logo').value = base64;
+    const preview = document.getElementById('comp-logo-preview');
+    const placeholder = document.getElementById('comp-logo-placeholder');
+    preview.src = base64;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleCoverUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const base64 = e.target.result;
+    document.getElementById('comp-cover').value = base64;
+    const preview = document.getElementById('comp-cover-preview');
+    const placeholder = document.getElementById('comp-cover-placeholder');
+    preview.src = base64;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleGalleryUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const base64 = e.target.result;
+    if (!currentCompany.profile.gallery) currentCompany.profile.gallery = [];
+    currentCompany.profile.gallery.push(base64);
+    renderGallery();
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderGallery() {
+  const container = document.getElementById('comp-gallery-container');
+  if (!container) return;
+  container.innerHTML = '';
+  const gallery = currentCompany?.profile?.gallery || [];
+  gallery.forEach((img, idx) => {
+    container.innerHTML += `
+      <div class="gallery-img-container">
+        <img src="${img}">
+        <button class="gallery-delete" onclick="deleteGalleryImage(${idx}); return false;">✕</button>
+      </div>
+    `;
+  });
+}
+
+function deleteGalleryImage(idx) {
+  if (currentCompany?.profile?.gallery) {
+    currentCompany.profile.gallery.splice(idx, 1);
+    renderGallery();
+  }
+}
+
+function requestVerificationBadge() {
+  const btn = document.getElementById('btn-request-verification');
+  btn.textContent = 'Verification Pending...';
+  btn.disabled = true;
+  alert('✓ Verification Request submitted successfully! Our team will review your business license (GST/CIN) within 24 hours.');
+}
+
+function loadProfileDetails() {
+  if(!currentCompany) return;
+  const profile = currentCompany.profile || {};
+  
+  // Logo
+  const logoVal = profile.logo || '';
+  document.getElementById('comp-logo').value = logoVal;
+  const logoPreview = document.getElementById('comp-logo-preview');
+  const logoPlaceholder = document.getElementById('comp-logo-placeholder');
+  if (logoVal) {
+    logoPreview.src = logoVal;
+    logoPreview.style.display = 'block';
+    logoPlaceholder.style.display = 'none';
+  } else {
+    logoPreview.src = '';
+    logoPreview.style.display = 'none';
+    logoPlaceholder.style.display = 'block';
+  }
+
+  // Cover
+  const coverVal = profile.cover || '';
+  document.getElementById('comp-cover').value = coverVal;
+  const coverPreview = document.getElementById('comp-cover-preview');
+  const coverPlaceholder = document.getElementById('comp-cover-placeholder');
+  if (coverVal) {
+    coverPreview.src = coverVal;
+    coverPreview.style.display = 'block';
+    coverPlaceholder.style.display = 'none';
+  } else {
+    coverPreview.src = '';
+    coverPreview.style.display = 'none';
+    coverPlaceholder.style.display = 'block';
+  }
+
+  document.getElementById('comp-web').value = profile.website || '';
+  document.getElementById('comp-ind').value = profile.industry || 'Tech / IT';
+  document.getElementById('comp-size').value = profile.size || '1-10 employees';
+  document.getElementById('comp-loc').value = profile.location || '';
+  document.getElementById('comp-li').value = profile.socialLinks?.linkedin || '';
+  document.getElementById('comp-desc').value = profile.description || '';
+  
+  // Extended fields
+  document.getElementById('comp-founded').value = profile.founded || '';
+  document.getElementById('comp-email').value = profile.companyEmail || '';
+  document.getElementById('comp-phone').value = profile.contactPhone || '';
+  document.getElementById('comp-gst').value = profile.gst || '';
+  document.getElementById('comp-cin').value = profile.cin || '';
+  document.getElementById('comp-tw').value = profile.socialLinks?.twitter || '';
+  document.getElementById('comp-fb').value = profile.socialLinks?.facebook || '';
+  document.getElementById('comp-benefits').value = profile.benefits || '';
+
+  renderGallery();
+}
+
+async function saveCompanyDetails() {
+  const logo = document.getElementById('comp-logo').value.trim();
+  const cover = document.getElementById('comp-cover').value.trim();
+  const website = document.getElementById('comp-web').value.trim();
+  const industry = document.getElementById('comp-ind').value;
+  const size = document.getElementById('comp-size').value;
+  const location = document.getElementById('comp-loc').value.trim();
+  const linkedin = document.getElementById('comp-li').value.trim();
+  const description = document.getElementById('comp-desc').value.trim();
+  
+  // Extended details
+  const founded = document.getElementById('comp-founded').value;
+  const companyEmail = document.getElementById('comp-email').value.trim();
+  const contactPhone = document.getElementById('comp-phone').value.trim();
+  const gst = document.getElementById('comp-gst').value.trim();
+  const cin = document.getElementById('comp-cin').value.trim();
+  const twitter = document.getElementById('comp-tw').value.trim();
+  const facebook = document.getElementById('comp-fb').value.trim();
+  const benefits = document.getElementById('comp-benefits').value.trim();
+  const gallery = currentCompany?.profile?.gallery || [];
+
+  if (!website || !location || !description) {
+    alert('Please fill out all required fields: Website Link, Location, and Company Description.');
+    return;
+  }
+
+  const payload = {
+    profile: { 
+      logo, cover, website, industry, size, location, description, founded, companyEmail, contactPhone, gst, cin, benefits, gallery,
+      socialLinks: { linkedin, twitter, facebook }
+    }
+  };
+  const token = localStorage.getItem('employer_token');
+
+  try {
+    const res = await fetch('/api/employer/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(payload)
+    });
+    if(res.ok) {
+      alert('✓ Company details updated.');
+      await checkAuth();
+      const updatedWebsite = currentCompany.profile?.website && currentCompany.profile.website.trim() !== '';
+      const updatedLocation = currentCompany.profile?.location && currentCompany.profile.location.trim() !== '';
+      const updatedDescription = currentCompany.profile?.description && currentCompany.profile.description.trim() !== '';
+      if (updatedWebsite && updatedLocation && updatedDescription) {
+        switchPanel('overview');
+      }
+    }
+  } catch(e) {
+    alert('Save profile connection error.');
+  }
+}
+
+// ── KANBAN PIPELINE TOGGLE ──
+let candidatesActiveView = 'table';
+function switchCandidatesView(viewType) {
+  candidatesActiveView = viewType;
+  const tableBtn = document.getElementById('btn-toggle-table');
+  const kanbanBtn = document.getElementById('btn-toggle-kanban');
+  
+  if (viewType === 'table') {
+    tableBtn.classList.remove('btn-ghost');
+    tableBtn.style.background = 'var(--acc)';
+    kanbanBtn.classList.add('btn-ghost');
+    kanbanBtn.style.background = 'transparent';
+    document.getElementById('candidates-table-view').style.display = 'block';
+    document.getElementById('candidates-kanban-view').style.display = 'none';
+  } else {
+    kanbanBtn.classList.remove('btn-ghost');
+    kanbanBtn.style.background = 'var(--acc)';
+    tableBtn.classList.add('btn-ghost');
+    tableBtn.style.background = 'transparent';
+    document.getElementById('candidates-table-view').style.display = 'none';
+    document.getElementById('candidates-kanban-view').style.display = 'block';
+    renderKanbanBoard();
+  }
+}
+
+function renderKanbanBoard() {
+  const container = document.getElementById('kanban-board-container');
+  container.innerHTML = '';
+  
+  const stages = [
+    { key: 'applied', label: 'Applied' },
+    { key: 'viewed', label: 'Viewed' },
+    { key: 'screening', label: 'Screening' },
+    { key: 'shortlisted', label: 'Shortlisted' },
+    { key: 'interview', label: 'Interview' },
+    { key: 'offer', label: 'Offer' },
+    { key: 'hired', label: 'Hired' },
+    { key: 'rejected', label: 'Rejected' }
+  ];
+
+  stages.forEach(stage => {
+    const stageApps = allApplicants.filter(a => (a.pipelineStatus || 'applied') === stage.key);
+    let cardsHtml = '';
+    
+    stageApps.forEach(app => {
+      const jobTitle = allJobsMap[app.jobId] || 'Developer Role';
+      const scoreColor = app.atsScore >= 80 ? 'var(--grn)' : (app.atsScore >= 60 ? 'var(--ylw)' : 'var(--red)');
+      
+      cardsHtml += `
+        <div class="kanban-card" onclick="viewApplicantDetails('${app.id}')">
+          <div class="kanban-card-name">${app.employeeName}</div>
+          <div class="kanban-card-meta">${jobTitle}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem;">
+            <span style="font-size:0.68rem; color:${scoreColor}; font-weight:700;">ATS: ${app.atsScore}%</span>
+            <div class="rating-stars">
+              ${[1,2,3,4,5].map(n => `<span class="star ${(app.rating || 3) >= n ? 'filled' : ''}">★</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML += `
+      <div class="kanban-col">
+        <div class="kanban-col-title">
+          <span>${stage.label}</span>
+          <span style="font-size:0.75rem; background:rgba(255,255,255,0.1); padding:0.1rem 0.4rem; border-radius:10px;">${stageApps.length}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem; min-height:100px;">
+          ${cardsHtml || '<div style="font-size:0.7rem; color:var(--g1); text-align:center; padding:1.5rem 0;">No candidates</div>'}
+        </div>
+      </div>
+    `;
+  });
+}
+
+// ── AI SCREENING PANEL SIMULATORS ──
+function populateAICandidateSelect() {
+  const select = document.getElementById('ai-candidate-select');
+  if (!select) return;
+  select.innerHTML = '<option value="">-- Choose Candidate --</option>';
+  allApplicants.forEach(app => {
+    select.innerHTML += `<option value="${app.id}">${app.employeeName} (${allJobsMap[app.jobId] || 'Role'})</option>`;
+  });
+}
+
+function simulateAICandidateAnalysis() {
+  const val = document.getElementById('ai-candidate-select').value;
+  const card = document.getElementById('ai-match-score-card');
+  if (!val) {
+    card.style.display = 'none';
+    return;
+  }
+  
+  const app = allApplicants.find(a => a.id === val);
+  if (!app) return;
+  
+  const score = app.atsScore || 75;
+  const ratingText = score >= 85 ? 'Strong Match' : (score >= 65 ? 'Good Potential' : 'Risky Match');
+  const recommendation = score >= 85 ? 'Strong Candidate' : (score >= 65 ? 'Average Fit' : 'Not Recommended');
+  
+  document.getElementById('ai-match-percentage').textContent = `${score}%`;
+  document.getElementById('ai-recommendation-badge').textContent = recommendation;
+  document.getElementById('ai-skills-match').innerHTML = `<strong>Skills Match:</strong> ${app.resumeText?.substring(0, 100) || 'React, Tailwind, Express'}`;
+  document.getElementById('ai-experience-match').innerHTML = `<strong>Experience Match:</strong> ${ratingText}`;
+  document.getElementById('ai-candidate-summary-text').textContent = `AI summary for ${app.employeeName}: Resume highlights deep matching traits in relevant stacks. System checks grade this candidate as a ${recommendation.toLowerCase()}.`;
+  
+  card.style.display = 'block';
+}
+
+function generateAIJobDescription() {
+  const title = document.getElementById('ai-jd-title').value.trim();
+  const skills = document.getElementById('ai-jd-skills').value.trim();
+  if (!title) return alert('Enter a role title');
+  
+  const output = document.getElementById('ai-jd-output');
+  output.value = `### Job Description: ${title}
+  
+We are looking for a highly skilled ${title} to join our growing recruitment team.
+
+**Key Requirements:**
+- Strong expertise in ${skills || 'our primary tech stack'}.
+- Professional background with at least 3 years experience.
+- Collaborative mindset and strong software engineering fundamentals.
+
+**Perks:**
+- Full health cover
+- Competitive performance-based compensation packages.`;
+  
+  document.getElementById('ai-jd-output-container').style.display = 'block';
+}
+
+function generateAIInterviewQuestions() {
+  const title = document.getElementById('ai-question-title').value.trim();
+  if (!title) return alert('Enter a position title');
+  
+  const container = document.getElementById('ai-questions-output');
+  container.innerHTML = `
+    <strong>AI Interview Questions for ${title}:</strong>
+    <ol style="margin-top:0.5rem; padding-left:1rem; display:flex; flex-direction:column; gap:0.25rem;">
+      <li>Describe your system architecture experience for ${title} projects.</li>
+      <li>How do you handle scaling bottlenecks and performance monitoring?</li>
+      <li>Tell me about a time you solved a complex teamwork dispute.</li>
+      <li>What coding design patterns do you employ on a day-to-day basis?</li>
+      <li>How do you guarantee standard quality and security audits on production code?</li>
+    </ol>
+  `;
+  container.style.display = 'block';
+}
+
+// ── INTERVIEW MANAGEMENT ──
+// ── INTERVIEW MANAGEMENT ──
+function loadInterviews() {
+  const container = document.getElementById('interviews-list-body');
+  const feedbackSelect = document.getElementById('feedback-candidate-select');
+  
+  if (!container) return;
+  
+  container.innerHTML = '';
+  feedbackSelect.innerHTML = '<option value="">-- Choose Candidate --</option>';
+  
+  allApplicants.forEach(app => {
+    if (app.interviews && Array.isArray(app.interviews)) {
+      app.interviews.forEach((int, idx) => {
+        const role = allJobsMap[app.jobId] || 'Developer Role';
+        const dateStr = new Date(int.date).toLocaleString();
+        const link = (int.notes && int.notes.includes('http')) ? int.notes : 'https://meet.google.com/abc-defg-hij';
+        
+        container.innerHTML += `
+          <tr style="border-bottom:1px solid var(--bd);">
+            <td style="padding:0.75rem; font-weight:700; color:var(--w);">${app.employeeName}</td>
+            <td style="padding:0.75rem;">${role}</td>
+            <td style="padding:0.75rem; color:var(--acc); font-weight:600;">${dateStr}</td>
+            <td style="padding:0.75rem;">${int.type}</td>
+            <td style="padding:0.75rem;"><a href="${link}" target="_blank" style="color:var(--grn); text-decoration:underline;">Join Interview Link</a></td>
+            <td style="padding:0.75rem;"><span class="badge" style="background:rgba(var(--acc-rgb),0.1); color:var(--acc);">scheduled</span></td>
+          </tr>
+        `;
+        feedbackSelect.innerHTML += `<option value="${app.id}_${idx}">${app.employeeName} - ${role} (${dateStr})</option>`;
+      });
+    }
+  });
+}
+
+async function submitInterviewFeedback() {
+  const val = document.getElementById('feedback-candidate-select').value;
+  const score = document.getElementById('feedback-score').value;
+  const decision = document.getElementById('feedback-decision').value;
+  const notes = document.getElementById('feedback-notes').value.trim();
+  
+  if (!val) return alert('Select a candidate');
+  
+  const parts = val.split('_');
+  const appId = parts[0];
+  const interviewIdx = parts[1];
+  
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${appId}/interviews/${interviewIdx}/feedback`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ score, decision, notes })
+    });
+    if (res.ok) {
+      alert(`✓ Post-interview assessment submitted successfully! Candidate has been graded ${score}/5 stars. Recommended action: ${decision.replace('_', ' ')}.`);
+      document.getElementById('feedback-notes').value = '';
+      document.getElementById('feedback-candidate-select').value = '';
+      await loadApplicants();
+      loadInterviews();
+    } else {
+      alert('Failed to submit feedback.');
+    }
+  } catch (e) {
+    alert('Connection error submitting feedback.');
+  }
+}
+
+// ── INTERNAL CHAT CENTER ──
+function loadChats() {
+  const inbox = document.getElementById('chat-inbox-container');
+  if (!inbox) return;
+  inbox.innerHTML = '';
+  
+  const searchQuery = document.getElementById('chat-inbox-search')?.value.toLowerCase().trim() || '';
+  
+  allApplicants.forEach(app => {
+    if (searchQuery && !app.employeeName.toLowerCase().includes(searchQuery)) {
+      return;
+    }
+    if (!app.messages || app.messages.length === 0) {
+      app.messages = [
+        { sender: 'candidate', text: `Hi! I applied to the ${allJobsMap[app.jobId] || 'Developer Role'} opening and wanted to follow up.`, timestamp: new Date().toISOString() }
+      ];
+    }
+    const lastMsg = app.messages[app.messages.length - 1];
+    inbox.innerHTML += `
+      <div style="padding:0.75rem; border-radius:8px; cursor:pointer; background:${activeChatCandidateId === app.id ? 'var(--s1)' : 'transparent'}; border:1px solid ${activeChatCandidateId === app.id ? 'var(--acc)' : 'transparent'}" onclick="selectChat('${app.id}')">
+        <div style="font-weight:700; color:var(--w); font-size:0.8rem;">${app.employeeName}</div>
+        <div style="font-size:0.7rem; color:var(--g1); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:0.25rem;">${lastMsg.text}</div>
+      </div>
+    `;
+  });
+}
+
+function selectChat(appId) {
+  activeChatCandidateId = appId;
+  const app = allApplicants.find(a => a.id === appId);
+  if (!app) return;
+  
+  document.getElementById('chat-active-name').textContent = app.employeeName;
+  document.getElementById('chat-active-status').textContent = `Chatting about ${allJobsMap[app.jobId] || 'Job'}`;
+  document.getElementById('chat-active-badge').style.display = 'inline-block';
+  
+  renderChatMessages();
+  loadChats();
+}
+
+function renderChatMessages() {
+  const container = document.getElementById('chat-messages-container');
+  if (!container) return;
+  container.innerHTML = '';
+  if (!activeChatCandidateId) return;
+  
+  const app = allApplicants.find(a => a.id === activeChatCandidateId);
+  if (!app) return;
+  
+  if (!app.messages || app.messages.length === 0) {
+    app.messages = [
+      { sender: 'candidate', text: `Hi! I applied to the ${allJobsMap[app.jobId] || 'Developer Role'} opening and wanted to follow up.`, timestamp: new Date().toISOString() }
+    ];
+  }
+  
+  app.messages.forEach(m => {
+    const isMe = m.sender === 'recruiter';
+    container.innerHTML += `
+      <div style="align-self:${isMe ? 'flex-end' : 'flex-start'}; background:${isMe ? 'var(--acc)' : 'var(--bg)'}; color:${isMe ? '#fff' : 'var(--w)'}; padding:0.65rem 1rem; border-radius:12px; max-width:70%; font-size:0.8rem; box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+        ${m.text}
+      </div>
+    `;
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || !activeChatCandidateId) return;
+  
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${activeChatCandidateId}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ text })
+    });
+    if (res.ok) {
+      input.value = '';
+      await loadApplicants();
+      renderChatMessages();
+      loadChats();
+    } else {
+      alert('Failed to send message.');
+    }
+  } catch (e) {
+    alert('Message delivery error.');
+  }
+}
+
+
+// ── ANALYTICS CHARTS ──
+let sourcingChart = null;
+let velocityChart = null;
+
+function loadAnalyticsCharts() {
+  const ctxSources = document.getElementById('chart-sourcing-sources');
+  const ctxVelocity = document.getElementById('chart-monthly-velocity');
+  if (!ctxSources || !ctxVelocity) return;
+  
+  if (sourcingChart) sourcingChart.destroy();
+  if (velocityChart) velocityChart.destroy();
+  
+  sourcingChart = new Chart(ctxSources, {
+    type: 'doughnut',
+    data: {
+      labels: ['LinkedIn', 'Indeed', 'Naukri', 'Referral', 'Career Site'],
+      datasets: [{
+        data: [45, 25, 15, 10, 5],
+        backgroundColor: ['#09090b', '#27272a', '#52525b', '#a1a1aa', '#e4e4e7'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#6B7280', font: { family: 'DM Sans', size: 10 } } } }
+    }
+  });
+
+  velocityChart = new Chart(ctxVelocity, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{
+        label: 'Applications',
+        data: [120, 190, 300, 250, 420, 510],
+        borderColor: '#111827',
+        backgroundColor: 'rgba(17, 24, 39, 0.03)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#6B7280', font: { family: 'DM Sans' } } },
+        y: { grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { color: '#6B7280', font: { family: 'DM Sans' } } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+function generateMockAPIKey() {
+  const key = 'js_live_' + Array.from({length: 24}, () => Math.floor(Math.random()*16).toString(16)).join('');
+  document.getElementById('settings-api-key').value = key;
+  alert('✓ New API Token generated: ' + key);
+}
+
+// ── CUSTOM SWITCH PANEL ROUTING ──
+function switchPanel(panelId) {
+  const hasWebsite = currentCompany?.profile?.website && currentCompany.profile.website.trim() !== '';
+  const hasLocation = currentCompany?.profile?.location && currentCompany.profile.location.trim() !== '';
+  const hasDescription = currentCompany?.profile?.description && currentCompany.profile.description.trim() !== '';
+  const profileComplete = hasWebsite && hasLocation && hasDescription;
+
+  if (!profileComplete && panelId !== 'profile') {
+    panelId = 'profile';
+  }
+
+  const items = document.querySelectorAll('.side-item');
+  items.forEach(el => el.classList.remove('active'));
+  
+  const activeBtn = document.getElementById('btn-' + panelId);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
+
+  const panels = ['overview', 'jobs', 'applicants', 'ai-hiring', 'interviews', 'messages', 'analytics', 'team', 'profile', 'billing', 'settings'];
+  panels.forEach(p => {
+    const el = document.getElementById('panel-' + p);
+    if (el) {
+      el.style.display = p === panelId ? 'block' : 'none';
+    }
+  });
+
+  activePanel = panelId;
+  
+  if (panelId === 'applicants') {
+    // Keep active view (Kanban vs list)
+    switchCandidatesView(candidatesActiveView);
+  }
+  if (panelId === 'analytics') {
+    loadAnalyticsCharts();
+  }
+}
+
+async function checkAuth() {
+  const token = localStorage.getItem('employer_token');
+  if(!token) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/employer/me', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if(!res.ok) throw new Error();
+    const data = await res.json();
+    currentCompany = data.company;
+    currentTeamMember = data.teamMember;
+    document.getElementById('company-badge').textContent = currentCompany.companyName;
+    initEmployerNotifications(currentCompany.id);
+
+    // Load panels
+    loadOverview();
+    await loadJobs();
+    await loadApplicants();
+    await loadTeam();
+    loadProfileDetails();
+    await loadBillingUsage();
+    applyEmployerPermissions();
+
+    // Custom simulators & lists init
+    populateAICandidateSelect();
+    loadInterviews();
+    loadChats();
+
+    // Check profile completeness
+    const hasWebsite = currentCompany.profile?.website && currentCompany.profile.website.trim() !== '';
+    const hasLocation = currentCompany.profile?.location && currentCompany.profile.location.trim() !== '';
+    const hasDescription = currentCompany.profile?.description && currentCompany.profile.description.trim() !== '';
+    const profileComplete = hasWebsite && hasLocation && hasDescription;
+
+    // Dynamically calculate and set Profile Completion % card value
+    let compPercentage = 10;
+    if (currentCompany.profile?.logo) compPercentage += 10;
+    if (currentCompany.profile?.cover) compPercentage += 10;
+    if (hasWebsite) compPercentage += 20;
+    if (hasLocation) compPercentage += 20;
+    if (hasDescription) compPercentage += 20;
+    if (currentCompany.profile?.founded) compPercentage += 5;
+    if (currentCompany.profile?.gst || currentCompany.profile?.cin) compPercentage += 5;
+    document.getElementById('stat-profile-completion').textContent = `${compPercentage}%`;
+
+    // Dynamic stats values
+    document.getElementById('stat-active-jobs').textContent = currentCompany.plan === 'starter' ? '2' : '15';
+    document.getElementById('stat-shortlisted').textContent = '4';
+    document.getElementById('stat-interviews').textContent = '2';
+    document.getElementById('stat-hires').textContent = '1';
+
+    const warningBanner = document.getElementById('profile-warning-banner');
+    if (!profileComplete) {
+      if (warningBanner) warningBanner.style.display = 'flex';
+      updateSidebarState(false);
+      switchPanel('profile');
+    } else {
+      if (warningBanner) warningBanner.style.display = 'none';
+      updateSidebarState(true);
+    }
+  } catch(e) {
+    localStorage.removeItem('employer_token');
+    window.location.href = 'index.html';
+  }
+}
+
+function updateSidebarState(isComplete) {
+  const items = ['overview', 'jobs', 'applicants', 'ai-hiring', 'interviews', 'messages', 'analytics', 'team', 'billing', 'settings'];
+  items.forEach(item => {
+    const el = document.getElementById('btn-' + item);
+    if (el) {
+      if (isComplete) {
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = '1';
+        el.style.cursor = 'pointer';
+      } else {
+        el.style.pointerEvents = 'none';
+        el.style.opacity = '0.4';
+        el.style.cursor = 'not-allowed';
+      }
+    }
+  });
+}
+
+function doEmployerLogout() {
+  localStorage.removeItem('employer_token');
+  window.location.href = 'index.html';
+}
+
+// ── FLOATING MESSAGE SYSTEM ──
+let activeWidgetCandidateId = null;
+
+function toggleChatWidget() {
+  const win = document.getElementById('chat-widget-window');
+  if (win.style.display === 'none' || !win.style.display) {
+    win.style.display = 'flex';
+  } else {
+    win.style.display = 'none';
+  }
+}
+
+function searchWidgetCandidate() {
+  const query = document.getElementById('widget-candidate-search').value.toLowerCase().trim();
+  const resultsDiv = document.getElementById('widget-candidate-results');
+  resultsDiv.innerHTML = '';
+  
+  const matches = allApplicants.filter(app => {
+    return app.employeeName.toLowerCase().includes(query) || 
+           app.employeeEmail.toLowerCase().includes(query) ||
+           (allJobsMap[app.jobId] || '').toLowerCase().includes(query);
+  });
+  
+  if (matches.length === 0) {
+    resultsDiv.innerHTML = '<div style="padding:0.5rem 0.75rem; color:var(--g1); font-size:0.75rem;">No candidates found</div>';
+  } else {
+    matches.slice(0, 10).forEach(app => {
+      const role = allJobsMap[app.jobId] || 'Role';
+      const item = document.createElement('div');
+      item.style.padding = '0.5rem 0.75rem';
+      item.style.cursor = 'pointer';
+      item.style.borderBottom = '1px solid var(--bd)';
+      item.style.fontSize = '0.75rem';
+      item.style.color = 'var(--w)';
+      item.innerHTML = `<strong>${app.employeeName}</strong> <span style="color:var(--acc); font-size:0.7rem; float:right;">${role}</span>`;
+      item.onmousedown = () => {
+        document.getElementById('widget-candidate-search').value = `${app.employeeName} (${role})`;
+        document.getElementById('widget-candidate-select').value = app.id;
+        resultsDiv.style.display = 'none';
+        loadWidgetChat(app.id);
+      };
+      item.onmouseenter = () => item.style.background = 'var(--s2)';
+      item.onmouseleave = () => item.style.background = 'transparent';
+      resultsDiv.appendChild(item);
+    });
+  }
+  resultsDiv.style.display = 'block';
+}
+
+// Hide widget results on blur
+document.addEventListener('DOMContentLoaded', () => {
+  const ws = document.getElementById('widget-candidate-search');
+  if (ws) {
+    ws.addEventListener('blur', () => {
+      setTimeout(() => {
+        const div = document.getElementById('widget-candidate-results');
+        if (div) div.style.display = 'none';
+      }, 200);
+    });
+  }
+
+  const ss = document.getElementById('sched-candidate-search');
+  if (ss) {
+    ss.addEventListener('blur', () => {
+      setTimeout(() => {
+        const div = document.getElementById('sched-candidate-results');
+        if (div) div.style.display = 'none';
+      }, 200);
+    });
+  }
+});
+
+function searchSchedCandidate() {
+  const query = document.getElementById('sched-candidate-search').value.toLowerCase().trim();
+  const resultsDiv = document.getElementById('sched-candidate-results');
+  resultsDiv.innerHTML = '';
+  
+  const matches = allApplicants.filter(app => {
+    return app.employeeName.toLowerCase().includes(query) || 
+           app.employeeEmail.toLowerCase().includes(query) ||
+           (allJobsMap[app.jobId] || '').toLowerCase().includes(query);
+  });
+  
+  if (matches.length === 0) {
+    resultsDiv.innerHTML = '<div style="padding:0.5rem 0.75rem; color:var(--g1); font-size:0.75rem;">No candidates found</div>';
+  } else {
+    matches.slice(0, 10).forEach(app => {
+      const role = allJobsMap[app.jobId] || 'Role';
+      const item = document.createElement('div');
+      item.style.padding = '0.5rem 0.75rem';
+      item.style.cursor = 'pointer';
+      item.style.borderBottom = '1px solid var(--bd)';
+      item.style.fontSize = '0.75rem';
+      item.style.color = 'var(--w)';
+      item.style.display = 'flex';
+      item.style.justifyContent = 'space-between';
+      item.innerHTML = `<strong>${app.employeeName}</strong> <span style="color:var(--acc);">${role}</span>`;
+      item.onmousedown = () => {
+        document.getElementById('sched-candidate-search').value = `${app.employeeName} (${role})`;
+        document.getElementById('sched-candidate-select').value = app.id;
+        resultsDiv.style.display = 'none';
+      };
+      item.onmouseenter = () => item.style.background = 'var(--s2)';
+      item.onmouseleave = () => item.style.background = 'transparent';
+      resultsDiv.appendChild(item);
+    });
+  }
+  resultsDiv.style.display = 'block';
+}
+
+function loadWidgetChat(appId) {
+  activeWidgetCandidateId = appId;
+  const container = document.getElementById('widget-messages-container');
+  if (!appId) {
+    container.innerHTML = `
+      <div style="background: var(--bg); border: 1px solid var(--bd); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; color: var(--g1); text-align: center;">
+        Welcome to JobSync Platform Messaging! Select a candidate conversation to start chatting.
+      </div>
+    `;
+    return;
+  }
+  
+  renderWidgetChatMessages();
+}
+
+function renderWidgetChatMessages() {
+  const container = document.getElementById('widget-messages-container');
+  container.innerHTML = '';
+  if (!activeWidgetCandidateId) return;
+  const app = allApplicants.find(a => a.id === activeWidgetCandidateId);
+  if (!app) return;
+
+  if (!app.messages || app.messages.length === 0) {
+    app.messages = [
+      { sender: 'candidate', text: "Hi, I have a quick question about my application status.", timestamp: new Date().toISOString() }
+    ];
+  }
+  
+  app.messages.forEach(m => {
+    const isMe = m.sender === 'recruiter';
+    container.innerHTML += `
+      <div style="align-self:${isMe ? 'flex-end' : 'flex-start'}; background:${isMe ? 'var(--acc)' : 'var(--bg)'}; color:${isMe ? '#fff' : 'var(--w)'}; padding:0.5rem 0.75rem; border-radius:10px; max-width:80%; font-size:0.75rem; box-shadow:0 1px 3px rgba(0,0,0,0.05); line-height:1.3; margin-top: 0.5rem;">
+        ${m.text}
+      </div>
+    `;
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendWidgetChatMessage() {
+  const input = document.getElementById('widget-chat-input');
+  const text = input.value.trim();
+  if (!text || !activeWidgetCandidateId) return;
+  
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${activeWidgetCandidateId}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ text })
+    });
+    if (res.ok) {
+      input.value = '';
+      await loadApplicants();
+      renderWidgetChatMessages();
+    } else {
+      alert('Failed to send message.');
+    }
+  } catch (e) {
+    alert('Message delivery error.');
+  }
+}
+
+async function scheduleNewInterviewFromTab() {
+  const candidateId = document.getElementById('sched-candidate-select').value;
+  const dateTime = document.getElementById('sched-date-time').value;
+  const format = document.getElementById('sched-format').value;
+  const customLink = document.getElementById('sched-link').value.trim();
+  
+  if (!candidateId || !dateTime) {
+    alert('Please select a candidate and date/time.');
+    return;
+  }
+  
+  const app = allApplicants.find(a => a.id === candidateId);
+  if (!app) return;
+  
+  let link = customLink;
+  if (!link) {
+    link = format.includes('Zoom') ? 'https://zoom.us/j/987654321' : (format.includes('Google Meet') ? 'https://meet.google.com/xyz-pdq-abc' : 'Office Venue');
+  }
+  
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch(`/api/employer/applicants/${candidateId}/interviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ date: dateTime, type: format, notes: link })
+    });
+    if (res.ok) {
+      alert(`✓ Interview successfully scheduled for ${app.employeeName}!`);
+      await changeApplicantStage(candidateId, 'interview');
+      
+      document.getElementById('sched-candidate-search').value = '';
+      document.getElementById('sched-candidate-select').value = '';
+      document.getElementById('sched-date-time').value = '';
+      document.getElementById('sched-link').value = '';
+      
+      await loadApplicants();
+      loadInterviews();
+    } else {
+      alert('Failed to schedule interview.');
+    }
+  } catch (e) {
+    alert('Schedule connection error.');
+  }
+}
+
+function resetFilters() {
+  document.getElementById('filter-app-search').value = '';
+  document.getElementById('filter-app-job').value = 'all';
+  document.getElementById('filter-app-stage').value = 'all';
+  document.getElementById('filter-app-ats').value = '';
+  filterApplicantsList();
+}
+
+// Employer notifications integration
+let employerNotifications = [];
+
+function initEmployerNotifications(companyId) {
+  const bell = document.getElementById('employer-notification-bell');
+  if (!bell) return;
+
+  bell.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dropdown = document.getElementById('employer-notification-dropdown');
+    if (dropdown) {
+      dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+      if (dropdown.style.display === 'block') {
+        fetchEmployerNotifications();
+      }
+    }
+  });
+
+  document.addEventListener('click', () => {
+    const dropdown = document.getElementById('employer-notification-dropdown');
+    if (dropdown) dropdown.style.display = 'none';
+  });
+
+  loadEmployerNotificationPrefs();
+  fetchEmployerNotifications();
+
+  if (!window.empSocketInitialized && companyId) {
+     const script = document.createElement('script');
+     script.src = '/socket.io/socket.io.js';
+     script.onload = () => {
+        if (typeof io !== 'undefined') {
+          const socket = io();
+          socket.emit('register', companyId);
+          socket.on('notification', (notif) => {
+             showEmployerNotificationToast(notif);
+             fetchEmployerNotifications();
+          });
+          window.empSocketInitialized = true;
+        }
+     };
+     document.head.appendChild(script);
+  }
+}
+
+async function fetchEmployerNotifications() {
+  const token = localStorage.getItem('employer_token');
+  if (!token) return;
+
+  try {
+    const res = await fetch('/api/notifications', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (res.ok) {
+      employerNotifications = await res.json();
+      updateEmployerNotificationsUI();
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function updateEmployerNotificationsUI() {
+  const countBadge = document.getElementById('employer-notification-count');
+  const listContainer = document.getElementById('employer-notifications-list');
+  if (!countBadge || !listContainer) return;
+
+  const unread = employerNotifications.filter(n => !n.is_read);
+  if (unread.length > 0) {
+    countBadge.textContent = unread.length;
+    countBadge.style.display = 'flex';
+  } else {
+    countBadge.style.display = 'none';
+  }
+
+  listContainer.innerHTML = '';
+  if (employerNotifications.length === 0) {
+    listContainer.innerHTML = '<div style="padding: 1rem; text-align: center; color: var(--g1); font-size: 0.7rem;">No company alerts yet</div>';
+    return;
+  }
+
+  employerNotifications.forEach(n => {
+    let icon = '🔔';
+    if (n.category === 'New application received') icon = '👥';
+    if (n.category === 'Subscription alerts') icon = '💳';
+
+    const item = document.createElement('div');
+    item.style = `padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--bd); font-size: 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer; transition: background 0.2s; ${n.is_read ? '' : 'background: rgba(var(--acc-rgb), 0.05);'}`;
+    item.innerHTML = `
+      <div style="font-size: 1rem;">${icon}</div>
+      <div style="flex:1;">
+         <div style="font-weight: 700; color: var(--w); margin-bottom: 0.1rem;">${n.title}</div>
+         <div style="color: var(--g1); line-height: 1.3;">${n.message}</div>
+         <div style="font-size: 0.6rem; color: var(--g1); margin-top: 0.2rem;">${new Date(n.created_at).toLocaleTimeString()}</div>
+      </div>
+    `;
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      markEmployerNotificationRead(n.id);
+    });
+    listContainer.appendChild(item);
+  });
+}
+
+async function markEmployerNotificationRead(id) {
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/notifications/read', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ id })
+    });
+    if (res.ok) {
+      fetchEmployerNotifications();
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function markAllEmployerNotificationsAsRead(e) {
+  if (e) e.stopPropagation();
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/notifications/read', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ id: 'all' })
+    });
+    if (res.ok) {
+      fetchEmployerNotifications();
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadEmployerNotificationPrefs() {
+  const token = localStorage.getItem('employer_token');
+  try {
+    const res = await fetch('/api/notifications/preferences', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      document.getElementById('emp-pref-in-app').checked = data.in_app_enabled !== false;
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function toggleEmployerInAppAlerts(checked) {
+  const token = localStorage.getItem('employer_token');
+  try {
+    await fetch('/api/notifications/preferences', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ in_app_enabled: checked })
+    });
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function showEmployerNotificationToast(notif) {
+  const toast = document.createElement('div');
+  toast.style = 'position: fixed; bottom: 20px; right: 20px; z-index: 10000; background: var(--s1); border-left: 4px solid var(--acc); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; color: var(--w); width: 280px; font-family: "Inter", sans-serif; font-size: 0.75rem;';
+  toast.innerHTML = `
+    <div style="font-size: 1.2rem;">🔔</div>
+    <div style="flex:1;">
+       <div style="font-weight:700; margin-bottom: 0.15rem;">${notif.title}</div>
+       <div style="color:var(--g1);">${notif.message}</div>
+    </div>
+    <button style="background:none; border:none; color:var(--g1); cursor:pointer;" onclick="this.parentElement.remove()">✕</button>
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 5000);
+}
+
+document.addEventListener('DOMContentLoaded', checkAuth);
+</script>
+
+<!-- FLOATING MESSAGING WIDGET -->
+<div id="floating-chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'DM Sans', sans-serif;">
+  <button id="chat-widget-toggle" style="width: 56px; height: 56px; border-radius: 50%; background: var(--acc); border: none; color: #fff; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 12px rgba(var(--acc-rgb), 0.4); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;" onclick="toggleChatWidget()">
+    💬
+  </button>
+  
+  <div id="chat-widget-window" style="display: none; width: 340px; height: 420px; background: var(--bg); border: 1px solid var(--bd); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); flex-direction: column; overflow: hidden; position: absolute; bottom: 70px; right: 0; animation: fadeIn 0.25s ease;">
+    <div style="background: var(--acc); color: #fff; padding: 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
+      <span>Platform Messaging Hub</span>
+      <button style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem;" onclick="toggleChatWidget()">✕</button>
+    </div>
+    <div style="flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; background: var(--s2);" id="widget-messages-container">
+      <div style="background: var(--bg); border: 1px solid var(--bd); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; color: var(--g1); text-align: center;">
+        Welcome to JobSync Platform Messaging! Select a candidate conversation to start chatting.
+      </div>
+    </div>
+    <div style="padding: 0.75rem; border-top: 1px solid var(--bd); background: var(--bg); display: flex; flex-direction: column; gap: 0.5rem;">
+      <div style="position:relative; width: 100%;">
+        <input type="text" class="finput" id="widget-candidate-search" placeholder="Search candidate to chat..." style="margin:0; font-size:0.75rem; padding:0.45rem; width: 100%;" oninput="searchWidgetCandidate()" onfocus="searchWidgetCandidate()" autocomplete="off">
+        <input type="hidden" id="widget-candidate-select">
+        <div id="widget-candidate-results" style="display:none; position:absolute; bottom:100%; left:0; right:0; background:var(--s1); border:1px solid var(--bd); max-height:150px; overflow-y:auto; border-radius:8px; z-index:100; box-shadow:0 -8px 24px rgba(0,0,0,0.3); margin-bottom:4px;"></div>
+      </div>
+      <div style="display: flex; gap: 0.5rem; width: 100%;">
+        <input type="text" class="finput" id="widget-chat-input" placeholder="Type..." style="margin:0; font-size:0.75rem; padding:0.45rem; flex:1;" onkeydown="if(event.key==='Enter') sendWidgetChatMessage()">
+        <button class="btn btn-sm" style="margin:0; width:auto; padding:0 1rem;" onclick="sendWidgetChatMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
