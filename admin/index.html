@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | JobSyncAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body { background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; }
+.auth-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+.auth-panel { background: #fff; border: 1px solid var(--bd); border-radius: 16px; width: 100%; max-width: 400px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+.fgroup label { font-weight: 600; font-size: 0.75rem; color: var(--g1); }
+</style>
+</head>
+<body>
+
+<nav class="dnav">
+  <div class="dnav-logo" onclick="window.location.href='../index.html'">JobSync<em>AI</em></div>
+  <div class="dnav-center"></div>
+  <div class="dnav-right">
+    <span style="font-size:0.75rem; font-weight:700; background:rgba(var(--ylw-rgb),0.15); color:var(--ylw); padding:0.25rem 0.6rem; border-radius:12px; margin-left:0.5rem;">Admin Workspace</span>
+  </div>
+</nav>
+
+<div class="auth-container">
+  <div class="auth-panel">
+    <div class="pg-header" style="border:none; padding-bottom:0; margin-bottom:1.5rem; text-align:center;">
+      <h2>Admin Login</h2>
+      <p>Secure administrative access to JobSyncAI.</p>
+    </div>
+
+    <div class="fgroup">
+      <label>Admin Email</label>
+      <div class="finput-icon"><span class="ic">✉️</span><input type="email" id="adm-email" class="finput" placeholder="admin@jobsync.ai"></div>
+    </div>
+    <div class="fgroup">
+      <label>Password</label>
+      <div class="finput-icon"><span class="ic">🔒</span><input type="password" id="adm-pwd" class="finput" placeholder="••••••••"></div>
+    </div>
+    <button class="btn" style="background:var(--ylw);" onclick="doAdminLogin()">Enter Admin Panel →</button>
+  </div>
+</div>
+
+<script>
+async function doAdminLogin() {
+  const email = document.getElementById('adm-email').value.trim();
+  const password = document.getElementById('adm-pwd').value.trim();
+
+  if(!email || !password) return alert('Enter email and password.');
+
+  try {
+    const res = await fetch('/api/admin/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if(res.ok && data.token) {
+      localStorage.setItem('admin_token', data.token);
+      window.location.href = 'dashboard.html';
+    } else {
+      alert(data.error);
+    }
+  } catch(e) {
+    alert('Connection failure.');
+  }
+}
+</script>
+</body>
+</html>
